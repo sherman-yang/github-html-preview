@@ -55,6 +55,8 @@ This shows all files and the whole history to everyone. Then check these address
 | Support URL | `https://github.com/sherman-yang/github-html-preview/issues` |
 | Privacy policy URL | `https://github.com/sherman-yang/github-html-preview/blob/main/PRIVACY.md` |
 
+Then turn on private security reports, because the README points to them. GitHub offers them [only for public repositories](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository): open **Settings** > **Advanced Security** and click **Enable** next to **Private vulnerability reporting**.
+
 To keep the code private, put only the text of [PRIVACY.md](../PRIVACY.md) on another public page and use that address.
 
 ## 4. Package

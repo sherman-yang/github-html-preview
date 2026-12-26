@@ -39,11 +39,13 @@
 
 - 需要实时服务器或 API,或需要先构建的页面,例如 React 或 Vue 源码。
 - 其他网站的图片、音频和视频。
-- 用 `<frameset>` 构建的页面,以及朗读文字。
+- 用 `<frameset>` 构建的页面、朗读文字和语音识别。
 - 外部库在页面运行中才下载的文件。
+- 会再加载其他文件的 Web Worker。
 - 需要超过 300 个文件或 50 MB 的页面,以及因文件互相包含而超过 150 MB 的页面。
 - 其他网站的大型中文、日文和韩文网页字体。这类页面会使用你电脑上的字体。
 - PR 页面和 Gist。
+- 其他地址上的 GitHub 服务器,例如公司自建的。Repo HTML 只在 `github.com` 上工作。
 
 **已知问题:** 预览的页面跳转到空白地址 `about:blank` 时,Chrome 本身会崩溃,所有标签页都会关闭。Repo HTML 会拦住页面中直接写明的跳转,但看不到脚本隐藏的跳转,例如用 `eval` 运行的代码。预览不信任的页面时请关闭脚本。
 
@@ -74,9 +76,16 @@ npm test
 | `npm run icons` | 用 `scripts/icon.svg` 生成图标 |
 | `npm run store` | 用 `demo/` 中的项目生成商店图片 |
 | `npm run form` | 生成 `dist/store-form.html`,列出商店表单的每个字段,各带一个复制按钮 |
-| `npm run package` | 检查代码,生成 `dist/repo-html-<版本>.zip`,测试这个安装包,并生成商店表单 |
+| `npm run package` | 检查代码,生成 `dist/repo-html-<版本>.zip`,测试这个安装包,并生成商店表单。还需要 `zip` 和 `unzip` |
 
 插件没有构建步骤:`extension/` 就是最终发布的内容。发布方法见 [store/PUBLISHING.zh-CN.md](store/PUBLISHING.zh-CN.md)。
+
+## 报告问题
+
+- **某个功能不正常:** 提交 [issue](https://github.com/sherman-yang/github-html-preview/issues),附上能重现问题的公开页面地址,或一个小的示例文件。
+- **安全问题,** 例如某个页面能把数据发出去:请不要提交 issue,而是[私密报告](https://github.com/sherman-yang/github-html-preview/security/advisories/new),这样可以在其他人知道之前修复。
+
+请不要包含任何私密内容,例如私有仓库中的代码。
 
 ## 许可证
 

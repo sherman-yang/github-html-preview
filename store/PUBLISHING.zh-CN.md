@@ -55,6 +55,8 @@ gh repo edit sherman-yang/github-html-preview --visibility public --accept-visib
 | Support URL | `https://github.com/sherman-yang/github-html-preview/issues` |
 | Privacy policy URL | `https://github.com/sherman-yang/github-html-preview/blob/main/PRIVACY.md` |
 
+接着开启私密安全报告,因为 README 会引导用户使用它。GitHub [只对公开仓库](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)提供这个功能:打开 **Settings** > **Advanced Security**,在 **Private vulnerability reporting** 旁边点 **Enable**。
+
 如果想让代码保持私有,只需把 [PRIVACY.md](../PRIVACY.md) 的文字放到另一个公开页面,并使用那个网址。
 
 ## 4. 打包

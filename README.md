@@ -39,11 +39,13 @@ Requires Chrome 145 or later.
 
 - Pages that need a live server or API, or a build step first, such as React or Vue source code.
 - Images, audio and video from other sites.
-- Pages built with `<frameset>`, and reading text aloud.
+- Pages built with `<frameset>`, reading text aloud and speech recognition.
 - Files that an outside library downloads later, while the page is running.
+- Web workers that load further files.
 - Pages that need more than 300 files or 50 MB, or that grow beyond 150 MB because files include each other.
 - Large Chinese, Japanese and Korean web fonts from other sites. Those pages use the fonts of your computer.
 - Pull request pages and gists.
+- GitHub servers at other addresses, such as one that a company runs itself. Repo HTML works only on `github.com`.
 
 **Known problem:** Chrome itself crashes, with all its tabs, when a previewed page goes to the empty address `about:blank`. Repo HTML stops jumps that are written plainly in a page. It cannot see jumps that a script hides, for example with `eval`. Turn scripts off for pages you don't trust.
 
@@ -74,9 +76,16 @@ npm test
 | `npm run icons` | Draws the icons from `scripts/icon.svg` |
 | `npm run store` | Draws the store pictures from the project in `demo/` |
 | `npm run form` | Makes `dist/store-form.html`, a page with every field of the store form and a copy button for each |
-| `npm run package` | Lints, builds `dist/repo-html-<version>.zip`, tests that package and makes the store form |
+| `npm run package` | Lints, builds `dist/repo-html-<version>.zip`, tests that package and makes the store form. Also needs `zip` and `unzip` |
 
 The extension has no build step: `extension/` is exactly what ships. [store/PUBLISHING.md](store/PUBLISHING.md) explains how to publish.
+
+## Report a problem
+
+- **Something does not work:** open an [issue](https://github.com/sherman-yang/github-html-preview/issues) with the address of a public page that shows it, or a small example file.
+- **A security problem,** for example a page that sends data out: please do not open an issue. [Report it privately](https://github.com/sherman-yang/github-html-preview/security/advisories/new), so it can be fixed before others learn about it.
+
+Leave out anything private, such as code from a private repository.
 
 ## License
 
