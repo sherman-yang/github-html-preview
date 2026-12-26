@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds dist/repo-html-<version>.zip from extension/ and runs all tests on the
-# packed files. Works on macOS and Linux. Needs zip and unzip.
+# packed files, then makes dist/store-form.html. Works on macOS and Linux.
+# Needs zip and unzip.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -28,4 +29,5 @@ if ! EXTENSION_DIR="$unpacked" npm test; then
   exit 1
 fi
 rm -rf "$unpacked"
+node scripts/form.js
 printf 'Ready: %s\n' "$zip_file"

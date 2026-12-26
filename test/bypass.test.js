@@ -138,6 +138,71 @@ test('after a link, only libraries that are new wait for the user', async () => 
   assert.equal(await visible(), false);
 });
 
+test('what other sites are asked for does not depend on the page or the repository', async () => {
+  const digits = (site) => [...'0123456789'].map((c) => `@font-face{font-family:f${c};unicode-range:U+3${c};src:url(https://cdn.example/${site}-${c}.woff2)}`).join('');
+  t.sites['cdn.example/digits.css'] = { type: 'text/css', body: digits('digit') };
+  const sheet = '<link rel="stylesheet" href="https://cdn.example/digits.css">';
+  files['58.html'] = `<!doctype html>${sheet}<p>58</p><iframe src="7.html"></iframe>`;
+  files['7.html'] = '<!doctype html><p>7</p>';
+  files['none.html'] = `<!doctype html>${sheet}<p>none</p>`;
+  const asked = async (path, settings) => {
+    await t.settings(settings);
+    await t.preview('o/r', path);
+    return t.outside().map((r) => r.host + r.path).sort();
+  };
+  for (const settings of [{}, { scripts: false }]) {
+    const all = await asked('58.html', settings);
+    assert.equal(all.length, 11);
+    assert.deepEqual(all, await asked('none.html', settings));
+  }
+
+  // Whether a file exists.
+  const font = (path) => `<!doctype html><style>@font-face{font-family:a;src:url(${path}),url(https://exists.evil/x.woff2)}</style><p>x</p>`;
+  files['there.woff2'] = 'x';
+  files['font-1.html'] = font('there.woff2');
+  files['font-2.html'] = font('gone.woff2');
+  assert.deepEqual([await asked('font-1.html', {}), await asked('font-2.html', {})], [[], []]);
+
+  // Names written in the scripts of the repository.
+  files['names.js'] = `function later() { const s = document.createElement('script'); s.src = 'internal/plan.js'; document.head.append(s); }`;
+  files['names.mjs'] = `import './plan.js';`;
+  files['base.html'] = `<!doctype html><base href="https://base.evil/"><script src="https://github.com/o/r/raw/main/names.js">${END}<p>x</p>`;
+  files['map.html'] = `<!doctype html><script type="importmap">{"imports":{"./":"https://map.evil/"}}${END}<script type="module" src="names.mjs">${END}<p>x</p>`;
+  files['exact.html'] = files['map.html'].replace('"./":"https://map.evil/"', '"./plan.js":"https://map.evil/yes.js"');
+  for (const path of ['base.html', 'map.html', 'exact.html']) assert.deepEqual(await asked(path, {}), [], path);
+});
+
+test('style sheets that import each other stop at a limit', async () => {
+  for (let i = 0; i < 12; i += 1) files[`grow/${i}.css`] = `@import "${i + 1}.css";`.repeat(8);
+  files['grow.html'] = '<!doctype html><link rel="stylesheet" href="grow/0.css"><p>x</p>';
+  await t.settings({});
+  await t.preview('o/r', 'grow.html');
+  assert.match(await t.message(), /larger than 150 MB/);
+});
+
+test('a script cannot open GitHub tabs without a click', async () => {
+  files['tabs.html'] = `<!doctype html><a id="a" href="notes.txt">notes</a><script>const go = (n) => parent.postMessage({ htmlPreview: { op: 'open', url: n + '.txt', base: 'https://repo.invalid/', newTab: true } }, '*'); go(1); setTimeout(() => go(2), 300); document.getElementById('a').addEventListener('click', () => setTimeout(() => { go(3); go(4); }, 50));${END}`;
+  files['notes.txt'] = 'notes';
+  await t.settings({});
+  const tabs = () => t.context.pages().map((page) => page.url().split('/').pop()).filter((name) => name.endsWith('.txt'));
+  // Reading something from the page would count as a click, so only wait here.
+  await t.page?.close();
+  t.page = await t.context.newPage();
+  await t.page.goto('https://github.com/o/r/blob/main/tabs.html');
+  await t.page.click('.html-preview-button');
+  await new Promise((resolve) => setTimeout(resolve, 2500));
+  assert.deepEqual(tabs(), []);
+  assert.match(await t.notice(), /wants to open 2\.txt on GitHub/);
+  await t.viewer().click('text=Open on GitHub');
+  await until(() => tabs().includes('2.txt'), 'tab after the button');
+  await t.page.bringToFront();
+  await t.shown().click('#a');
+  await until(() => tabs().includes('notes.txt'), 'tab after a click on a link');
+  await t.page.waitForTimeout(500);
+  assert.ok(!tabs().includes('4.txt'), 'one click opens the link and at most one more tab');
+  for (const page of t.context.pages()) if (page.url().endsWith('.txt')) await page.close();
+});
+
 test('without scripts, links load new libraries at once', async () => {
   files['css.html'] = '<!doctype html><link rel="stylesheet" href="https://cdn.example/a.js"><h1>css</h1>';
   files['to-css.html'] = '<!doctype html><a href="css.html">css</a>';

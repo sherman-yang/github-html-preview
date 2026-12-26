@@ -1,0 +1,21 @@
+[
+  { "name": "count", "kind": "option", "type": "number", "default": 900, "text": "How many birds fly. You can change it at any time; the birds that stay keep their place.", "example": "flock.set({ count: 2000 })" },
+  { "name": "width", "kind": "option", "type": "number", "default": 800, "text": "Width of the space. Birds turn around before they reach the edge.", "example": "new Flock({ width: canvas.width })" },
+  { "name": "height", "kind": "option", "type": "number", "default": 500, "text": "Height of the space.", "example": "new Flock({ height: canvas.height })" },
+  { "name": "depth", "kind": "option", "type": "number", "default": 0, "text": "Depth of the space. With more than 0, the flock flies in three dimensions.", "example": "new Flock({ depth: 400 })" },
+  { "name": "separation", "kind": "option", "type": "number", "default": 1.5, "text": "How strongly birds keep a distance from each other. High values break the flock apart.", "example": "flock.set({ separation: 2.5 })" },
+  { "name": "alignment", "kind": "option", "type": "number", "default": 1, "text": "How strongly birds fly in the same direction as their neighbors.", "example": "flock.set({ alignment: 0 })" },
+  { "name": "cohesion", "kind": "option", "type": "number", "default": 1, "text": "How strongly birds stay with their neighbors.", "example": "flock.set({ cohesion: 1.8 })" },
+  { "name": "speed", "kind": "option", "type": "number", "default": 2.4, "text": "Usual distance a bird moves in one step.", "example": "flock.set({ speed: 4 })" },
+  { "name": "radius", "kind": "option", "type": "number", "default": 34, "text": "The distance a bird can see. A larger radius makes calmer flocks and slower steps.", "example": "flock.set({ radius: 50 })" },
+  { "name": "search", "kind": "option", "type": "'grid' | 'all'", "default": "'grid'", "text": "How neighbors are found. The grid checks nearby cells only; 'all' compares every pair of birds.", "example": "new Flock({ search: 'all' })" },
+  { "name": "seed", "kind": "option", "type": "number", "default": 7, "text": "Start value for the random positions. The same seed gives the same flock.", "example": "new Flock({ seed: 42 })" },
+  { "name": "step()", "kind": "method", "type": "void", "text": "Moves every bird once. Call it once per frame.", "example": "flock.step()" },
+  { "name": "set(options)", "kind": "method", "type": "void", "text": "Changes any option while the flock is flying.", "example": "flock.set({ cohesion: 0.4, speed: 3 })" },
+  { "name": "lead(point, strength)", "kind": "method", "type": "void", "text": "Draws the whole flock gently toward a point. Pass null to stop.", "example": "flock.lead([400, 200], 1.5)" },
+  { "name": "scare(point, reach)", "kind": "method", "type": "void", "text": "Places a threat for the next step. Birds within the distance `reach` flee from it.", "example": "flock.scare([mouse.x, mouse.y], 120)" },
+  { "name": "neighbors(i)", "kind": "method", "type": "number[]", "text": "The birds that bird i can see.", "example": "flock.neighbors(0)  // [14, 82, 207]" },
+  { "name": "rules(i)", "kind": "method", "type": "{ separation, alignment, cohesion }", "text": "What each rule asks of bird i, as vectors. Useful for drawing or debugging.", "example": "flock.rules(0).cohesion  // [x, y, z]" },
+  { "name": "position", "kind": "data", "type": "Float32Array[3]", "text": "Positions as three lists: x, y and z.", "example": "const [x, y] = flock.position" },
+  { "name": "velocity", "kind": "data", "type": "Float32Array[3]", "text": "Velocities as three lists. Use them for the direction a bird faces.", "example": "Math.atan2(flock.velocity[1][i], flock.velocity[0][i])" }
+]

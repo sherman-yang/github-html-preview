@@ -85,6 +85,12 @@ Site list:
 - If a site redirects to one that the list does not allow, the file is discarded. The request has already reached that site.
 - `integrity` values are checked.
 
+**What other sites are asked for must not depend on the page's contents or on other files of the repository**, or the request itself would tell them something:
+
+- Outside fonts are chosen without looking at the characters on the page. All parts of a font load if it has up to 12; of larger fonts, only the Latin part does. Fonts of the repository load only for the characters in use.
+- A font of another site never stands in for a missing font file of the repository, because that would show whether the file exists.
+- A relative name written in a repository script never becomes an address on another site, not through `<base>` and not through an import map.
+
 ## 6. Scripts inside scripts
 
 Scripts are parsed with [acorn](https://github.com/acornjs/acorn), not run. Each new script is parsed in turn until there are no more. Every file is loaded once, so cycles end.
@@ -103,7 +109,7 @@ Addresses known only at run time:
 - **A site the user listed or authorized:** blocked, with the full address shown. **Allow and reload** adds it to the downloads and starts over. The user must click, because a script could hide data in such an address.
 - **Any other site:** blocked, with no way to allow it directly.
 
-Limits are 300 files and 50 MB per page. Beyond that the preview stops and says why. A script that cannot be parsed is still embedded, with a warning that scripts nested in it may be missing.
+Limits are 300 files and 50 MB per page. Files that include each other can grow when they are embedded, so the finished page may have 150 MB, and style sheets may import each other 10 levels deep. Beyond a size limit the preview stops and says why. A script that cannot be parsed is still embedded, with a warning that scripts nested in it may be missing.
 
 ## 7. The seal
 
@@ -166,7 +172,7 @@ What stays visible:
 |---|---|
 | `.html` or `.htm` in the repository | Opens in the preview, same commit |
 | Section such as `#results` | Scrolls there, also on another page |
-| Other repository files, such as `.md` or `.pdf` | Open on GitHub in a new tab |
+| Other repository files, such as `.md` or `.pdf` | Open on GitHub in a new tab. If a script asks for it without a click, a notice with a button appears instead |
 | Another website | Blocked; the address can be copied |
 | Missing page | A notice; the current page stays |
 | Page that needs new libraries | Opens; **Load libraries** downloads them (section 7) |
@@ -231,7 +237,7 @@ A server on the same computer plays GitHub, library sites and an attacker, and r
 | Session | Private repository, signed in and signed out |
 | Version | One commit for all requests; branch names with `/` |
 | Links | Every row of section 9, Back and Forward |
-| Leaks | Every row of section 7, and attacks on the protection itself: changed built-in functions, forged answers, text that turns into tags, tags written in pieces, custom elements, XML names, new documents, chains of pages. Any request or connection reaching the attacker is a failure |
+| Leaks | Every row of section 7, requests that depend on the page or the repository (section 5), and attacks on the protection itself: changed built-in functions, forged answers, text that turns into tags, tags written in pieces, custom elements, XML names, new documents, chains of pages. Any request or connection reaching the attacker is a failure |
 | Crashes | Every known plain jump to `about:blank`, from scripts, frames, forms, links and refresh tags |
 | Libraries | No cookies or referrer; all downloads finish before page scripts run |
 | Settings and errors | Site list, authorization offer, switches, limits, every row of section 11 |
@@ -247,6 +253,7 @@ Not covered by automatic tests: Chrome's own permission prompt, which only a per
 - Pages built with `<frameset>`; their files are listed. Speech output and recognition.
 - Files an outside library downloads while running.
 - Workers that load further files, and service workers.
+- Large web fonts of other sites, beyond their Latin part (section 5).
 
 ## 16. Decisions
 
@@ -256,4 +263,4 @@ Not covered by automatic tests: Chrome's own permission prompt, which only a per
 | Place of the preview | On top of the GitHub page | Stays next to the file. The cost is the known crash in section 7 |
 | License | MIT | Simple, and the same as acorn |
 | Chrome version | 145 or later | The oldest version the leak tests were run on |
-| Limits | 300 files, 50 MB | Stops faulty pages; large reports fit |
+| Limits | 300 files, 50 MB, 150 MB when embedded | Stops faulty pages; large reports fit |

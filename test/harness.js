@@ -118,7 +118,7 @@ export async function start({ repos, sites = {} }) {
   const id = new URL(worker.url()).host;
 
   const helper = {
-    context, worker, id, requests, connections, packets, udpPort: udp.address().port,
+    context, worker, id, sites, requests, connections, packets, udpPort: udp.address().port,
     page: null,
     async signIn() {
       await context.addCookies([{ name: 'user_session', value: 'secret', domain: 'github.com', path: '/', secure: true, httpOnly: true, sameSite: 'Strict' }]);

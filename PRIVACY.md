@@ -29,7 +29,7 @@ File contents, page addresses and browsing history are not stored.
 | GitHub | Which repository files are requested | When you preview a page, as when you browse GitHub |
 | Library sites named in the page, such as `cdn.jsdelivr.net` | Your IP address, ordinary browser details, the file requested and this extension's ID, which Chrome adds to the request. No cookies, and no address of the page you are viewing | When a page names an outside library and libraries are turned on |
 
-Library addresses are taken from the files before any page script runs, so a script cannot add page contents to them. If a running script asks for a library, Repo HTML blocks it. If you have listed or authorized that site, you can allow that one address after seeing it in full.
+Library addresses are taken from the files before any page script runs, so a script cannot add page contents to them. Fonts from other sites are chosen without looking at the text of the page. If a running script asks for a library, Repo HTML blocks it. If you have listed or authorized that site, you can allow that one address after seeing it in full.
 
 When a script or a link opens another page, libraries that this preview has not downloaded yet wait until you click **Load libraries**. Otherwise a page could tell a site something by choosing which page opens next. With scripts turned off, they load at once.
 

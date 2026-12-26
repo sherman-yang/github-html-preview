@@ -6,7 +6,9 @@
 
 **推荐用来查看你自己仓库中的网页。** Markdown 很适合写文字,在 GitHub 上还能画一些图表,但 GitHub 会去掉其中的脚本和自定义样式。HTML 网页能做的多得多:自己的版式和配色、交互式图表、可排序和筛选的表格、标签页和计算器。把这样的网页和代码放在一起,一键就能打开。
 
-![在 GitHub 上预览报告](store/images/1-preview.png)
+![在 GitHub 上预览一个带实时模拟的项目网页](store/images/1-preview.png)
+
+图中是 [demo/](demo/README.md),一个虚构的项目,它的网页直接运行所介绍的代码库:有带滑块的试验区、速度测试、3D 视图和可搜索的 API,还有一个开关,显示换成 Markdown 后还剩什么。想试用,请在 GitHub 上打开 [demo/index.html](demo/index.html),点击 **Preview**。
 
 ## 功能
 
@@ -39,7 +41,8 @@
 - 其他网站的图片、音频和视频。
 - 用 `<frameset>` 构建的页面,以及朗读文字。
 - 外部库在页面运行中才下载的文件。
-- 需要超过 300 个文件或 50 MB 的页面。
+- 需要超过 300 个文件或 50 MB 的页面,以及因文件互相包含而超过 150 MB 的页面。
+- 其他网站的大型中文、日文和韩文网页字体。这类页面会使用你电脑上的字体。
 - PR 页面和 Gist。
 
 **已知问题:** 预览的页面跳转到空白地址 `about:blank` 时,Chrome 本身会崩溃,所有标签页都会关闭。Repo HTML 会拦住页面中直接写明的跳转,但看不到脚本隐藏的跳转,例如用 `eval` 运行的代码。预览不信任的页面时请关闭脚本。
@@ -69,8 +72,9 @@ npm test
 | `npm test` | 在 Chromium 中运行全部测试,由本机服务器模拟 GitHub、库网站和攻击者 |
 | `npm run test:live` | 在真实的 github.com 上试用公开页面 |
 | `npm run icons` | 用 `scripts/icon.svg` 生成图标 |
-| `npm run store` | 用 `demo/` 中的报告生成商店图片 |
-| `npm run package` | 检查代码,生成 `dist/repo-html-<版本>.zip`,并测试这个安装包 |
+| `npm run store` | 用 `demo/` 中的项目生成商店图片 |
+| `npm run form` | 生成 `dist/store-form.html`,列出商店表单的每个字段,各带一个复制按钮 |
+| `npm run package` | 检查代码,生成 `dist/repo-html-<版本>.zip`,测试这个安装包,并生成商店表单 |
 
 插件没有构建步骤:`extension/` 就是最终发布的内容。发布方法见 [store/PUBLISHING.zh-CN.md](store/PUBLISHING.zh-CN.md)。
 

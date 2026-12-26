@@ -2,35 +2,124 @@
 
 [中文](PUBLISHING.zh-CN.md)
 
-Everything the [Chrome Web Store dashboard](https://chrome.google.com/webstore/devconsole) asks for.
+Every step from the finished package to the published extension, with the texts to paste. The rules come from Google's documentation, read on 2026-12-26. Each step links to its page.
 
-## Before the first upload
+| Step | What happens | Who |
+|---|---|---|
+| 1 | Checks before publishing | You, and a second person for security |
+| 2 | Developer account | You |
+| 3 | Public addresses | You |
+| 4 | Package | One command |
+| 5–9 | Dashboard: upload and fill in the tabs | You, with the texts below |
+| 10 | Submit and wait for the review | Google: usually a few days, up to a few weeks |
+| 11 | After publishing | You |
 
-1. Register a developer account. Google charges a one-time fee, and the account's email address cannot be changed later.
-2. Put [PRIVACY.md](../PRIVACY.md) at a public address. A public repository is enough.
-3. Set a support address in the dashboard. The privacy policy refers to it.
-4. Run `npm run package`. Upload `dist/repo-html-<version>.zip`.
+## 1. Checks before publishing
 
-## Store listing
+- [ ] **Try it in your own Chrome.** Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder. Then check:
+  - a public page, for example [webgl_geometry_cube.html](https://github.com/mrdoob/three.js/blob/r160/examples/webgl_geometry_cube.html);
+  - a page in one of your private repositories;
+  - both switches and the site list in the settings;
+  - authorizing one site, where Chrome shows its own prompt.
+- [ ] **Security review by a second person.** Each check so far found something new.
+- [ ] **Accept the known crash, or fix it.** A page that hides a jump to `about:blank` can crash Chrome. See [DESIGN.md](../DESIGN.md), section 7.
+- [ ] **Translations.** Ask native speakers to read `store/listing/` if you can.
+- [ ] Remove the unpacked copy before you install the store version.
+
+## 2. Developer account
+
+1. Choose the Google account. [Google suggests](https://developer.chrome.com/docs/webstore/register) a new address used only for publishing, and one you check often. **The address cannot be changed later.**
+2. Turn on 2-Step Verification for that account. Google [requires it](https://developer.chrome.com/docs/webstore/program-policies/two-step-verification) before you publish or update.
+3. Open the [developer dashboard](https://chrome.google.com/webstore/devconsole), accept the agreement and pay the one-time registration fee. The page shows the amount.
+4. On the **Account** page, [fill in](https://developer.chrome.com/docs/webstore/set-up-account):
+   - **Publisher name:** shown on the store page under "Offered by".
+   - **Contact email:** add it, then click the link Google sends you. It is shown on the store page.
+   - **Trader status:** [declare](https://developer.chrome.com/docs/webstore/program-policies/trader-disclosure) whether you publish as part of a trade or business. You are responsible for the right answer. Google verifies traders and shows their details to users.
+   - **Notifications:** turn on the emails for published and staged items.
+
+A physical address is needed only for items that sell something. Repo HTML does not.
+
+## 3. Public addresses
+
+The store needs a privacy policy that anyone can open. The repository is private, so make it public shortly before you submit:
+
+```bash
+gh repo edit sherman-yang/github-html-preview --visibility public --accept-visibility-change-consequences
+```
+
+This shows all files and the whole history to everyone. Then check these addresses in a private window:
+
+| Field in the dashboard | Address |
+|---|---|
+| Homepage URL | `https://github.com/sherman-yang/github-html-preview` |
+| Support URL | `https://github.com/sherman-yang/github-html-preview/issues` |
+| Privacy policy URL | `https://github.com/sherman-yang/github-html-preview/blob/main/PRIVACY.md` |
+
+To keep the code private, put only the text of [PRIVACY.md](../PRIVACY.md) on another public page and use that address.
+
+## 4. Package
+
+```bash
+npm run package
+```
+
+This checks the code, runs all tests on the packed files and creates `dist/repo-html-<version>.zip`. If a test fails, there is no package. It also makes `dist/store-form.html`: open it in a browser, and copy the texts of steps 5 to 9 from there, field by field, with one click each. Then check real pages on GitHub:
+
+```bash
+npm run test:live
+```
+
+## 5. Upload
+
+1. In the [dashboard](https://chrome.google.com/webstore/devconsole), click **Add new item**, choose the zip file and click **Upload**.
+2. The **Package** tab shows the version and the permissions. Compare them with `extension/manifest.json`.
+
+A new publisher can have [at most two published extensions](https://developer.chrome.com/docs/webstore/publish).
+
+## 6. Store listing tab
 
 | Field | Value |
 |---|---|
 | Name and summary | Taken from the package, in 15 languages (`extension/_locales`) |
-| Description | `store/listing/<language>.txt`: choose each language in the dashboard and paste its file |
+| Description | One file for each language, see below |
 | Category | Developer Tools |
 | Store icon | `extension/icons/icon128.png` |
 | Screenshots | `store/images/1-preview.png` to `5-control.png` |
 | Small promo tile | `store/images/promo-small.png` |
 | Marquee promo tile | `store/images/promo-marquee.png` |
-| Homepage and support URL | The public repository and its issues page |
+| Promo video | Leave empty |
+| Homepage and support URL | See step 3 |
+| Mature content | Off |
 
-Upload the small promo tile. Google shows items without one after items that have one.
+Upload the small promo tile, although it is optional. Google [shows items without one](https://developer.chrome.com/docs/webstore/images) after items that have one.
 
-## Privacy tab
+For each language, choose it in the list at the top of the tab and paste the whole file:
+
+| Language | File |
+|---|---|
+| German | `store/listing/de.txt` |
+| English | `store/listing/en.txt` |
+| Spanish | `store/listing/es.txt` |
+| French | `store/listing/fr.txt` |
+| Indonesian | `store/listing/id.txt` |
+| Italian | `store/listing/it.txt` |
+| Japanese | `store/listing/ja.txt` |
+| Korean | `store/listing/ko.txt` |
+| Polish | `store/listing/pl.txt` |
+| Portuguese (Brazil) | `store/listing/pt_BR.txt` |
+| Russian | `store/listing/ru.txt` |
+| Turkish | `store/listing/tr.txt` |
+| Vietnamese | `store/listing/vi.txt` |
+| Chinese (Simplified) | `store/listing/zh_CN.txt` |
+| Chinese (Traditional) | `store/listing/zh_TW.txt` |
+
+The screenshots are the same for all languages. If the dashboard warns that the languages do not match, the warning [does not block](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) the submission.
+
+## 7. Privacy tab
 
 **Single purpose**
 
-> Preview HTML files stored on GitHub as finished web pages, without letting those pages send data out.
+> Preview HTML files stored on GitHub as finished web pages, with page scripts running without network access.
 
 **Permission justifications**
 
@@ -42,9 +131,11 @@ Upload the small promo tile. Google shows items without one after items that hav
 | `raw.githubusercontent.com`, `media.githubusercontent.com` | GitHub redirects file downloads to these hosts (raw files and Git LFS files). |
 | Optional `https://*/*` | Never requested as a whole. Some library sites do not allow cross-origin downloads. For those, the user can authorize that single site, and Chrome asks for confirmation. |
 
-**Remote code:** answer **Yes** and paste:
+**Remote code:** if the dashboard asks, answer **Yes** and paste:
 
 > Previewed pages contain scripts from the user's repository and the libraries those pages name. They run only inside frame.html, a sandboxed page declared in the manifest, with a separate origin, no extension APIs and a content security policy that names no website. This is the sandboxed-page exemption in the Manifest V3 requirements. Extension pages run only code contained in the package.
+
+Google's rules [exempt sandboxed pages](https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements), but the extension's full behaviour must still be clear to the reviewer. That is what this text and the test instructions are for.
 
 **Data usage**
 
@@ -52,9 +143,25 @@ Upload the small promo tile. Google shows items without one after items that hav
 - Leave the other types unchecked.
 - Certify all three statements. They are true: data is not sold, not used for unrelated purposes and not used for credit decisions.
 
-**Privacy policy URL:** the public address of `PRIVACY.md`.
+**Privacy policy URL:** see step 3. The answers on this tab are shown to users and must match the policy.
 
-## Notes for the reviewer
+## 8. Distribution tab
+
+- **Payments:** free, no purchases.
+- **Regions:** all regions.
+- **Visibility:** see the table. All three go through [the same review](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution).
+
+| Visibility | Who can install it | Pros | Cons |
+|---|---|---|---|
+| Private (recommended first) | Only the testers you name | Tests the real store version with little risk | Nobody else can find it |
+| Unlisted | Anyone with the link | Easy to share with a few people | Not in the search |
+| Public | Everyone | Can be found and rated | Every problem reaches all users |
+
+Trusted testers are entered on the **Account** page as single email addresses.
+
+## 9. Test instructions tab
+
+This tab is optional. Paste this text to help the reviewer:
 
 > To test: open https://github.com/mrdoob/three.js/blob/r160/examples/webgl_geometry_cube.html and click "Preview" next to "Raw". No account is needed.
 >
@@ -62,18 +169,41 @@ Upload the small promo tile. Google shows items without one after items that hav
 >
 > The code is not minified. The bundled parser, acorn 8.19.2 (vendor/acorn.mjs), is an unmodified copy of the file in the npm package.
 
-## Being found
+## 10. Submit and review
 
-Google says search uses the listing's text, and ranking also uses ratings and installs compared with uninstalls.
+1. Click **Submit for Review**.
+2. In the dialog, clear the checkbox for automatic publishing. You then choose the moment yourself, [within 30 days](https://developer.chrome.com/docs/webstore/publish) after approval. After that, the item becomes a draft again.
+3. Wait. [Most reviews](https://developer.chrome.com/docs/webstore/review-process) take a few days, some take a few weeks. After three weeks, contact developer support.
+4. When it is approved, click **Publish**.
+
+Expect a closer look: Google names new developers, new extensions and powerful permissions as reasons for a longer review. Repo HTML has all three.
+
+**If it is rejected,** the email names a violation ID such as "Blue Argon". Look it up on [Google's troubleshooting page](https://developer.chrome.com/docs/webstore/troubleshooting), correct the point, raise the version and submit again. Likely questions:
+
+| Question | Answer |
+|---|---|
+| Remote code (Blue Argon) | The remote code text in step 7. The scripts run only in the sandboxed page |
+| Why `https://*/*`? | It is optional and is requested for one site at a time, after the user clicks |
+| Why `privacy`? | Only page preloading is turned off, and only while a preview is open |
+| Is it from GitHub? | No. The description says so, and the name uses "for GitHub" only to say what it works with |
+
+## 11. After publishing
+
+1. Install it from the store and repeat the checks of step 1.
+2. Add the store link to both READMEs.
+3. Answer questions on the issues page and in the store.
+
+**Being found.** Google says search uses the listing's text, and ranking also uses ratings and installs compared with uninstalls.
 
 - The name and summary contain what people type: HTML, preview, GitHub, private, Markdown.
 - Ask real users for ratings. Never offer anything in return.
-- Link to the store page from the repository's README.
 - Do not repeat keywords in the description. Google suspends items for that.
 
 ## Every new version
 
-1. Raise `version` in `extension/manifest.json` and `package.json`.
+1. Raise `version` in `extension/manifest.json` and `package.json`. It must be [higher than the last one](https://developer.chrome.com/docs/webstore/update).
 2. Add an entry to both changelogs, and update the documents in both languages.
 3. Run `npm run package` and `npm run test:live`.
-4. Upload the new zip file.
+4. On the **Package** tab, click **Upload New Package** and submit it. Each update is reviewed again, and users keep the old version until then.
+
+**If a version is broken,** use **Roll back to previous version** on the **Package** page. The previous version is live [within a minute and without a review](https://developer.chrome.com/docs/webstore/rollback). It gets a new, higher version number. This needs at least two published versions.

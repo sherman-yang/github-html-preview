@@ -6,7 +6,9 @@ A Chrome extension that shows HTML files on GitHub as finished pages. Page scrip
 
 **Recommended for the web pages in your own repositories.** Markdown is great for text, and on GitHub it can even draw some diagrams. But GitHub removes scripts and custom styles from it. An HTML page can do much more: your own layout and colours, interactive charts, tables you can sort and filter, tabs and calculators. Keep such pages next to your code and open them with one click.
 
-![A report previewed on GitHub](store/images/1-preview.png)
+![A project page with a live simulation, previewed on GitHub](store/images/1-preview.png)
+
+The picture shows [demo/](demo/README.md), a made-up project whose page runs the library it describes. It has a playground with sliders, a speed test, a 3D view and a searchable API, and a switch that shows what would be left in Markdown. Open [demo/index.html](demo/index.html) on GitHub and click **Preview** to try it.
 
 ## Features
 
@@ -39,7 +41,8 @@ Requires Chrome 145 or later.
 - Images, audio and video from other sites.
 - Pages built with `<frameset>`, and reading text aloud.
 - Files that an outside library downloads later, while the page is running.
-- Pages that need more than 300 files or 50 MB.
+- Pages that need more than 300 files or 50 MB, or that grow beyond 150 MB because files include each other.
+- Large Chinese, Japanese and Korean web fonts from other sites. Those pages use the fonts of your computer.
 - Pull request pages and gists.
 
 **Known problem:** Chrome itself crashes, with all its tabs, when a previewed page goes to the empty address `about:blank`. Repo HTML stops jumps that are written plainly in a page. It cannot see jumps that a script hides, for example with `eval`. Turn scripts off for pages you don't trust.
@@ -69,8 +72,9 @@ npm test
 | `npm test` | Runs all tests in Chromium against a local stand-in for GitHub, library sites and an attacker |
 | `npm run test:live` | Tries public pages on the real github.com |
 | `npm run icons` | Draws the icons from `scripts/icon.svg` |
-| `npm run store` | Draws the store pictures from the report in `demo/` |
-| `npm run package` | Lints, builds `dist/repo-html-<version>.zip` and tests that package |
+| `npm run store` | Draws the store pictures from the project in `demo/` |
+| `npm run form` | Makes `dist/store-form.html`, a page with every field of the store form and a copy button for each |
+| `npm run package` | Lints, builds `dist/repo-html-<version>.zip`, tests that package and makes the store form |
 
 The extension has no build step: `extension/` is exactly what ships. [store/PUBLISHING.md](store/PUBLISHING.md) explains how to publish.
 

@@ -1,8 +1,0 @@
-{
-  "cards": [["1.2 M", "readings this quarter"], ["99.4%", "average uptime"], ["21.8°", "average temperature"], ["4", "stations"]],
-  "series": [
-    { "name": "Harbor", "values": [18.2, 19.1, 20.4, 21.9, 22.8, 23.5, 24.1, 23.7, 22.9, 21.8, 20.2, 18.9, 17.6] },
-    { "name": "Hilltop", "values": [15.1, 15.9, 17.2, 18.1, 19.4, 20.2, 20.0, 19.6, 18.8, 17.1, 16.0, 14.8, 13.9] }
-  ],
-  "stations": [["Harbor", 312480, 99.9, "ok"], ["Hilltop", 309112, 99.6, "ok"], ["Old mill", 298040, 98.2, "watch"], ["Lighthouse", 311906, 99.8, "ok"]]
-}

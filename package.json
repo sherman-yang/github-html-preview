@@ -11,6 +11,7 @@
     "test:live": "node test/live.js",
     "icons": "node scripts/icons.js",
     "store": "node scripts/store.js",
+    "form": "node scripts/form.js",
     "package": "bash scripts/package.sh"
   },
   "devDependencies": {

@@ -1,19 +1,90 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Quarterly report</title>
-    <link rel="stylesheet" href="report.css">
-  </head>
-  <body>
-    <nav><strong>Coastline Sensors</strong><a href="index.html" aria-current="page">Overview</a><a href="method.html">Method</a><a href="method.html#sources">Sources</a></nav>
-    <main>
-      <h1>Sensor report, third quarter</h1>
-      <p class="lead">Built by a script and committed next to the code. The chart is drawn by JavaScript from <code>data/readings.json</code>.</p>
-      <section class="cards" id="cards"></section>
-      <section class="panel"><h2>Average temperature by week</h2><svg id="chart" viewBox="0 0 900 260" role="img" aria-label="Line chart of weekly temperatures"></svg></section>
-      <section class="panel"><h2>Stations</h2><table id="stations"><thead><tr><th>Station</th><th>Readings</th><th>Uptime</th><th>Status</th></tr></thead><tbody></tbody></table></section>
-    </main>
-    <script type="module" src="report.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flockwork: birds without a leader</title>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="index.html">Flockwork</a>
+    <nav><a href="#playground">Playground</a><a href="#rules">Rules</a><a href="#speed">Speed</a><a href="#space">3D</a><a href="api.html">API</a></nav>
+    <div class="switch" role="group" aria-label="Show this project as">
+      <button type="button" id="as-page" aria-pressed="true">Web page</button>
+      <button type="button" id="as-markdown" aria-pressed="false">Markdown</button>
+    </div>
+  </header>
+
+  <main id="page">
+    <section class="hero">
+      <canvas id="sky" aria-label="A flock of starlings, simulated live"></canvas>
+      <div class="hero-text">
+        <h1>Birds without a leader</h1>
+        <p>Flockwork moves whole flocks with three small rules. This is not a video: the library is running in this page. Move your pointer and be the hawk.</p>
+      </div>
+      <dl class="readout" aria-live="off">
+        <div><dt>birds</dt><dd id="sky-count">0</dd></div>
+        <div><dt>ms per step</dt><dd id="sky-time">0</dd></div>
+        <button type="button" id="sky-pause">Pause</button>
+      </dl>
+    </section>
+
+    <section id="playground" class="band">
+      <h2>Change the rules while they fly</h2>
+      <p class="lead">Each slider is an option of the library. The code always matches what you see.</p>
+      <div class="lab">
+        <canvas id="lab-canvas" aria-label="Flock that follows the sliders"></canvas>
+        <div class="controls">
+          <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+          <div id="sliders"></div>
+        </div>
+        <div class="code"><button type="button" id="copy">Copy</button><pre id="lab-code"></pre></div>
+      </div>
+    </section>
+
+    <section id="rules" class="band tinted">
+      <h2>See what one bird sees</h2>
+      <p class="lead">Click any bird, then walk through the rules. The arrows are the real values from <code>flock.rules(i)</code>.</p>
+      <div class="inspect">
+        <canvas id="rules-canvas" aria-label="One bird, its neighbors and the rules that move it"></canvas>
+        <div class="steps">
+          <ol id="steps"></ol>
+          <p id="step-text" aria-live="polite"></p>
+          <div class="actions"><button type="button" id="step-next">Next rule</button><button type="button" class="quiet" id="step-play">Let them fly</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="speed" class="band">
+      <h2>Race it on your own computer</h2>
+      <p class="lead">A bird only needs the birds nearby. Flockwork sorts them into a grid, so it doesn’t have to check every pair. These times are measured here and now.</p>
+      <div class="race">
+        <div class="actions"><button type="button" id="race-start">Start the race</button><output id="race-result"></output></div>
+        <svg id="race-chart" viewBox="0 0 900 340" role="img" aria-label="Time per step for both searches"></svg>
+      </div>
+    </section>
+
+    <section id="space" class="band night">
+      <h2>The same flock in three dimensions</h2>
+      <p class="lead">Set <code>depth</code> and the birds use the whole space. Drag to look around.</p>
+      <canvas id="space-canvas" tabindex="0" aria-label="Flock in 3D. Drag or use the arrow keys to turn it"></canvas>
+    </section>
+
+    <footer>
+      <p>Flockwork is a made-up project that shows what an HTML page in a repository can do. <a href="api.html">Search the API</a></p>
+    </footer>
+  </main>
+
+  <main id="markdown" hidden>
+    <div class="sheet"><div class="sheet-name">README.md</div><article id="readme"></article></div>
+    <aside>
+      <h2>What Markdown leaves out</h2>
+      <ul id="missing"></ul>
+      <p>Markdown can add a picture or a recording of these. You can’t touch either of them.</p>
+      <button type="button" id="back">Back to the web page</button>
+    </aside>
+  </main>
+</body>
 </html>

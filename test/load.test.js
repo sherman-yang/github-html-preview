@@ -182,8 +182,9 @@ test('libraries from other sites', async () => {
     assert.equal(headers.referer, undefined);
   }
   const paths = outside.map((r) => r.host + r.path);
-  assert.ok(paths.includes('cdn.example/font-latin.woff2'));
-  assert.ok(!paths.some((p) => /cjk|pixel|bg\.png/.test(p)), paths.join());
+  // All parts of a font, or the site could tell which characters are on the page.
+  assert.ok(paths.includes('cdn.example/font-latin.woff2') && paths.includes('cdn.example/font-cjk.woff2'));
+  assert.ok(!paths.some((p) => /pixel|bg\.png/.test(p)), paths.join());
   const details = await t.details();
   assert.match(details, /integrity value/);
   assert.match(details, /http:\/\/cdn\.example\/lib\.js/);

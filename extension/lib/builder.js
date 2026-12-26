@@ -6,13 +6,14 @@
 //   3. embed everything, then seal: after that, nothing is downloaded from
 //      other sites, and only then does the page start to run.
 
-import { isHtmlPath, repoAddress, resolveAddress } from './address.js';
+import { REPO_ORIGIN, isHtmlPath, repoAddress, resolveAddress } from './address.js';
 import { analyzeScript, applyEdits, quote } from './scripts.js';
 import { LimitError, checkIntegrity, toDataUrl } from './sources.js';
 import { embedStyles, replaceAsync } from './styles.js';
 
 const SCRIPT_TYPES = /^(|module|(text|application)\/(x-)?(java|ecma)script)$/i;
 const MAX_FRAME_DEPTH = 3; // the same as in bridge.js
+const MAX_EMBEDDED = 150 * 1024 * 1024; // one file can be embedded many times
 // <link> and <iframe> tags, also with an XML prefix. See hideTags().
 const SPECIAL_TAG = /<(\/?(?:[^\0-\x20/<>:]*:)*)(link|iframe)(?=[\0-\x20/<>]|$)/gi;
 
@@ -23,6 +24,7 @@ export class Builder {
   #nonce = crypto.randomUUID();
   #crawled = new Map();
   #characters = new Set();
+  #embedded = 0;
 
   /**
    * sources  a Sources object
@@ -47,21 +49,25 @@ export class Builder {
   }
 
   // ---- Requests from the running page. The sources are sealed by now. ----
+  // Each request may embed as much as a whole page.
 
   async scriptUrl(ref, base) {
+    this.#embedded = 0;
     const address = resolveAddress(ref, base, this.repo);
     const code = await this.sources.text(address);
     const found = this.#analyze(code, address.id, false);
-    return toDataUrl(found ? applyEdits(code, this.#jumpEdits(found)) : code, 'text/javascript');
+    return this.#embed(found ? applyEdits(code, this.#jumpEdits(found)) : code, 'text/javascript');
   }
 
   async styleText(ref, base) {
+    this.#embedded = 0;
     const address = resolveAddress(ref, base, this.repo);
     return this.#style(await this.sources.text(address), address.id);
   }
 
   /** The page for a frame. The bridge puts itself in front of it. */
   async framePage(ref, base) {
+    this.#embedded = 0;
     const address = resolveAddress(ref, base, this.repo);
     if (!this.#framePages.get(address.id)) {
       const names = this.names;
@@ -74,6 +80,7 @@ export class Builder {
 
   /** Loads a module and everything it imports. Returns its id and new import map entries. */
   async moduleGraph(ref, base) {
+    this.#embedded = 0;
     const known = new Set(this.#modules.keys());
     const address = resolveAddress(ref, base, this.repo);
     await this.sources.load(address);
@@ -86,6 +93,15 @@ export class Builder {
     }
     return { id: address.id, imports };
   }
+
+  /** Turns a file into a data: address. Files that include each other could grow without end. */
+  #embed = (content, type) => {
+    this.#embedded += 100 + Math.ceil((content.length * 4) / 3);
+    if (this.#embedded > MAX_EMBEDDED) {
+      throw new LimitError(`This page would be larger than ${MAX_EMBEDDED / 1024 / 1024} MB.`);
+    }
+    return toDataUrl(content, type);
+  };
 
   // ---- Pages ----
 
@@ -239,7 +255,7 @@ export class Builder {
         return;
       }
       const code = new TextDecoder().decode(file.bytes);
-      element.setAttribute('src', toDataUrl(this.#classicCode(code, address.id, base), 'text/javascript'));
+      element.setAttribute('src', this.#embed(this.#classicCode(code, address.id, base), 'text/javascript'));
       if (address.kind === 'site') this.report({ kind: 'library', url: address.url });
     } catch (error) {
       this.#problem(error, ref, address, 'script');
@@ -258,21 +274,21 @@ export class Builder {
     // hideTags() would change this script, so move it out of the page's text.
     if (!isModule) for (const name of ['async', 'defer']) element.removeAttribute(name);
     element.textContent = '';
-    element.setAttribute('src', toDataUrl(ready, 'text/javascript'));
+    element.setAttribute('src', this.#embed(ready, 'text/javascript'));
   }
 
   /** Rewrites a classic script and queues the files it will ask for while running. */
   #classicCode(code, id, pageBase) {
     const found = this.#analyze(code, id, false);
     if (!found) return code;
-    this.#queueRuntime(found, pageBase);
+    this.#queueRuntime(found, pageBase, id);
     return applyEdits(code, this.#edits(found, id));
   }
 
   #moduleCode(code, id, pageBase) {
     const found = this.#analyze(code, id, true);
     if (!found) return code;
-    this.#queueRuntime(found, pageBase);
+    this.#queueRuntime(found, pageBase, id);
     const edits = found.metaUrls.map(({ start, end }) => ({ start, end, text: quote(id) }));
     return applyEdits(code, [...edits, ...this.#edits(found, id)]);
   }
@@ -320,7 +336,7 @@ export class Builder {
   }
 
   #moduleAddress(value, id) {
-    const mapped = this.#mappedName(value);
+    const mapped = this.#mappedName(value, id);
     if (!mapped && !/^(\.{0,2}\/|https:)/.test(value)) {
       this.report({ kind: 'warning', url: value, reason: 'This module name is not in the page\'s import map' });
       return null;
@@ -329,13 +345,15 @@ export class Builder {
     return address.kind === 'repo' || address.kind === 'site' ? address : null;
   }
 
-  #mappedName(value) {
+  #mappedName(value, id) {
     const names = this.names ?? {};
-    if (names[value]) return names[value];
     const prefix = Object.keys(names)
-      .filter((name) => name.endsWith('/') && value.startsWith(name))
+      .filter((name) => name === value || (name.endsWith('/') && value.startsWith(name)))
       .sort((a, b) => b.length - a.length)[0];
-    return prefix ? absolute(value.slice(prefix.length), names[prefix]) : null;
+    if (!prefix) return null;
+    const target = prefix === value ? names[value] : absolute(value.slice(prefix.length), names[prefix]);
+    // "three/": "https://..." is common. "./": "https://..." would send away the names of the repository's files.
+    return /^[./]/.test(value) && this.#leadsOutside('.', target, id) ? null : target;
   }
 
   #module(address, ref = address.id) {
@@ -348,20 +366,32 @@ export class Builder {
       const file = await this.sources.load(address);
       const text = new TextDecoder().decode(file.bytes);
       if (address.kind === 'site') this.report({ kind: 'library', url: address.url });
-      if (/json/.test(file.type)) return { url: toDataUrl(text, 'application/json') };
-      if (/css/.test(file.type)) return { url: toDataUrl(await this.#style(text, file.url), 'text/css') };
+      if (/json/.test(file.type)) return { url: this.#embed(text, 'application/json') };
+      if (/css/.test(file.type)) return { url: this.#embed(await this.#style(text, file.url), 'text/css') };
       // The comment keeps two modules with equal text apart, and names them in DevTools.
       const code = `${this.#moduleCode(text, file.url, address.id)}\n//# sourceURL=${address.id}`;
-      return { url: toDataUrl(code, 'text/javascript') };
+      return { url: this.#embed(code, 'text/javascript') };
     } catch (error) {
       this.#problem(error, ref, address, 'script');
       return null;
     }
   }
 
-  #queueRuntime(found, base) {
-    for (const ref of found.scripts) this.#track(this.#runtimeResource(ref, base, 'script'));
-    for (const ref of found.styles) this.#track(this.#runtimeResource(ref, base, 'style'));
+  #queueRuntime(found, base, id) {
+    for (const [refs, use] of [[found.scripts, 'script'], [found.styles, 'style']]) {
+      for (const ref of refs) {
+        if (!this.#leadsOutside(ref, base, id)) this.#track(this.#runtimeResource(ref, base, use));
+      }
+    }
+  }
+
+  /**
+   * Whether a page would send a name written in a repository file to another site.
+   * With <base href="https://other.example/">, "plan.js" in a script would do that.
+   */
+  #leadsOutside(ref, base, id) {
+    if (!id.startsWith(`${REPO_ORIGIN}/`) || /^\s*(https:)?\/\//i.test(ref)) return false;
+    return resolveAddress(ref, base, this.repo).kind === 'site';
   }
 
   /** Prepares a file that a script names, so it is at hand when the script asks for it. */
@@ -372,7 +402,7 @@ export class Builder {
     try {
       const text = await this.sources.text(address);
       const content = use === 'script' ? this.#classicCode(text, address.id, base) : await this.#style(text, address.id);
-      const url = use === 'script' ? toDataUrl(content, 'text/javascript') : content;
+      const url = use === 'script' ? this.#embed(content, 'text/javascript') : content;
       this.#resources.set(address.id, url);
       if (address.kind === 'site') this.report({ kind: 'library', url: address.url });
     } catch (error) {
@@ -416,7 +446,14 @@ export class Builder {
         return null;
       }
     };
-    return embedStyles(text, base, load, this.#characters);
+    return embedStyles(text, base, {
+      load,
+      embed: this.#embed,
+      isOutside: (ref, from) => resolveAddress(ref, from, this.repo).kind === 'site',
+      characters: this.#characters,
+      sheets: new Map(),
+      cuts: 0,
+    });
   }
 
   /** Style sheets become <style> elements. All other links are removed: they are only hints. */
@@ -493,7 +530,7 @@ export class Builder {
     }
     try {
       const file = await this.sources.load(address);
-      return toDataUrl(file.bytes, file.type) + address.hash;
+      return this.#embed(file.bytes, file.type) + address.hash;
     } catch (error) {
       this.#problem(error, ref, address, 'image');
       return null;

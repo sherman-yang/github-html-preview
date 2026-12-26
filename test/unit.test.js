@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { resolveAddress, typeOf } from '../extension/lib/address.js';
 import { analyzeScript, applyEdits, quote } from '../extension/lib/scripts.js';
 import { parseSite, siteAllowed } from '../extension/lib/settings.js';
+import { toDataUrl } from '../extension/lib/sources.js';
 import { embedStyles } from '../extension/lib/styles.js';
 
 const repo = { owner: 'Own', name: 'Repo', commit: 'c'.repeat(40), ref: 'feat/x' };
@@ -71,10 +72,34 @@ test('styles: only what is needed is loaded', async () => {
     return ref.includes('gone') ? null : { bytes: new TextEncoder().encode('x'), type: 'font/woff2', base: ref };
   };
   const css = '@font-face{font-family:a;src:local("A"),url(gone.woff2) format("woff2"),url(a.woff) format("woff");unicode-range:U+41-5A}@font-face{src:url(b.woff2);unicode-range:U+4??}/* url(no.png) */p{background:url( "i.png" ),url(#g)}';
-  const result = await embedStyles(css, base, load, new Set([65]));
+  const page = { load, embed: toDataUrl, isOutside: (ref) => ref.startsWith('https:'), characters: new Set([65]), sheets: new Map(), cuts: 0 };
+  const result = await embedStyles(css, base, page);
   assert.deepEqual(asked, ['font gone.woff2', 'font a.woff', 'image i.png']);
   assert.match(result, /src:local\("A"\), url\("data:font/);
   assert.match(result, /url\(#g\)/);
+
+  // Fonts of other sites: the same files for every page.
+  const parts = (family, count) => Array.from({ length: count }, (_, i) => `@font-face{font-family:${family};src:url(https://a.example/${family}${i}.woff2);unicode-range:U+${(65 + i * 256).toString(16)}}`).join('');
+  const outside = async (text, characters) => {
+    asked.length = 0;
+    await embedStyles(text, base, { ...page, characters: new Set(characters) });
+    return asked.length;
+  };
+  for (const characters of [[], [65], [0x4e00]]) {
+    assert.equal(await outside(parts('small', 12), characters), 12);
+    assert.equal(await outside(parts('large', 13), characters), 1);
+  }
+  await outside('@font-face{src:url(gone.woff2),url(https://a.example/b.woff2)}', [65]);
+  assert.deepEqual(asked, ['font gone.woff2']);
+
+  // Style sheets in a circle: each is complete wherever it is imported.
+  const circle = { 'a.css': '@import "b.css";.a{}', 'b.css': '@import "a.css";.b{}' };
+  const sheets = { ...page, sheets: new Map(), load: async (ref) => ({ bytes: new TextEncoder().encode(circle[ref]), type: 'text/css', base: ref }) };
+  const inner = (text) => [...text.matchAll(/data:text\/css[^,]*;base64,([^"]+)/g)].map(([, code]) => Buffer.from(code, 'base64').toString());
+  const flat = (text) => text + inner(text).map(flat).join('');
+  const both = inner(await embedStyles('@import "a.css";@import "b.css";', base, sheets)).map(flat);
+  assert.equal(both.length, 2);
+  for (const text of both) assert.ok(text.includes('.a{}') && text.includes('.b{}'), text);
 });
 
 test('store texts: every language is complete and within the limits', () => {

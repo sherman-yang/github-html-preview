@@ -129,7 +129,7 @@ function open(path, hash = '', hold = false) {
 async function openLink(mine, address) {
   let path = address.path;
   if (path === '' || path.endsWith('/')) path += 'index.html';
-  if (!isHtmlPath(path)) return openOnGitHub(path, address.hash);
+  if (!isHtmlPath(path)) return openOnGitHub(mine, path, address.hash);
   try {
     // A separate Sources object, so this page's file limit does not matter.
     const check = new Sources(repo, settings);
@@ -142,9 +142,22 @@ async function openLink(mine, address) {
   if (preview === mine) open(path, address.hash, mine.scripts || entries[current].hold);
 }
 
-function openOnGitHub(path, hash = '') {
+/**
+ * Opens a file on GitHub in a new tab. A script could ask for this without a click,
+ * so then the user decides.
+ */
+function openOnGitHub(mine, path, hash = '') {
   const { owner, name, commit } = repo;
-  window.open(`https://github.com/${encodePath(`${owner}/${name}`)}/blob/${commit}/${encodePath(path)}${hash}`, '_blank', 'noopener');
+  const url = `https://github.com/${encodePath(`${owner}/${name}`)}/blob/${commit}/${encodePath(path)}${hash}`;
+  const openTab = () => window.open(url, '_blank', 'noopener');
+  if (navigator.userActivation.isActive || !mine.scripts) return openTab();
+  showNotice(`The page wants to open ${path} on GitHub`, [{
+    label: 'Open on GitHub',
+    run() {
+      hideNotice();
+      openTab();
+    },
+  }]);
 }
 
 // ---- Requests from the page. Everything in them is untrusted. ----
@@ -173,7 +186,7 @@ const EVENTS = {
     if (address.kind !== 'repo') {
       if (address.kind !== 'inline') showNotice(`Link to another site: ${address.url}`, [copyAction(address.url)]);
     } else if (newTab) {
-      openOnGitHub(address.path, address.hash);
+      openOnGitHub(mine, address.path, address.hash);
     } else {
       openLink(mine, address);
     }
