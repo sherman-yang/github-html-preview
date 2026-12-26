@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Repo HTML – GitHub 미리보기"
+  },
+  "extDescription": {
+    "message": "내 GitHub 저장소의 HTML 파일을 클릭 한 번으로 미리 봅니다. 비공개 저장소 지원. Markdown으로는 만들 수 없는 대화형 페이지를 보여 줍니다. 스크립트는 네트워크에 접근할 수 없습니다."
+  }
+}

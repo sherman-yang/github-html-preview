@@ -1,0 +1,31 @@
+O GitHub mostra arquivos HTML como código-fonte. O Repo HTML é um visualizador de HTML para arquivos no GitHub. Ele adiciona um botão Preview que mostra a página pronta: um relatório, documentação, um protótipo ou um gráfico, no mesmo lugar do arquivo.
+
+Recomendado para as páginas web dos seus próprios repositórios. O Markdown é ótimo para texto e, no GitHub, até desenha alguns diagramas. Mas o GitHub remove dele os scripts e os estilos personalizados. Uma página HTML pode fazer muito mais: layout e cores próprios, gráficos interativos, tabelas que você ordena e filtra, abas e calculadoras. Deixe essas páginas ao lado do seu código e abra-as com um clique.
+
+O diferencial é o isolamento. A página pode executar seu JavaScript, mas sem acesso à rede: o Chrome bloqueia as conexões que ela tentar. O objetivo é que o conteúdo de repositórios privados permaneça no seu navegador. Nenhuma proteção é perfeita: desligue os scripts em páginas nas quais você não confia.
+
+O QUE VOCÊ TEM
+• Páginas completas, não só arquivos avulsos: CSS, imagens, fontes, scripts e dados vêm do mesmo repositório e da mesma versão
+• Links entre páginas funcionam, com Voltar e Avançar
+• Repositórios privados com a sua sessão atual do GitHub, sem token nem outro login
+• Módulos JavaScript, gráficos e scripts que carregam outros scripts
+• Uma lista clara do que foi bloqueado, do que falta e das bibliotecas baixadas
+• Opções para desligar scripts ou bibliotecas externas e limitar de quais sites elas podem vir
+
+COMO FUNCIONA O ISOLAMENTO
+1. O Repo HTML lê a página e todos os scripts sem executá-los.
+2. Baixa as bibliotecas indicadas, sem cookies e sem revelar qual página você está vendo.
+3. Coloca tudo na página, fecha a rede e só então executa os scripts.
+
+BOM SABER
+• Páginas que precisam de um servidor ou API ativos, ou de uma etapa de build, não funcionam por completo.
+• Como em qualquer download, o site da biblioteca vê seu endereço IP e o arquivo pedido. Você pode desligar isso.
+• Problema conhecido: uma página cujos scripts escondem um salto para o endereço vazio about:blank pode fazer o próprio Chrome fechar. Desligue os scripts em páginas nas quais você não confia.
+
+PERMISSÕES
+• github.com e seus servidores de arquivos: adicionar o botão e carregar os arquivos visualizados
+• Armazenamento: guardar suas configurações no seu computador
+• Configurações de privacidade: desligar o pré-carregamento de páginas do Chrome enquanto a prévia está aberta, pois ele poderia revelar nomes de sites. Sua configuração volta ao fechar
+• Outros sites: somente se você autorizar
+
+Sem conta, sem análise de uso e sem servidores nossos. O Repo HTML é um projeto independente. Não é feito, patrocinado nem endossado pelo GitHub. GitHub é uma marca da GitHub, Inc.

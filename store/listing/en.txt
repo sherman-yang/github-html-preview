@@ -1,0 +1,31 @@
+GitHub shows HTML files as source code. Repo HTML is an HTML viewer for files on GitHub. It adds a Preview button that shows the finished page: a report, documentation, a prototype or a chart, right where the file is.
+
+Recommended for the web pages in your own repositories. Markdown is great for text, and on GitHub it can even draw some diagrams. But GitHub removes scripts and custom styles from it. An HTML page can do much more: your own layout and colours, interactive charts, tables you can sort and filter, tabs and calculators. Keep such pages next to your code and open them with one click.
+
+What makes it different is the seal. A page can run its JavaScript, but without network access: Chrome blocks the connections it tries to make. This is meant to keep the contents of private repositories in your browser. No protection is perfect, so turn scripts off for pages you don’t trust.
+
+WHAT YOU GET
+• Real pages, not only single files: CSS, images, fonts, scripts and data files load from the same repository and the same version
+• Links between pages work, with Back and Forward
+• Private repositories work with the GitHub session you already have. No token, no extra sign-in
+• JavaScript modules, charts and scripts that load other scripts
+• A clear list of what was blocked, what is missing and which libraries were downloaded
+• Switches to turn off scripts or outside libraries, and a list to limit which sites libraries may come from
+
+HOW THE SEAL WORKS
+1. Repo HTML reads the page and all its scripts without running them.
+2. It downloads the libraries they name, without cookies and without telling the site which page you are viewing.
+3. It puts everything into the page, closes the network, and only then lets scripts run.
+
+GOOD TO KNOW
+• Pages that need a live server or API, or a build step first, won’t work fully.
+• A library site sees your IP address and the file requested, as with any download. You can turn this off.
+• Known problem: a page whose scripts hide a jump to the empty address about:blank can make Chrome itself close. Turn scripts off for pages you don’t trust.
+
+PERMISSIONS
+• github.com and its file servers: add the button and load the files you preview
+• Storage: keep your settings on your computer
+• Privacy settings: turn off Chrome’s page preloading while a preview is open, because preloading could reveal site names. Your own setting comes back when you close it
+• Other sites: only if you authorize one yourself
+
+No account, no analytics, no server of ours. Repo HTML is an independent project. It is not made, sponsored or endorsed by GitHub. GitHub is a trademark of GitHub, Inc.

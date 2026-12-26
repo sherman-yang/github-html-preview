@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Repo HTML – GitHub 用プレビュー"
+  },
+  "extDescription": {
+    "message": "自分の GitHub リポジトリの HTML ファイルをワンクリックでプレビュー。プライベートにも対応。Markdown ではできない対話型ページを表示します。スクリプトはネットワークにアクセスできません。"
+  }
+}

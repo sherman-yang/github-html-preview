@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Repo HTML – Aperçu pour GitHub"
+  },
+  "extDescription": {
+    "message": "Aperçu des fichiers HTML de vos dépôts GitHub, même privés : pages interactives impossibles en Markdown. Scripts sans accès réseau."
+  }
+}

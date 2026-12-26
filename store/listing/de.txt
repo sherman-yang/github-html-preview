@@ -1,0 +1,31 @@
+GitHub zeigt HTML-Dateien als Quelltext. Repo HTML ist ein HTML-Viewer für Dateien auf GitHub. Es ergänzt eine Preview-Schaltfläche, die die fertige Seite zeigt: einen Bericht, eine Dokumentation, einen Prototyp oder ein Diagramm, direkt am Ort der Datei.
+
+Empfohlen für die Webseiten in Ihren eigenen Repositorys. Markdown eignet sich gut für Text und kann auf GitHub sogar einige Diagramme zeichnen. GitHub entfernt daraus aber Skripte und eigene Stile. Eine HTML-Seite kann viel mehr: eigenes Layout und eigene Farben, interaktive Diagramme, sortierbare und filterbare Tabellen, Tabs und Rechner. Legen Sie solche Seiten neben Ihren Code und öffnen Sie sie mit einem Klick.
+
+Das Besondere ist die Abschottung. Die Seite darf ihr JavaScript ausführen, aber ohne Netzwerkzugriff: Chrome blockiert die Verbindungen, die sie versucht. So soll der Inhalt privater Repositorys in Ihrem Browser bleiben. Kein Schutz ist perfekt. Schalten Sie deshalb bei Seiten, denen Sie nicht vertrauen, die Skripte aus.
+
+FUNKTIONEN
+• Ganze Seiten statt einzelner Dateien: CSS, Bilder, Schriften, Skripte und Daten kommen aus demselben Repository und derselben Version
+• Links zwischen Seiten funktionieren, mit Zurück und Vorwärts
+• Private Repositorys mit Ihrer bestehenden GitHub-Sitzung, ohne Token und ohne weitere Anmeldung
+• JavaScript-Module, Diagramme und Skripte, die weitere Skripte laden
+• Eine klare Liste, was blockiert wurde, was fehlt und welche Bibliotheken geladen wurden
+• Schalter für Skripte und fremde Bibliotheken sowie eine Liste erlaubter Websites
+
+SO FUNKTIONIERT DIE ABSCHOTTUNG
+1. Repo HTML liest die Seite und alle Skripte, ohne sie auszuführen.
+2. Es lädt die genannten Bibliotheken, ohne Cookies und ohne zu verraten, welche Seite Sie ansehen.
+3. Es fügt alles in die Seite ein, schließt das Netzwerk und startet erst dann die Skripte.
+
+GUT ZU WISSEN
+• Seiten, die einen laufenden Server, eine API oder einen Build-Schritt brauchen, funktionieren nicht vollständig.
+• Wie bei jedem Download sieht die Website der Bibliothek Ihre IP-Adresse und die angeforderte Datei. Das lässt sich abschalten.
+• Bekanntes Problem: Eine Seite, deren Skripte einen Sprung zur leeren Adresse about:blank verbergen, kann Chrome selbst zum Absturz bringen. Schalten Sie bei Seiten, denen Sie nicht vertrauen, die Skripte aus.
+
+BERECHTIGUNGEN
+• github.com und seine Dateiserver: Schaltfläche einfügen und angezeigte Dateien laden
+• Speicher: Einstellungen auf Ihrem Computer ablegen
+• Datenschutzeinstellungen: das Vorabladen von Seiten in Chrome abschalten, solange eine Vorschau offen ist, weil es Namen von Websites verraten könnte. Danach gilt wieder Ihre Einstellung
+• Andere Websites: nur, wenn Sie sie selbst freigeben
+
+Kein Konto, keine Analyse, kein eigener Server. Repo HTML ist ein unabhängiges Projekt. Es wird nicht von GitHub hergestellt, gesponsert oder empfohlen. GitHub ist eine Marke von GitHub, Inc.

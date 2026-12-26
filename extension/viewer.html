@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Repo HTML</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="viewer.css">
+    <script type="module" src="viewer.js"></script>
+  </head>
+  <body>
+    <header role="toolbar" aria-label="Preview">
+      <button id="back" class="icon" title="Back" aria-label="Back" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.8 3.2 5 8l4.8 4.8"/></svg>
+      </button>
+      <button id="forward" class="icon" title="Forward" aria-label="Forward" disabled>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.2 11 8l-4.8 4.8"/></svg>
+      </button>
+      <button id="reload" class="icon" title="Reload preview" aria-label="Reload preview">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5V5h-2.5"/></svg>
+      </button>
+      <span id="location"><bdi id="path"></bdi><span id="version"></span></span>
+      <button id="load" title="Another page opened this one, so its new libraries are downloaded only when you click here" hidden>Load libraries</button>
+      <button id="details"aria-expanded="false" aria-controls="panel" hidden></button>
+      <label title="Run the JavaScript of previewed pages"><input type="checkbox" id="scripts"> Scripts</label>
+      <label title="Download libraries that pages load from other sites"><input type="checkbox" id="libraries"> Libraries</label>
+      <button id="settings" class="icon" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7"/><circle cx="10.5" cy="4.5" r="1.5"/><circle cx="5.5" cy="11.5" r="1.5"/></svg>
+      </button>
+      <button id="close" title="Close preview (Esc)">Close</button>
+    </header>
+    <div id="notice" role="status" hidden><span id="notice-text"></span><span id="notice-actions"></span></div>
+    <section id="panel" aria-label="Details" hidden></section>
+    <main id="stage" aria-busy="true"></main>
+  </body>
+</html>

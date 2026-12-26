@@ -1,0 +1,31 @@
+GitHub hiển thị tệp HTML dưới dạng mã nguồn. Repo HTML là trình xem HTML cho các tệp trên GitHub. Tiện ích thêm nút Preview để hiện trang hoàn chỉnh: báo cáo, tài liệu, bản mẫu hoặc biểu đồ, ngay tại nơi có tệp.
+
+Khuyên dùng cho các trang web trong kho của chính bạn. Markdown rất phù hợp cho văn bản, và trên GitHub còn vẽ được một số sơ đồ. Nhưng GitHub loại bỏ script và kiểu tùy chỉnh khỏi đó. Trang HTML làm được nhiều hơn hẳn: bố cục và màu sắc riêng, biểu đồ tương tác, bảng có thể sắp xếp và lọc, thẻ và công cụ tính toán. Hãy để những trang như vậy cạnh mã nguồn và mở chúng chỉ với một cú nhấp.
+
+Điểm khác biệt là sự cách ly. Trang có thể chạy JavaScript của mình nhưng không có quyền truy cập mạng: Chrome chặn các kết nối mà trang cố tạo ra. Mục đích là giữ nội dung của kho riêng tư trong trình duyệt của bạn. Không có biện pháp bảo vệ nào hoàn hảo, vì vậy hãy tắt script với những trang bạn không tin tưởng.
+
+TÍNH NĂNG
+• Hiện cả trang, không chỉ một tệp: CSS, hình ảnh, phông chữ, script và dữ liệu được tải từ cùng kho và cùng phiên bản
+• Liên kết giữa các trang hoạt động, có nút Lùi và Tiến
+• Dùng phiên đăng nhập GitHub hiện có cho kho riêng tư, không cần token hay đăng nhập thêm
+• Hỗ trợ mô-đun JavaScript, biểu đồ và script tải script khác
+• Danh sách rõ ràng về những gì bị chặn, còn thiếu và các thư viện đã tải
+• Có thể tắt script hoặc thư viện bên ngoài, và giới hạn trang web cung cấp thư viện
+
+CÁCH CÁCH LY HOẠT ĐỘNG
+1. Repo HTML đọc trang và mọi script mà không chạy chúng.
+2. Tải các thư viện được nêu tên, không gửi cookie và không cho biết bạn đang xem trang nào.
+3. Đưa mọi thứ vào trang, đóng mạng, rồi mới cho script chạy.
+
+CẦN BIẾT
+• Trang cần máy chủ, API đang hoạt động hoặc cần bước build trước sẽ không chạy đầy đủ.
+• Như mọi lượt tải xuống, trang cung cấp thư viện thấy địa chỉ IP của bạn và tệp được yêu cầu. Bạn có thể tắt tính năng này.
+• Vấn đề đã biết: trang có script giấu lệnh chuyển đến địa chỉ trống about:blank có thể khiến chính Chrome bị đóng. Hãy tắt script với những trang bạn không tin tưởng.
+
+QUYỀN
+• github.com và máy chủ tệp của nó: thêm nút và tải các tệp bạn xem trước
+• Bộ nhớ: lưu cài đặt trên máy tính của bạn
+• Cài đặt quyền riêng tư: tắt tính năng tải trước trang của Chrome khi đang mở bản xem trước, vì nó có thể làm lộ tên trang web. Cài đặt của bạn được khôi phục khi đóng
+• Trang web khác: chỉ khi bạn tự cho phép
+
+Không cần tài khoản, không phân tích, không có máy chủ của chúng tôi. Repo HTML là dự án độc lập, không do GitHub tạo ra, tài trợ hay xác nhận. GitHub là nhãn hiệu của GitHub, Inc.

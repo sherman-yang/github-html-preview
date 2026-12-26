@@ -1,0 +1,31 @@
+GitHub pokazuje pliki HTML jako kod źródłowy. Repo HTML to przeglądarka plików HTML na GitHubie. Dodaje przycisk Preview, który pokazuje gotową stronę: raport, dokumentację, prototyp lub wykres, dokładnie tam, gdzie leży plik.
+
+Polecane do stron internetowych w Twoich własnych repozytoriach. Markdown świetnie nadaje się do tekstu, a na GitHubie potrafi nawet narysować niektóre diagramy. GitHub usuwa z niego jednak skrypty i własne style. Strona HTML potrafi znacznie więcej: własny układ i kolory, interaktywne wykresy, tabele z sortowaniem i filtrowaniem, karty i kalkulatory. Trzymaj takie strony obok kodu i otwieraj je jednym kliknięciem.
+
+Wyróżnia go izolacja. Strona może uruchamiać swój JavaScript, ale bez dostępu do sieci: Chrome blokuje połączenia, które próbuje nawiązać. Dzięki temu treść prywatnych repozytoriów ma pozostać w Twojej przeglądarce. Żadna ochrona nie jest doskonała, więc wyłącz skrypty na stronach, którym nie ufasz.
+
+CO OTRZYMUJESZ
+• Całe strony, a nie tylko pojedyncze pliki: CSS, obrazy, czcionki, skrypty i dane pochodzą z tego samego repozytorium i tej samej wersji
+• Linki między stronami działają, z przyciskami Wstecz i Dalej
+• Prywatne repozytoria z Twoją obecną sesją GitHub, bez tokena i bez dodatkowego logowania
+• Moduły JavaScript, wykresy i skrypty wczytujące inne skrypty
+• Czytelna lista tego, co zablokowano, czego brakuje i jakie biblioteki pobrano
+• Przełączniki skryptów i zewnętrznych bibliotek oraz lista dozwolonych stron
+
+JAK DZIAŁA IZOLACJA
+1. Repo HTML czyta stronę i wszystkie skrypty, nie uruchamiając ich.
+2. Pobiera wskazane biblioteki, bez plików cookie i bez ujawniania, którą stronę oglądasz.
+3. Umieszcza wszystko w stronie, zamyka sieć i dopiero wtedy uruchamia skrypty.
+
+WARTO WIEDZIEĆ
+• Strony wymagające działającego serwera, API lub wcześniejszej kompilacji nie zadziałają w pełni.
+• Jak przy każdym pobieraniu, strona biblioteki widzi Twój adres IP i żądany plik. Możesz to wyłączyć.
+• Znany problem: strona, której skrypty ukrywają przejście do pustego adresu about:blank, może spowodować zamknięcie samego Chrome. Wyłącz skrypty na stronach, którym nie ufasz.
+
+UPRAWNIENIA
+• github.com i jego serwery plików: dodanie przycisku i wczytanie oglądanych plików
+• Pamięć: zapis ustawień na Twoim komputerze
+• Ustawienia prywatności: wyłączenie wstępnego ładowania stron w Chrome, gdy podgląd jest otwarty, bo mogłoby ujawnić nazwy stron. Po zamknięciu wraca Twoje ustawienie
+• Inne strony: tylko jeśli sam je dopuścisz
+
+Bez konta, bez analityki i bez naszych serwerów. Repo HTML to niezależny projekt. Nie jest tworzony, sponsorowany ani polecany przez GitHub. GitHub jest znakiem towarowym GitHub, Inc.

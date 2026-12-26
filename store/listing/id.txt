@@ -1,0 +1,31 @@
+GitHub menampilkan file HTML sebagai kode sumber. Repo HTML adalah penampil HTML untuk file di GitHub. Ekstensi ini menambahkan tombol Preview yang menampilkan halaman jadi: laporan, dokumentasi, prototipe, atau grafik, tepat di tempat file itu berada.
+
+Direkomendasikan untuk halaman web di repositori Anda sendiri. Markdown bagus untuk teks, dan di GitHub bahkan dapat menggambar beberapa diagram. Namun GitHub menghapus skrip dan gaya khusus darinya. Halaman HTML bisa jauh lebih banyak: tata letak dan warna sendiri, grafik interaktif, tabel yang dapat diurutkan dan difilter, tab, dan kalkulator. Simpan halaman seperti itu di samping kode Anda dan buka dengan sekali klik.
+
+Keunikannya adalah isolasi. Halaman dapat menjalankan JavaScript-nya, tetapi tanpa akses jaringan: Chrome memblokir koneksi yang dicobanya. Tujuannya agar isi repositori privat tetap berada di browser Anda. Tidak ada perlindungan yang sempurna, jadi matikan skrip untuk halaman yang tidak Anda percayai.
+
+YANG ANDA DAPATKAN
+• Halaman utuh, bukan hanya satu file: CSS, gambar, font, skrip, dan data dimuat dari repositori dan versi yang sama
+• Tautan antarhalaman berfungsi, lengkap dengan Kembali dan Maju
+• Repositori privat dengan sesi GitHub Anda saat ini, tanpa token atau login tambahan
+• Modul JavaScript, grafik, dan skrip yang memuat skrip lain
+• Daftar jelas tentang apa yang diblokir, apa yang hilang, dan pustaka yang diunduh
+• Pilihan untuk mematikan skrip atau pustaka luar dan membatasi situs asal pustaka
+
+CARA KERJA ISOLASI
+1. Repo HTML membaca halaman dan semua skripnya tanpa menjalankannya.
+2. Mengunduh pustaka yang disebutkan, tanpa cookie dan tanpa memberi tahu halaman yang Anda lihat.
+3. Memasukkan semuanya ke halaman, menutup jaringan, lalu barulah menjalankan skrip.
+
+PERLU DIKETAHUI
+• Halaman yang memerlukan server atau API aktif, atau langkah build, tidak akan berfungsi sepenuhnya.
+• Seperti unduhan lainnya, situs pustaka melihat alamat IP Anda dan file yang diminta. Fitur ini dapat dimatikan.
+• Masalah yang diketahui: halaman yang skripnya menyembunyikan lompatan ke alamat kosong about:blank dapat membuat Chrome tertutup. Matikan skrip untuk halaman yang tidak Anda percayai.
+
+IZIN
+• github.com dan server filenya: menambahkan tombol dan memuat file yang dipratinjau
+• Penyimpanan: menyimpan setelan di komputer Anda
+• Setelan privasi: mematikan pramuat halaman Chrome selama pratinjau terbuka, karena dapat mengungkap nama situs. Setelan Anda kembali saat ditutup
+• Situs lain: hanya jika Anda mengizinkannya
+
+Tanpa akun, tanpa analitik, tanpa server kami. Repo HTML adalah proyek independen. Tidak dibuat, disponsori, atau didukung oleh GitHub. GitHub adalah merek dagang GitHub, Inc.

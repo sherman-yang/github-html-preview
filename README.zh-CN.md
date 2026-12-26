@@ -1,0 +1,81 @@
+# Repo HTML – GitHub 网页预览
+
+[English](README.md)
+
+一个 Chrome 插件,把 GitHub 上的 HTML 文件显示成渲染后的网页。页面脚本可以运行,但没有网络访问权限,目的是让你的数据留在浏览器里。没有任何保护是完美的,预览不信任的页面时请关闭脚本。
+
+**推荐用来查看你自己仓库中的网页。** Markdown 很适合写文字,在 GitHub 上还能画一些图表,但 GitHub 会去掉其中的脚本和自定义样式。HTML 网页能做的多得多:自己的版式和配色、交互式图表、可排序和筛选的表格、标签页和计算器。把这样的网页和代码放在一起,一键就能打开。
+
+![在 GitHub 上预览报告](store/images/1-preview.png)
+
+## 功能
+
+- **一键预览。** 在 GitHub 的 Raw 按钮旁边增加 Preview 按钮。点击之前不获取任何内容。
+- **完整网页。** CSS、图片、字体、脚本和数据文件都从同一仓库、同一提交加载。
+- **私有仓库。** 使用你现有的 GitHub 登录状态,无需令牌,无需另外登录。
+- **封闭运行。** 脚本运行时没有网络权限。列表会显示拦截了什么、缺少什么、下载了什么。
+- **页面跳转。** 同一仓库的页面在预览中打开,支持后退和前进。如果该页面需要新的外部库,点击 **Load libraries**。
+- **由你控制。** 可以关闭脚本或外部库,也可以只允许名单中的网站。
+
+## 封闭的原理
+
+1. Repo HTML 先读取页面和所有脚本,包括由其他脚本加载的脚本,但不运行它们。
+2. 由插件自己下载其中写明的库,不带 Cookie,也不带你正在看的页面地址。
+3. 把所有内容嵌入页面,然后才在没有网络访问权限的框架中运行脚本。
+
+细节见 [DESIGN.zh-CN.md](DESIGN.zh-CN.md);其他网站仍能看到什么,见 [PRIVACY.zh-CN.md](PRIVACY.zh-CN.md)。
+
+## 从本文件夹安装
+
+1. 打开 `chrome://extensions`,开启**开发者模式**。
+2. 点击**加载未打包的扩展程序**,选择 `extension` 文件夹。
+3. 在 GitHub 上打开一个 `.html` 文件,点击 **Preview**。
+
+需要 Chrome 145 或更高版本。
+
+## 不支持的情况
+
+- 需要实时服务器或 API,或需要先构建的页面,例如 React 或 Vue 源码。
+- 其他网站的图片、音频和视频。
+- 用 `<frameset>` 构建的页面,以及朗读文字。
+- 外部库在页面运行中才下载的文件。
+- 需要超过 300 个文件或 50 MB 的页面。
+- PR 页面和 Gist。
+
+**已知问题:** 预览的页面跳转到空白地址 `about:blank` 时,Chrome 本身会崩溃,所有标签页都会关闭。Repo HTML 会拦住页面中直接写明的跳转,但看不到脚本隐藏的跳转,例如用 `eval` 运行的代码。预览不信任的页面时请关闭脚本。
+
+## 设置
+
+| 设置 | 默认 | 含义 |
+|---|---|---|
+| Run scripts(运行脚本) | 开 | 预览不信任的页面时请关闭。链接仍然可用。 |
+| Load libraries from other sites(加载外部库) | 开 | 页面中写明的 JavaScript、CSS 和字体。 |
+| Site list(网站名单) | 空 | 空:允许所有网站。有内容:只允许名单中的网站。 |
+| Authorized sites(已授权的网站) | 无 | 用于只有经你许可才让插件下载的网站。 |
+
+## 开发
+
+需要 Node.js 22 或更高版本。
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+| 命令 | 作用 |
+|---|---|
+| `npm run lint` | 检查代码风格 |
+| `npm test` | 在 Chromium 中运行全部测试,由本机服务器模拟 GitHub、库网站和攻击者 |
+| `npm run test:live` | 在真实的 github.com 上试用公开页面 |
+| `npm run icons` | 用 `scripts/icon.svg` 生成图标 |
+| `npm run store` | 用 `demo/` 中的报告生成商店图片 |
+| `npm run package` | 检查代码,生成 `dist/repo-html-<版本>.zip`,并测试这个安装包 |
+
+插件没有构建步骤:`extension/` 就是最终发布的内容。发布方法见 [store/PUBLISHING.zh-CN.md](store/PUBLISHING.zh-CN.md)。
+
+## 许可证
+
+[MIT](LICENSE)。内置的解析器 [acorn](https://github.com/acornjs/acorn) 同样使用 MIT 许可证。
+
+Repo HTML 是独立项目,并非由 GitHub 制作、赞助或认可。GitHub 是 GitHub, Inc. 的商标。

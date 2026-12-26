@@ -1,0 +1,6 @@
+body { width: 280px; padding: 14px 16px 16px; }
+h1 { margin: 0 0 10px; font-size: 14px; }
+label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+label input { margin-top: 4px !important; }
+small { display: block; color: var(--muted); font-size: 12px; }
+button { width: 100%; margin-top: 10px; }

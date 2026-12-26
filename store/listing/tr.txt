@@ -1,0 +1,31 @@
+GitHub, HTML dosyalarını kaynak kodu olarak gösterir. Repo HTML, GitHub’daki dosyalar için bir HTML görüntüleyicidir. Bir Preview düğmesi ekler ve bitmiş sayfayı dosyanın bulunduğu yerde gösterir: bir rapor, belge, prototip veya grafik.
+
+Kendi depolarınızdaki web sayfaları için önerilir. Markdown metin için çok uygundur, GitHub’da bazı diyagramları bile çizebilir. Ancak GitHub, betikleri ve özel stilleri kaldırır. Bir HTML sayfası çok daha fazlasını yapabilir: kendi düzeniniz ve renkleriniz, etkileşimli grafikler, sıralanıp filtrelenebilen tablolar, sekmeler ve hesaplayıcılar. Bu sayfaları kodunuzun yanında tutun ve tek tıkla açın.
+
+Onu farklı kılan yalıtımdır. Sayfa kendi JavaScript’ini çalıştırabilir, ancak ağ erişimi yoktur: Chrome, sayfanın kurmaya çalıştığı bağlantıları engeller. Amaç, özel depoların içeriğinin tarayıcınızda kalmasıdır. Hiçbir koruma kusursuz değildir; güvenmediğiniz sayfalarda betikleri kapatın.
+
+NELER SUNAR
+• Yalnızca tek dosya değil, tam sayfalar: CSS, görseller, yazı tipleri, betikler ve veriler aynı deponun aynı sürümünden yüklenir
+• Sayfalar arası bağlantılar Geri ve İleri ile çalışır
+• Özel depolar mevcut GitHub oturumunuzla açılır; belirteç veya ek giriş gerekmez
+• JavaScript modülleri, grafikler ve başka betikleri yükleyen betikler
+• Engellenenleri, eksikleri ve indirilen kitaplıkları gösteren açık bir liste
+• Betikleri veya dış kitaplıkları kapatma ve kitaplıkların geleceği siteleri sınırlama seçenekleri
+
+YALITIM NASIL ÇALIŞIR
+1. Repo HTML sayfayı ve tüm betikleri çalıştırmadan okur.
+2. Belirtilen kitaplıkları çerez göndermeden ve hangi sayfaya baktığınızı açıklamadan indirir.
+3. Her şeyi sayfaya yerleştirir, ağı kapatır ve betikleri ancak ondan sonra çalıştırır.
+
+BİLMENİZDE FAYDA VAR
+• Çalışan bir sunucu, API veya derleme adımı gerektiren sayfalar tam olarak çalışmaz.
+• Her indirmede olduğu gibi kitaplık sitesi IP adresinizi ve istenen dosyayı görür. Bunu kapatabilirsiniz.
+• Bilinen sorun: Betiklerinde boş adres about:blank’e geçişi gizleyen bir sayfa Chrome’un kendisinin kapanmasına yol açabilir. Güvenmediğiniz sayfalarda betikleri kapatın.
+
+İZİNLER
+• github.com ve dosya sunucuları: düğmeyi eklemek ve önizlenen dosyaları yüklemek
+• Depolama: ayarlarınızı bilgisayarınızda saklamak
+• Gizlilik ayarları: site adlarını açığa çıkarabileceği için önizleme açıkken Chrome’un sayfa ön yüklemesini kapatmak. Kapattığınızda kendi ayarınız geri gelir
+• Diğer siteler: yalnızca siz izin verirseniz
+
+Hesap yok, analiz yok, bize ait sunucu yok. Repo HTML bağımsız bir projedir. GitHub tarafından yapılmamış, desteklenmemiş veya onaylanmamıştır. GitHub, GitHub, Inc. şirketinin ticari markasıdır.

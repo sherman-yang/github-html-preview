@@ -1,0 +1,15 @@
+# Changelog
+
+[中文](CHANGELOG.zh-CN.md)
+
+## 1.0.0
+
+First version.
+
+- Preview button on `.html` and `.htm` files on GitHub, private repositories included.
+- Loads CSS, images, fonts, scripts, modules and data files from the same commit.
+- Finds and downloads outside libraries before any page script runs, then runs scripts without network access.
+- Links between pages, with Back and Forward. New outside libraries on such pages load after a click.
+- List of blocked, missing, failed and downloaded files.
+- Switches for scripts and outside libraries, a site list and per-site authorization.
+- Light and dark themes. Store texts in 15 languages.

@@ -1,0 +1,31 @@
+GitHub affiche les fichiers HTML sous forme de code source. Repo HTML est une visionneuse HTML pour les fichiers sur GitHub. Elle ajoute un bouton Preview qui montre la page finie : un rapport, une documentation, un prototype ou un graphique, là où se trouve le fichier.
+
+Recommandé pour les pages web de vos propres dépôts. Markdown convient très bien au texte et, sur GitHub, il peut même dessiner certains diagrammes. Mais GitHub en retire les scripts et les styles personnalisés. Une page HTML peut faire bien plus : votre mise en page et vos couleurs, des graphiques interactifs, des tableaux à trier et à filtrer, des onglets et des calculateurs. Gardez ces pages à côté de votre code et ouvrez-les en un clic.
+
+Sa particularité est l’isolement. La page peut exécuter son JavaScript, mais sans accès au réseau : Chrome bloque les connexions qu’elle tente. Le but est que le contenu des dépôts privés reste dans votre navigateur. Aucune protection n’est parfaite : désactivez les scripts pour les pages auxquelles vous ne faites pas confiance.
+
+FONCTIONS
+• De vraies pages, pas seulement des fichiers isolés : CSS, images, polices, scripts et données viennent du même dépôt et de la même version
+• Les liens entre pages fonctionnent, avec Précédent et Suivant
+• Dépôts privés avec votre session GitHub actuelle, sans jeton ni autre connexion
+• Modules JavaScript, graphiques et scripts qui chargent d’autres scripts
+• Une liste claire de ce qui est bloqué, de ce qui manque et des bibliothèques téléchargées
+• Des options pour couper les scripts ou les bibliothèques externes et limiter leurs sites d’origine
+
+COMMENT L’ISOLEMENT FONCTIONNE
+1. Repo HTML lit la page et tous ses scripts sans les exécuter.
+2. Il télécharge les bibliothèques indiquées, sans cookies et sans révéler la page consultée.
+3. Il intègre le tout à la page, ferme le réseau, puis seulement exécute les scripts.
+
+À SAVOIR
+• Les pages qui ont besoin d’un serveur ou d’une API en service, ou d’une étape de compilation, ne fonctionneront pas entièrement.
+• Comme pour tout téléchargement, le site d’une bibliothèque voit votre adresse IP et le fichier demandé. Vous pouvez désactiver cette fonction.
+• Problème connu : une page dont les scripts cachent un saut vers l’adresse vide about:blank peut faire planter Chrome lui-même. Désactivez les scripts pour les pages auxquelles vous ne faites pas confiance.
+
+AUTORISATIONS
+• github.com et ses serveurs de fichiers : ajouter le bouton et charger les fichiers affichés
+• Stockage : conserver vos réglages sur votre ordinateur
+• Réglages de confidentialité : couper le préchargement des pages de Chrome pendant l’aperçu, car il pourrait révéler des noms de sites. Votre réglage revient à la fermeture
+• Autres sites : uniquement si vous les autorisez
+
+Sans compte, sans statistiques et sans serveur de notre part. Repo HTML est un projet indépendant. Il n’est ni créé, ni parrainé, ni approuvé par GitHub. GitHub est une marque de GitHub, Inc.

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Repo HTML – GitHub 網頁預覽"
+  },
+  "extDescription": {
+    "message": "一鍵預覽你 GitHub 儲存庫中的 HTML 檔案,支援私人儲存庫:顯示 Markdown 做不到的互動式網頁。指令碼沒有網路存取權限。"
+  }
+}

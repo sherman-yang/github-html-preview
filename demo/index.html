@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Quarterly report</title>
+    <link rel="stylesheet" href="report.css">
+  </head>
+  <body>
+    <nav><strong>Coastline Sensors</strong><a href="index.html" aria-current="page">Overview</a><a href="method.html">Method</a><a href="method.html#sources">Sources</a></nav>
+    <main>
+      <h1>Sensor report, third quarter</h1>
+      <p class="lead">Built by a script and committed next to the code. The chart is drawn by JavaScript from <code>data/readings.json</code>.</p>
+      <section class="cards" id="cards"></section>
+      <section class="panel"><h2>Average temperature by week</h2><svg id="chart" viewBox="0 0 900 260" role="img" aria-label="Line chart of weekly temperatures"></svg></section>
+      <section class="panel"><h2>Stations</h2><table id="stations"><thead><tr><th>Station</th><th>Readings</th><th>Uptime</th><th>Status</th></tr></thead><tbody></tbody></table></section>
+    </main>
+    <script type="module" src="report.js"></script>
+  </body>
+</html>
