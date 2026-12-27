@@ -65,7 +65,7 @@ gh repo edit sherman-yang/github-html-preview --visibility public --accept-visib
 npm run package
 ```
 
-这条命令会检查代码、用打包后的文件运行全部测试,并生成 `dist/repo-html-<版本>.zip`。只要有测试失败,就不会生成安装包。它还会生成 `dist/store-form.html`:在浏览器中打开,第 5 到 9 步的文字都可以在那里逐项一键复制。然后检查 GitHub 上的真实页面:
+这条命令会检查代码、用打包后的文件运行全部测试,并生成 `dist/repo-html-<版本>.zip`。只要有测试失败,就不会生成安装包。它还会生成 `dist/store-form.html`,完成第 3 到 10 步最方便的方法就是用它:在浏览器里打开,从上到下照着做。后台的每个字段对应一张卡片,写明要做什么,并能一键复制文字或文件路径。如果文字超过字段的长度上限,或图片尺寸不对,脚本会停止。然后检查 GitHub 上的真实页面:
 
 ```bash
 npm run test:live
@@ -80,27 +80,44 @@ npm run test:live
 
 ## 6. Store listing(商店信息)标签页
 
-| 字段 | 内容 |
+切换标签页之前,先点 **Save draft**。后台的顺序可能不同,请按名称对照。
+
+| 字段 | 怎么填 |
 |---|---|
-| 名称和摘要 | 从安装包读取,共 15 种语言(`extension/_locales`) |
-| 说明 | 每种语言一个文件,见下表 |
-| 类别 | Developer Tools(开发者工具) |
-| 商店图标 | `extension/icons/icon128.png` |
-| 截图 | `store/images/1-preview.png` 到 `5-control.png` |
-| 小宣传图 | `store/images/promo-small.png` |
-| 大宣传图 | `store/images/promo-marquee.png` |
-| 宣传视频 | 留空 |
+| Current editing language(当前编辑语言) | 先选英语 |
+| 名称和简短说明 | 不用填:从安装包读取,共 15 种语言(`extension/_locales`) |
+| Description(介绍) | 粘贴 `store/listing/en.txt` |
+| Category(类别) | Developer Tools |
+| Store icon(商店图标) | `extension/icons/icon128.png` |
+| Global promo video(全局宣传视频) | 留空 |
+| Global screenshots(全局截图) | 下面的五个文件 |
+| Localized promo video(分语言宣传视频) | 留空 |
+| Localized screenshots(分语言截图) | 留空 |
+| Small promo tile(小宣传图) | `store/images/promo-small.png` |
+| Marquee promo tile(大宣传图) | `store/images/promo-marquee.png` |
+| Official URL(官方网址) | 保持原样 |
 | 主页和支持网址 | 见第 3 步 |
-| 成人内容 | 关闭 |
+| Mature content(成人内容) | 保持关闭 |
+
+**Global screenshots(全局截图),** 按这个顺序:
+
+| 顺序 | 文件 | 图中标题 |
+|---|---|---|
+| 1 | `store/images/1-preview.png` | See HTML files on GitHub as finished pages |
+| 2 | `store/images/2-interactive.png` | Show your project in ways Markdown can’t |
+| 3 | `store/images/3-one-click.png` | One click, right next to the file |
+| 4 | `store/images/4-sealed.png` | Scripts run without network access |
+| 5 | `store/images/5-control.png` | You decide what may load |
+
+它们供所有语言使用。分语言截图只属于一种语言,而且商店会[把它们排在全局截图之前](https://developer.chrome.com/docs/webstore/cws-dashboard-listing),同样的图片就会出现两次。Google 总共只要求至少一张截图。
 
 小宣传图虽是选填,也请上传。Google 会把[没有小宣传图的插件](https://developer.chrome.com/docs/webstore/images)排在有的后面。
 
-每种语言都要在标签页顶部的列表中选择,然后粘贴整个文件:
+其他每种语言:在 **Current editing language** 中选择它,把整个文件粘贴到 **Description**,其他都不用动:
 
 | 语言 | 文件 |
 |---|---|
 | 德语 | `store/listing/de.txt` |
-| 英语 | `store/listing/en.txt` |
 | 西班牙语 | `store/listing/es.txt` |
 | 法语 | `store/listing/fr.txt` |
 | 印度尼西亚语 | `store/listing/id.txt` |
@@ -115,7 +132,7 @@ npm run test:live
 | 简体中文 | `store/listing/zh_CN.txt` |
 | 繁体中文 | `store/listing/zh_TW.txt` |
 
-所有语言使用相同的截图。如果后台警告各语言内容不一致,这个警告[不会阻止](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)提交。
+如果后台警告各语言内容不一致,这个警告[不会阻止](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)提交。
 
 ## 7. Privacy(隐私)标签页
 
@@ -133,7 +150,9 @@ npm run test:live
 | `raw.githubusercontent.com`、`media.githubusercontent.com` | GitHub redirects file downloads to these hosts (raw files and Git LFS files). |
 | 可选的 `https://*/*` | Never requested as a whole. Some library sites do not allow cross-origin downloads. For those, the user can authorize that single site, and Chrome asks for confirmation. |
 
-**外部代码(Remote code):** 如果后台询问,选 **Yes**,并粘贴:
+后台可能让所有网站共用一个字段,也可能每个网站各有一个。表单页已把最后三行合成一段文字,两种情况都适用。
+
+**外部代码(Remote code):** 选 **Yes**,并粘贴:
 
 > Previewed pages contain scripts from the user's repository and the libraries those pages name. They run only inside frame.html, a sandboxed page declared in the manifest, with a separate origin, no extension APIs and a content security policy that names no website. This is the sandboxed-page exemption in the Manifest V3 requirements. Extension pages run only code contained in the package.
 
@@ -142,7 +161,7 @@ Google 的规则[豁免沙箱页面](https://developer.chrome.com/docs/webstore/
 **数据使用**
 
 - 勾选 **Website content**(网站内容):插件下载并显示用户预览的文件。这些文件在用户的电脑上处理,不会发给开发者。
-- 其他类型不勾选。
+- 其他八种类型不勾选。
 - 勾选全部三项声明。它们都属实:数据不出售、不用于无关用途、不用于信用评估。
 
 **隐私政策网址:** 见第 3 步。这个标签页的回答会显示给用户,必须与隐私政策一致。
@@ -159,17 +178,17 @@ Google 的规则[豁免沙箱页面](https://developer.chrome.com/docs/webstore/
 | Unlisted | 任何有链接的人 | 方便分享给少数人 | 搜索不到 |
 | Public | 所有人 | 能被搜索和评分 | 任何问题都会影响所有用户 |
 
-测试者在 **Account** 页面填写,只能用个人邮箱地址。
+选 Private 时,还要选 **Only trusted testers from the current publisher settings**。测试者的个人邮箱在 **Account** 页面的 **Trusted tester accounts** 中填写,用逗号分隔。
 
 ## 9. Test instructions(测试说明)标签页
 
-这个标签页是选填的。粘贴以下文字可以帮助审核人员:
+这个标签页是选填的。用户名和密码留空,把以下文字粘贴到 **Additional instructions**,可以帮助审核人员。该字段最多 500 个字符。然后点 **Save changes**。
 
-> To test: open https://github.com/mrdoob/three.js/blob/r160/examples/webgl_geometry_cube.html and click "Preview" next to "Raw". No account is needed.
+> Open https://github.com/mrdoob/three.js/blob/r160/examples/webgl_geometry_cube.html and click Preview next to Raw. No account is needed.
 >
-> How it works: (1) The viewer reads the HTML file and parses its scripts without running them. (2) It downloads the libraries they name, without cookies or referrer. (3) It embeds everything and shows the page in a sandboxed frame without network access. The list in the top bar shows what was blocked and downloaded.
+> The viewer parses the page's scripts without running them, downloads the libraries they name, embeds everything and shows the page in a sandboxed frame without network access. The list in the top bar shows what was blocked and downloaded.
 >
-> The code is not minified. The bundled parser, acorn 8.19.2 (vendor/acorn.mjs), is an unmodified copy of the file in the npm package.
+> The code is not minified. vendor/acorn.mjs is an unmodified copy of acorn 8.19.2 from npm.
 
 ## 10. 提交与审核
 

@@ -75,7 +75,7 @@ npm test
 | `npm run test:live` | 在真实的 github.com 上试用公开页面 |
 | `npm run icons` | 用 `scripts/icon.svg` 生成图标 |
 | `npm run store` | 用 `demo/` 中的项目生成商店图片 |
-| `npm run form` | 生成 `dist/store-form.html`,列出商店表单的每个字段,各带一个复制按钮 |
+| `npm run form` | 生成 `dist/store-form.html`,商店表单的每个字段一张卡片:写明怎么填,并可复制文字或文件路径 |
 | `npm run package` | 检查代码,生成 `dist/repo-html-<版本>.zip`,测试这个安装包,并生成商店表单。还需要 `zip` 和 `unzip` |
 
 插件没有构建步骤:`extension/` 就是最终发布的内容。发布方法见 [store/PUBLISHING.zh-CN.md](store/PUBLISHING.zh-CN.md)。

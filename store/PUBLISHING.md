@@ -65,7 +65,7 @@ To keep the code private, put only the text of [PRIVACY.md](../PRIVACY.md) on an
 npm run package
 ```
 
-This checks the code, runs all tests on the packed files and creates `dist/repo-html-<version>.zip`. If a test fails, there is no package. It also makes `dist/store-form.html`: open it in a browser, and copy the texts of steps 5 to 9 from there, field by field, with one click each. Then check real pages on GitHub:
+This checks the code, runs all tests on the packed files and creates `dist/repo-html-<version>.zip`. If a test fails, there is no package. It also makes `dist/store-form.html`, the easiest way through steps 3 to 10: open it in a browser and go from top to bottom. It has one card for each field of the dashboard, which says what to do and copies the text or the file's path with one click. The script stops if a text is too long for its field or a picture has the wrong size. Then check real pages on GitHub:
 
 ```bash
 npm run test:live
@@ -80,27 +80,44 @@ A new publisher can have [at most two published extensions](https://developer.ch
 
 ## 6. Store listing tab
 
-| Field | Value |
+Click **Save draft** before you open another tab. The order on the dashboard may differ, so go by the names.
+
+| Field | What to do |
 |---|---|
-| Name and summary | Taken from the package, in 15 languages (`extension/_locales`) |
-| Description | One file for each language, see below |
+| Current editing language | Start with English |
+| Title and summary | Nothing: they come from the package, in 15 languages (`extension/_locales`) |
+| Description | Paste `store/listing/en.txt` |
 | Category | Developer Tools |
 | Store icon | `extension/icons/icon128.png` |
-| Screenshots | `store/images/1-preview.png` to `5-control.png` |
+| Global promo video | Leave empty |
+| Global screenshots | The five files below |
+| Localized promo video | Leave empty |
+| Localized screenshots | Leave empty |
 | Small promo tile | `store/images/promo-small.png` |
 | Marquee promo tile | `store/images/promo-marquee.png` |
-| Promo video | Leave empty |
+| Official URL | Leave as it is |
 | Homepage and support URL | See step 3 |
-| Mature content | Off |
+| Mature content | Leave off |
+
+**Global screenshots,** in this order:
+
+| Order | File | Headline |
+|---|---|---|
+| 1 | `store/images/1-preview.png` | See HTML files on GitHub as finished pages |
+| 2 | `store/images/2-interactive.png` | Show your project in ways Markdown can’t |
+| 3 | `store/images/3-one-click.png` | One click, right next to the file |
+| 4 | `store/images/4-sealed.png` | Scripts run without network access |
+| 5 | `store/images/5-control.png` | You decide what may load |
+
+They serve all languages. Localized screenshots belong to one language, and the store [shows them before the global ones](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), so the same pictures would appear twice. Google asks for at least one screenshot in all.
 
 Upload the small promo tile, although it is optional. Google [shows items without one](https://developer.chrome.com/docs/webstore/images) after items that have one.
 
-For each language, choose it in the list at the top of the tab and paste the whole file:
+For each of the other languages, choose it under **Current editing language** and paste the whole file into **Description**. Change nothing else:
 
 | Language | File |
 |---|---|
 | German | `store/listing/de.txt` |
-| English | `store/listing/en.txt` |
 | Spanish | `store/listing/es.txt` |
 | French | `store/listing/fr.txt` |
 | Indonesian | `store/listing/id.txt` |
@@ -115,7 +132,7 @@ For each language, choose it in the list at the top of the tab and paste the who
 | Chinese (Simplified) | `store/listing/zh_CN.txt` |
 | Chinese (Traditional) | `store/listing/zh_TW.txt` |
 
-The screenshots are the same for all languages. If the dashboard warns that the languages do not match, the warning [does not block](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) the submission.
+If the dashboard warns that the languages do not match, the warning [does not block](https://developer.chrome.com/docs/webstore/cws-dashboard-listing) the submission.
 
 ## 7. Privacy tab
 
@@ -133,7 +150,9 @@ The screenshots are the same for all languages. If the dashboard warns that the 
 | `raw.githubusercontent.com`, `media.githubusercontent.com` | GitHub redirects file downloads to these hosts (raw files and Git LFS files). |
 | Optional `https://*/*` | Never requested as a whole. Some library sites do not allow cross-origin downloads. For those, the user can authorize that single site, and Chrome asks for confirmation. |
 
-**Remote code:** if the dashboard asks, answer **Yes** and paste:
+The dashboard may have one field for all sites or one for each. The form page joins the last three rows into one text that fits either case.
+
+**Remote code:** answer **Yes** and paste:
 
 > Previewed pages contain scripts from the user's repository and the libraries those pages name. They run only inside frame.html, a sandboxed page declared in the manifest, with a separate origin, no extension APIs and a content security policy that names no website. This is the sandboxed-page exemption in the Manifest V3 requirements. Extension pages run only code contained in the package.
 
@@ -142,7 +161,7 @@ Google's rules [exempt sandboxed pages](https://developer.chrome.com/docs/websto
 **Data usage**
 
 - Check **Website content**: the extension downloads the files the user previews and shows them. They are processed on the user's computer and never sent to the developer.
-- Leave the other types unchecked.
+- Leave the other eight types unchecked.
 - Certify all three statements. They are true: data is not sold, not used for unrelated purposes and not used for credit decisions.
 
 **Privacy policy URL:** see step 3. The answers on this tab are shown to users and must match the policy.
@@ -159,17 +178,17 @@ Google's rules [exempt sandboxed pages](https://developer.chrome.com/docs/websto
 | Unlisted | Anyone with the link | Easy to share with a few people | Not in the search |
 | Public | Everyone | Can be found and rated | Every problem reaches all users |
 
-Trusted testers are entered on the **Account** page as single email addresses.
+For Private, also choose **Only trusted testers from the current publisher settings**. Enter their single email addresses on the **Account** page under **Trusted tester accounts**, separated by commas.
 
 ## 9. Test instructions tab
 
-This tab is optional. Paste this text to help the reviewer:
+This tab is optional. Leave the user name and password empty, and paste this text into **Additional instructions** to help the reviewer. The field takes 500 characters. Then click **Save changes**.
 
-> To test: open https://github.com/mrdoob/three.js/blob/r160/examples/webgl_geometry_cube.html and click "Preview" next to "Raw". No account is needed.
+> Open https://github.com/mrdoob/three.js/blob/r160/examples/webgl_geometry_cube.html and click Preview next to Raw. No account is needed.
 >
-> How it works: (1) The viewer reads the HTML file and parses its scripts without running them. (2) It downloads the libraries they name, without cookies or referrer. (3) It embeds everything and shows the page in a sandboxed frame without network access. The list in the top bar shows what was blocked and downloaded.
+> The viewer parses the page's scripts without running them, downloads the libraries they name, embeds everything and shows the page in a sandboxed frame without network access. The list in the top bar shows what was blocked and downloaded.
 >
-> The code is not minified. The bundled parser, acorn 8.19.2 (vendor/acorn.mjs), is an unmodified copy of the file in the npm package.
+> The code is not minified. vendor/acorn.mjs is an unmodified copy of acorn 8.19.2 from npm.
 
 ## 10. Submit and review
 

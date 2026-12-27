@@ -75,7 +75,7 @@ npm test
 | `npm run test:live` | Tries public pages on the real github.com |
 | `npm run icons` | Draws the icons from `scripts/icon.svg` |
 | `npm run store` | Draws the store pictures from the project in `demo/` |
-| `npm run form` | Makes `dist/store-form.html`, a page with every field of the store form and a copy button for each |
+| `npm run form` | Makes `dist/store-form.html`, a page with one card for each field of the store form: what to do, and the text or file to copy |
 | `npm run package` | Lints, builds `dist/repo-html-<version>.zip`, tests that package and makes the store form. Also needs `zip` and `unzip` |
 
 The extension has no build step: `extension/` is exactly what ships. [store/PUBLISHING.md](store/PUBLISHING.md) explains how to publish.
