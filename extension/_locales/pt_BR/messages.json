@@ -3,6 +3,6 @@
     "message": "Repo HTML – Prévia para GitHub"
   },
   "extDescription": {
-    "message": "Veja os arquivos HTML dos seus repos no GitHub, até privados: páginas interativas que o Markdown não mostra. Scripts sem rede."
+    "message": "Visualizador HTML para GitHub: prévia de relatórios interativos que o Markdown não mostra, até em repos privados. Scripts sem rede."
   }
 }

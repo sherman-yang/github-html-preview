@@ -2,7 +2,7 @@
 
 [中文](DESIGN.zh-CN.md)
 
-- Version: 1.0.0
+- Version: 1.1.0
 - Date: 2026-12-26
 - Platform: Chrome 145 or later, Manifest V3
 
@@ -89,7 +89,9 @@ Site list:
 
 - Outside fonts are chosen without looking at the characters on the page. All parts of a font load if it has up to 12; of larger fonts, only the Latin part does. Fonts of the repository load only for the characters in use.
 - A font of another site never stands in for a missing font file of the repository, because that would show whether the file exists.
-- A relative name written in a repository script never becomes an address on another site, not through `<base>` and not through an import map.
+- A relative name written in a repository script (`./`, `../` or `/`) never becomes an address on another site, not through `<base>` and not through an import map.
+
+**Known gap:** an import map can turn other names into an address on another site, for example `@/internal/plan.js`, `internal/plan.js` or a full GitHub address. That site then sees the name, but not the file's contents. Names like these look the same as library names such as `three/addons/orbit.js`. Turning **Libraries** off closes the gap.
 
 ## 6. Scripts inside scripts
 
@@ -190,7 +192,7 @@ The interface is in English. The preview covers the GitHub page:
 ```
 
 - The counts open a list of addresses, with the possible action next to each.
-- **Scripts** and **Libraries** are saved. The toolbar menu has them too, so they can be turned off before a preview.
+- **Scripts** and **Libraries** are saved. The toolbar menu has them too, so they can be turned off before a preview. It also says how to start and links to the demo, the discussions and the reviews.
 - The settings page states the current mode, "All sites are allowed" or "Only these sites are allowed", and warns before the last site is removed.
 - Everything works with the keyboard; Escape closes the preview. Colors follow GitHub's light or dark theme.
 - If GitHub's Raw button cannot be found, a floating Preview button appears.

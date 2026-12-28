@@ -1,16 +1,20 @@
 # Repo HTML – Preview for GitHub
 
+[![Add to Chrome](https://img.shields.io/badge/Chrome-Add_to_Chrome-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hgmmapgghedapbjolooafgdklkmjdabd)](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)
+[![MIT license](https://img.shields.io/github/license/sherman-yang/github-html-preview)](LICENSE)
 
 [中文](README.zh-CN.md)
 
-A Chrome extension that shows HTML files on GitHub as finished pages. Page scripts run without network access, which is meant to keep your data in the browser. No protection is perfect, so turn scripts off for pages you don't trust.
+You open an HTML report on GitHub and get a wall of source code. Repo HTML is a Chrome extension that adds the missing Preview button: one click, and you see the finished page, in private repositories too. It needs no token, and there is no server of ours that could see your files.
+
+**What makes it different:** JavaScript runs, but without network access. Charts, filters and tabs work, while Chrome blocks the connections a script tries to make. This is meant to keep your data in the browser. No protection is perfect, so turn scripts off for pages you don't trust.
 
 **Recommended for the web pages in your own repositories.** Markdown is great for text, and on GitHub it can even draw some diagrams. But GitHub removes scripts and custom styles from it. An HTML page can do much more: your own layout and colours, interactive charts, tables you can sort and filter, tabs and calculators. Keep such pages next to your code and open them with one click.
 
-![A project page with a live simulation, previewed on GitHub](store/images/1-preview.png)
+![The source of an HTML file on GitHub, and the finished page after a click on Preview](store/images/1-preview.png)
 
-The picture shows [demo/](demo/README.md), a made-up project whose page runs the library it describes. It has a playground with sliders, a speed test, a 3D view and a searchable API, and a switch that shows what would be left in Markdown. Open [demo/index.html](demo/index.html) on GitHub and click **Preview** to try it.
+The picture shows [demo/](demo/README.md), the test report of a made-up project. You can search, filter and sort the tests, open the details of a failure, and go on to the coverage page. Open [demo/index.html](demo/index.html) on GitHub and click **Preview** to try it.
 
 ## Features
 
@@ -47,6 +51,40 @@ Chrome keeps this version up to date.
 2. Click **Load unpacked** and choose the `extension` folder.
 3. Open an `.html` file on GitHub and click **Preview**.
 
+## Questions
+
+### Why does GitHub show the source of an HTML file instead of the page?
+
+GitHub's file page shows the code, and the **Raw** address sends the file as plain text, so nothing in it runs. That is sensible for unknown files. It also hides the reports and demos that you wrote yourself.
+
+### How do I preview an HTML file in a private GitHub repository?
+
+Install Repo HTML, open the `.html` file on GitHub and click **Preview** next to **Raw**. It uses the GitHub session you already have in Chrome, so it needs no token and no extra sign-in. If you can open the file, you can preview it.
+
+### Is my code sent anywhere?
+
+Not to us: there is no server and no analytics. Files come from GitHub and are shown in your browser. Libraries a page names, such as a chart library, are downloaded from their own sites, which then see your IP address and the requested file. Turn off **Libraries**, and Repo HTML contacts only GitHub.
+
+### Do charts and JavaScript libraries work?
+
+Yes, if the page names them. Repo HTML reads the scripts first, downloads the libraries, puts them into the page and only then lets it run. Live data from an API doesn't work, because the page has no network access.
+
+### Can I use it for test and coverage reports?
+
+Yes. Links between the pages of a report work, and so do its style sheets, scripts and JSON files, as long as they are in the repository. Reports that are only build artifacts, and not committed, can't be opened.
+
+### Why not GitHub Pages?
+
+GitHub Pages is the right choice for a website that others should visit. Repo HTML needs no setup and publishes nothing: it shows the file to people who can already open it on GitHub and have the extension.
+
+### Is it safe to preview a page I don't trust?
+
+Turn off **Scripts** and **Libraries** first. With scripts on, a page can't use the network, but no protection is perfect, and a page that hides a certain jump can make Chrome crash. Both are described under [What does not work](#what-does-not-work).
+
+### Can it preview pull requests or gists?
+
+Not yet. You can [vote on what comes next](https://github.com/sherman-yang/github-html-preview/discussions).
+
 ## What does not work
 
 - Pages that need a live server or API, or a build step first, such as React or Vue source code.
@@ -58,6 +96,8 @@ Chrome keeps this version up to date.
 - Large Chinese, Japanese and Korean web fonts from other sites. Those pages use the fonts of your computer.
 - Pull request pages and gists.
 - GitHub servers at other addresses, such as one that a company runs itself. Repo HTML works only on `github.com`.
+
+**Known gap:** a page's import map can send names that scripts of the repository import, such as `@/internal/plan.js`, to another site as part of a library address. The site sees the name, not the file's contents. Turn off **Libraries** to rule it out.
 
 **Known problem:** Chrome itself crashes, with all its tabs, when a previewed page goes to the empty address `about:blank`. Repo HTML stops jumps that are written plainly in a page. It cannot see jumps that a script hides, for example with `eval`. Turn scripts off for pages you don't trust.
 
@@ -94,10 +134,17 @@ The extension has no build step: `extension/` is exactly what ships. [store/PUBL
 
 ## Report a problem
 
-- **Something does not work:** open an [issue](https://github.com/sherman-yang/github-html-preview/issues) with the address of a public page that shows it, or a small example file.
+- **Something does not work:** write in the [Support section](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support) of the store, or open an [issue](https://github.com/sherman-yang/github-html-preview/issues), with the address of a public page that shows it, or a small example file.
 - **A security problem,** for example a page that sends data out: please do not open an issue. [Report it privately](https://github.com/sherman-yang/github-html-preview/security/advisories/new), so it can be fixed before others learn about it.
 
 Leave out anything private, such as code from a private repository.
+
+## Support this project
+
+- **What do you keep as HTML in your repositories?** Tell me in the [discussions](https://github.com/sherman-yang/github-html-preview/discussions), and vote on what comes next.
+- [Rate it](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews) in the Chrome Web Store and leave an honest review.
+- Tell a friend who keeps HTML files on GitHub.
+- Give this repository a star.
 
 ## License
 

@@ -1,31 +1,35 @@
-GitHub menampilkan file HTML sebagai kode sumber. Repo HTML adalah penampil HTML untuk file di GitHub. Ekstensi ini menambahkan tombol Preview yang menampilkan halaman jadi: laporan, dokumentasi, prototipe, atau grafik, tepat di tempat file itu berada.
+Anda membuka laporan HTML di GitHub dan yang muncul hanyalah tembok kode sumber. Repo HTML menambahkan tombol Preview yang selama ini kurang: sekali klik, hasil jadinya terlihat, juga di repositori privat. Tidak perlu token, dan tidak ada server kami yang bisa melihat file Anda.
 
-Direkomendasikan untuk halaman web di repositori Anda sendiri. Markdown bagus untuk teks, dan di GitHub bahkan dapat menggambar beberapa diagram. Namun GitHub menghapus skrip dan gaya khusus darinya. Halaman HTML bisa jauh lebih banyak: tata letak dan warna sendiri, grafik interaktif, tabel yang dapat diurutkan dan difilter, tab, dan kalkulator. Simpan halaman seperti itu di samping kode Anda dan buka dengan sekali klik.
+BARU DI VERSI 1.1
+• Menu di bilah alat menunjukkan cara memulai dan membuka demo: laporan pengujian yang dapat dicari, difilter, dan diurutkan.
 
-Keunikannya adalah isolasi. Halaman dapat menjalankan JavaScript-nya, tetapi tanpa akses jaringan: Chrome memblokir koneksi yang dicobanya. Tujuannya agar isi repositori privat tetap berada di browser Anda. Tidak ada perlindungan yang sempurna, jadi matikan skrip untuk halaman yang tidak Anda percayai.
+APA YANG MEMBUATNYA BERBEDA
+JavaScript berjalan, tetapi tanpa akses jaringan. Grafik, filter, dan tab berfungsi, sementara Chrome memblokir koneksi yang dicoba oleh kode. Tujuannya agar isi repositori privat tetap berada di browser Anda. Tidak ada perlindungan yang sempurna, jadi matikan skrip jika Anda tidak memercayai suatu file.
+
+COCOK UNTUK
+Laporan pengujian dan cakupan, dokumentasi, dasbor, prototipe, dan hasil alat AI, terutama di repositori Anda sendiri. Markdown bagus untuk teks, tetapi GitHub menghapus skrip dan gaya khusus darinya. HTML mempertahankan tata letak, grafik interaktif, dan tabel yang dapat diurutkan.
 
 YANG ANDA DAPATKAN
 • Halaman utuh, bukan hanya satu file: CSS, gambar, font, skrip, dan data dimuat dari repositori dan versi yang sama
 • Tautan antarhalaman berfungsi, lengkap dengan Kembali dan Maju
-• Repositori privat dengan sesi GitHub Anda saat ini, tanpa token atau login tambahan
 • Modul JavaScript, grafik, dan skrip yang memuat skrip lain
 • Daftar jelas tentang apa yang diblokir, apa yang hilang, dan pustaka yang diunduh
 • Pilihan untuk mematikan skrip atau pustaka luar dan membatasi situs asal pustaka
 
-CARA KERJA ISOLASI
-1. Repo HTML membaca halaman dan semua skripnya tanpa menjalankannya.
-2. Mengunduh pustaka yang disebutkan, tanpa cookie dan tanpa memberi tahu halaman yang Anda lihat.
-3. Memasukkan semuanya ke halaman, menutup jaringan, lalu barulah menjalankan skrip.
-
 PERLU DIKETAHUI
 • Halaman yang memerlukan server atau API aktif, atau langkah build, tidak akan berfungsi sepenuhnya.
 • Seperti unduhan lainnya, situs pustaka melihat alamat IP Anda dan file yang diminta. Fitur ini dapat dimatikan.
+• Tombol dan setelan ekstensi ini berbahasa Inggris.
 • Masalah yang diketahui: halaman yang skripnya menyembunyikan lompatan ke alamat kosong about:blank dapat membuat Chrome tertutup. Matikan skrip untuk halaman yang tidak Anda percayai.
+• Izin: github.com dan server filenya, untuk memuat pratinjau; penyimpanan, untuk setelan Anda; setelan privasi, untuk menjeda pramuat Chrome selama pratinjau. Situs lain hanya jika Anda mengizinkannya.
 
-IZIN
-• github.com dan server filenya: menambahkan tombol dan memuat file yang dipratinjau
-• Penyimpanan: menyimpan setelan di komputer Anda
-• Setelan privasi: mematikan pramuat halaman Chrome selama pratinjau terbuka, karena dapat mengungkap nama situs. Setelan Anda kembali saat ditutup
-• Situs lain: hanya jika Anda mengizinkannya
+APA YANG ANDA SIMPAN SEBAGAI HTML?
+Laporan, dokumentasi, atau sesuatu yang lebih unik?
+• Ceritakan kepada saya dan pilih fitur berikutnya: https://github.com/sherman-yang/github-html-preview/discussions
+• Beri rating dan tulis ulasan yang jujur di sini, di toko
+• Pertanyaan, masalah, atau ide: tulis di bagian “Dukungan” pada halaman ini
+• Beri tahu teman dengan tombol “Bagikan”
+• Beri bintang di GitHub: https://github.com/sherman-yang/github-html-preview
+Saya membaca setiap pesan. Terima kasih!
 
 Tanpa akun, tanpa analitik, tanpa server kami. Repo HTML adalah proyek independen. Tidak dibuat, disponsori, atau didukung oleh GitHub. GitHub adalah merek dagang GitHub, Inc.

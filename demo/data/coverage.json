@@ -1,0 +1,93 @@
+{
+ "files": [
+  {
+   "path": "src/cart.js",
+   "lines": [
+    "export function add(cart, product) {",
+    "  const line = cart.find((entry) => entry.id === product.id);",
+    "  if (line) line.quantity += 1;",
+    "  else cart.push({ ...product, quantity: 1 });",
+    "  return cart;",
+    "}",
+    "",
+    "export function remove(cart, id) {",
+    "  return cart.filter((entry) => entry.id !== id);",
+    "}"
+   ],
+   "missed": []
+  },
+  {
+   "path": "src/prices.js",
+   "lines": [
+    "export function total(cart, code) {",
+    "  const sum = cart.reduce((all, line) => all + line.price * line.quantity, 0);",
+    "  if (!code) return sum;",
+    "  if (code.expires < Date.now()) {",
+    "    throw new Error('This code has expired');",
+    "  }",
+    "  return sum;",
+    "}",
+    "",
+    "export function format(value, currency) {",
+    "  if (currency === 'JPY') {",
+    "    return `¥${Math.round(value)}`;",
+    "  }",
+    "  return value.toFixed(2);",
+    "}"
+   ],
+   "missed": [
+    12
+   ]
+  },
+  {
+   "path": "src/checkout.js",
+   "lines": [
+    "export async function order(cart, card) {",
+    "  const button = document.querySelector('#pay');",
+    "  button.textContent = 'Paying…';",
+    "  try {",
+    "    const payment = await pay(card, total(cart));",
+    "    return await send(cart, payment);",
+    "  } catch (error) {",
+    "    if (error.code === 'offline') {",
+    "      return retryLater(cart);",
+    "    }",
+    "    showMessage(error.message);",
+    "  } finally {",
+    "    button.textContent = 'Pay';",
+    "  }",
+    "}"
+   ],
+   "missed": [
+    9
+   ]
+  },
+  {
+   "path": "src/search.js",
+   "lines": [
+    "export function search(products, words) {",
+    "  const wanted = words.trim().toLowerCase();",
+    "  return products.filter(({ name }) => name.toLowerCase().includes(wanted));",
+    "}"
+   ],
+   "missed": []
+  },
+  {
+   "path": "src/account.js",
+   "lines": [
+    "export function signOut(session, everywhere) {",
+    "  if (everywhere) {",
+    "    for (const device of session.devices) {",
+    "      device.end();",
+    "    }",
+    "  }",
+    "  session.end();",
+    "}"
+   ],
+   "missed": [
+    3,
+    4
+   ]
+  }
+ ]
+}

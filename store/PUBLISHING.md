@@ -41,7 +41,7 @@ A physical address is needed only for items that sell something. Repo HTML does 
 
 ## 3. Public addresses
 
-The store needs a privacy policy that anyone can open. The repository is private, so make it public shortly before you submit:
+The store needs a privacy policy that anyone can open. The repository is public, so it can be. For a private repository, this command makes it public:
 
 ```bash
 gh repo edit sherman-yang/github-html-preview --visibility public --accept-visibility-change-consequences
@@ -52,7 +52,6 @@ This shows all files and the whole history to everyone. Then check these address
 | Field in the dashboard | Address |
 |---|---|
 | Homepage URL | `https://github.com/sherman-yang/github-html-preview` |
-| Support URL | `https://github.com/sherman-yang/github-html-preview/issues` |
 | Privacy policy URL | `https://github.com/sherman-yang/github-html-preview/blob/main/PRIVACY.md` |
 
 Then turn on private security reports, because the README points to them. GitHub offers them [only for public repositories](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository): open **Settings** > **Advanced Security** and click **Enable** next to **Private vulnerability reporting**.
@@ -96,18 +95,19 @@ Click **Save draft** before you open another tab. The order on the dashboard may
 | Small promo tile | `store/images/promo-small.png` |
 | Marquee promo tile | `store/images/promo-marquee.png` |
 | Official URL | Leave as it is |
-| Homepage and support URL | See step 3 |
+| Homepage URL | See step 3 |
+| Support URL | Empty, so that messages stay in the store |
 | Mature content | Leave off |
 
 **Global screenshots,** in this order:
 
 | Order | File | Headline |
 |---|---|---|
-| 1 | `store/images/1-preview.png` | See HTML files on GitHub as finished pages |
-| 2 | `store/images/2-interactive.png` | Show your project in ways Markdown can’t |
-| 3 | `store/images/3-one-click.png` | One click, right next to the file |
-| 4 | `store/images/4-sealed.png` | Scripts run without network access |
-| 5 | `store/images/5-control.png` | You decide what may load |
+| 1 | `store/images/1-preview.png` | Turn HTML source on GitHub into the real page |
+| 2 | `store/images/2-sealed.png` | Scripts run without network access |
+| 3 | `store/images/3-interactive.png` | Do what Markdown can’t |
+| 4 | `store/images/4-coverage.png` | Linked pages work too |
+| 5 | `store/images/5-one-click.png` | One click, right next to the file |
 
 They serve all languages. Localized screenshots belong to one language, and the store [shows them before the global ones](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), so the same pictures would appear twice. Google asks for at least one screenshot in all.
 
@@ -212,11 +212,12 @@ Expect a closer look: Google names new developers, new extensions and powerful p
 
 1. Install it from the store and repeat the checks of step 1.
 2. Add the store link to both READMEs.
-3. Answer questions on the issues page and in the store.
+3. Answer questions in the store's Support section, in the discussions and on the issues page. Search engines can read the discussions, but not the Support section.
 
 **Being found.** Google says search uses the listing's text, and ranking also uses ratings and installs compared with uninstalls.
 
-- The name and summary contain what people type: HTML, preview, GitHub, private, Markdown.
+- The name and summary contain what people type: HTML viewer, preview, GitHub, interactive reports, private repos, Markdown.
+- `store/release.json` holds the store id, the published version and the search phrases to look up.
 - Ask real users for ratings. Never offer anything in return.
 - Do not repeat keywords in the description. Google suspends items for that.
 

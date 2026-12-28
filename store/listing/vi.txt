@@ -1,31 +1,35 @@
-GitHub hiển thị tệp HTML dưới dạng mã nguồn. Repo HTML là trình xem HTML cho các tệp trên GitHub. Tiện ích thêm nút Preview để hiện trang hoàn chỉnh: báo cáo, tài liệu, bản mẫu hoặc biểu đồ, ngay tại nơi có tệp.
+Bạn mở một báo cáo HTML trên GitHub và chỉ thấy cả một bức tường mã nguồn. Repo HTML thêm nút Preview còn thiếu: một cú nhấp là thấy kết quả hoàn chỉnh, kể cả trong kho riêng tư. Không cần token, và chúng tôi không có máy chủ nào có thể thấy tệp của bạn.
 
-Khuyên dùng cho các trang web trong kho của chính bạn. Markdown rất phù hợp cho văn bản, và trên GitHub còn vẽ được một số sơ đồ. Nhưng GitHub loại bỏ script và kiểu tùy chỉnh khỏi đó. Trang HTML làm được nhiều hơn hẳn: bố cục và màu sắc riêng, biểu đồ tương tác, bảng có thể sắp xếp và lọc, thẻ và công cụ tính toán. Hãy để những trang như vậy cạnh mã nguồn và mở chúng chỉ với một cú nhấp.
+MỚI TRONG PHIÊN BẢN 1.1
+• Menu trên thanh công cụ hướng dẫn cách bắt đầu và dẫn đến bản demo: một báo cáo kiểm thử có thể tìm kiếm, lọc và sắp xếp.
 
-Điểm khác biệt là sự cách ly. Trang có thể chạy JavaScript của mình nhưng không có quyền truy cập mạng: Chrome chặn các kết nối mà trang cố tạo ra. Mục đích là giữ nội dung của kho riêng tư trong trình duyệt của bạn. Không có biện pháp bảo vệ nào hoàn hảo, vì vậy hãy tắt script với những trang bạn không tin tưởng.
+ĐIỂM KHÁC BIỆT
+JavaScript vẫn chạy nhưng không có quyền truy cập mạng. Biểu đồ, bộ lọc và thẻ đều hoạt động, còn Chrome chặn các kết nối mà mã cố tạo ra. Mục đích là giữ nội dung của kho riêng tư trong trình duyệt của bạn. Không có biện pháp bảo vệ nào hoàn hảo, vì vậy hãy tắt script nếu bạn không tin tưởng một tệp.
+
+PHÙ HỢP CHO
+Báo cáo kiểm thử và độ bao phủ, tài liệu, bảng điều khiển, bản mẫu và kết quả của công cụ AI, nhất là trong kho của chính bạn. Markdown rất phù hợp cho văn bản, nhưng GitHub loại bỏ script và kiểu tùy chỉnh khỏi đó. HTML giữ nguyên bố cục, biểu đồ tương tác và bảng có thể sắp xếp.
 
 TÍNH NĂNG
 • Hiện cả trang, không chỉ một tệp: CSS, hình ảnh, phông chữ, script và dữ liệu được tải từ cùng kho và cùng phiên bản
 • Liên kết giữa các trang hoạt động, có nút Lùi và Tiến
-• Dùng phiên đăng nhập GitHub hiện có cho kho riêng tư, không cần token hay đăng nhập thêm
 • Hỗ trợ mô-đun JavaScript, biểu đồ và script tải script khác
 • Danh sách rõ ràng về những gì bị chặn, còn thiếu và các thư viện đã tải
 • Có thể tắt script hoặc thư viện bên ngoài, và giới hạn trang web cung cấp thư viện
 
-CÁCH CÁCH LY HOẠT ĐỘNG
-1. Repo HTML đọc trang và mọi script mà không chạy chúng.
-2. Tải các thư viện được nêu tên, không gửi cookie và không cho biết bạn đang xem trang nào.
-3. Đưa mọi thứ vào trang, đóng mạng, rồi mới cho script chạy.
-
 CẦN BIẾT
 • Trang cần máy chủ, API đang hoạt động hoặc cần bước build trước sẽ không chạy đầy đủ.
 • Như mọi lượt tải xuống, trang cung cấp thư viện thấy địa chỉ IP của bạn và tệp được yêu cầu. Bạn có thể tắt tính năng này.
+• Các nút và phần cài đặt của tiện ích bằng tiếng Anh.
 • Vấn đề đã biết: trang có script giấu lệnh chuyển đến địa chỉ trống about:blank có thể khiến chính Chrome bị đóng. Hãy tắt script với những trang bạn không tin tưởng.
+• Quyền: github.com và máy chủ tệp của nó để tải nội dung xem trước; bộ nhớ để lưu cài đặt; cài đặt quyền riêng tư để tạm dừng tính năng tải trước của Chrome khi đang xem trước. Trang web khác chỉ khi bạn cho phép.
 
-QUYỀN
-• github.com và máy chủ tệp của nó: thêm nút và tải các tệp bạn xem trước
-• Bộ nhớ: lưu cài đặt trên máy tính của bạn
-• Cài đặt quyền riêng tư: tắt tính năng tải trước trang của Chrome khi đang mở bản xem trước, vì nó có thể làm lộ tên trang web. Cài đặt của bạn được khôi phục khi đóng
-• Trang web khác: chỉ khi bạn tự cho phép
+BẠN LƯU GÌ DƯỚI DẠNG HTML?
+Báo cáo, tài liệu, hay thứ gì đó lạ hơn?
+• Hãy kể cho tôi và bình chọn tính năng tiếp theo: https://github.com/sherman-yang/github-html-preview/discussions
+• Xếp hạng và viết đánh giá trung thực ngay tại cửa hàng
+• Câu hỏi, sự cố hoặc ý tưởng: hãy viết trong mục “Hỗ trợ” của trang này
+• Giới thiệu cho bạn bè bằng nút “Chia sẻ”
+• Tặng một sao trên GitHub: https://github.com/sherman-yang/github-html-preview
+Tôi đọc mọi tin nhắn. Cảm ơn bạn!
 
 Không cần tài khoản, không phân tích, không có máy chủ của chúng tôi. Repo HTML là dự án độc lập, không do GitHub tạo ra, tài trợ hay xác nhận. GitHub là nhãn hiệu của GitHub, Inc.

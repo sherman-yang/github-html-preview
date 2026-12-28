@@ -3,6 +3,6 @@
     "message": "Repo HTML – Preview for GitHub"
   },
   "extDescription": {
-    "message": "Preview HTML files in your GitHub repos, private ones too: interactive pages Markdown can’t show. Scripts get no network access."
+    "message": "HTML viewer for GitHub: preview interactive reports Markdown can’t show, private repos too. Scripts run without network access."
   }
 }

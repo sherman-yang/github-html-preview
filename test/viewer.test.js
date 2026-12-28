@@ -186,6 +186,13 @@ test('toolbar menu', async () => {
   await tab.goto(`chrome-extension://${t.id}/popup.html`);
   await tab.click('#libraries');
   await until(async () => (await t.worker.evaluate(() => chrome.storage.local.get('libraries'))).libraries === false);
+  assert.match(await tab.textContent('p'), /Open an HTML file on GitHub and click Preview/);
+  const links = await tab.$$eval('a', (all) => all.map((link) => [link.href, link.target]));
+  assert.equal(links.length, 3);
+  for (const [href, target] of links) {
+    assert.match(href, /^https:\/\/(github\.com\/sherman-yang\/github-html-preview|chromewebstore\.google\.com\/detail\/hgmmapgghedapbjolooafgdklkmjdabd)\//);
+    assert.equal(target, '_blank');
+  }
   await tab.close();
 });
 

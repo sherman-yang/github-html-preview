@@ -1,31 +1,35 @@
-GitHub muestra los archivos HTML como código fuente. Repo HTML es un visor de HTML para archivos de GitHub. Añade un botón Preview que muestra la página terminada: un informe, documentación, un prototipo o un gráfico, justo donde está el archivo.
+Abres un informe HTML en GitHub y te encuentras un muro de código fuente. Repo HTML añade el botón Preview que faltaba: un clic y ves el resultado final, también en repositorios privados. No necesita token y no hay ningún servidor nuestro que pueda ver tus archivos.
 
-Recomendado para las páginas web de tus propios repositorios. Markdown es ideal para el texto y en GitHub incluso puede dibujar algunos diagramas, pero GitHub elimina de él los scripts y los estilos propios. Una página HTML puede hacer mucho más: tu propio diseño y colores, gráficos interactivos, tablas que se ordenan y filtran, pestañas y calculadoras. Guarda esas páginas junto a tu código y ábrelas con un clic.
+NOVEDADES DE LA VERSIÓN 1.1
+• El menú de la barra de herramientas explica cómo empezar y enlaza con una demo: un informe de pruebas que puedes buscar, filtrar y ordenar.
 
-Lo que lo distingue es el aislamiento. La página puede ejecutar su JavaScript, pero sin acceso a la red: Chrome bloquea las conexiones que intenta. Así se busca que el contenido de los repositorios privados no salga de tu navegador. Ninguna protección es perfecta: desactiva los scripts en las páginas en las que no confíes.
+QUÉ LO HACE DIFERENTE
+JavaScript se ejecuta, pero sin acceso a la red. Los gráficos, filtros y pestañas funcionan, mientras Chrome bloquea las conexiones que intenta el código. Así se busca que el contenido de los repositorios privados no salga de tu navegador. Ninguna protección es perfecta: desactiva los scripts si no confías en un archivo.
+
+IDEAL PARA
+Informes de pruebas y de cobertura, documentación, paneles, prototipos y resultados de herramientas de IA, sobre todo en tus propios repositorios. Markdown es ideal para el texto, pero GitHub elimina de él los scripts y los estilos propios. HTML conserva tu diseño, los gráficos interactivos y las tablas que se ordenan.
 
 QUÉ OFRECE
 • Páginas completas, no solo archivos sueltos: CSS, imágenes, fuentes, scripts y datos se cargan del mismo repositorio y la misma versión
 • Los enlaces entre páginas funcionan, con Atrás y Adelante
-• Repositorios privados con tu sesión actual de GitHub, sin token ni otro inicio de sesión
 • Módulos de JavaScript, gráficos y scripts que cargan otros scripts
 • Una lista clara de lo bloqueado, lo que falta y las bibliotecas descargadas
 • Opciones para desactivar scripts o bibliotecas externas y para limitar de qué sitios proceden
 
-CÓMO FUNCIONA EL AISLAMIENTO
-1. Repo HTML lee la página y todos sus scripts sin ejecutarlos.
-2. Descarga las bibliotecas indicadas, sin cookies y sin revelar qué página estás viendo.
-3. Lo integra todo en la página, cierra la red y solo entonces ejecuta los scripts.
-
 CONVIENE SABER
 • Las páginas que necesitan un servidor o una API activos, o un paso de compilación, no funcionarán del todo.
 • Como en cualquier descarga, el sitio de la biblioteca ve tu dirección IP y el archivo solicitado. Puedes desactivarlo.
+• Los botones y ajustes de la extensión están en inglés.
 • Problema conocido: una página cuyos scripts ocultan un salto a la dirección vacía about:blank puede hacer que se cierre el propio Chrome. Desactiva los scripts en las páginas en las que no confíes.
+• Permisos: github.com y sus servidores de archivos, para cargar la vista previa; almacenamiento, para tus ajustes; ajustes de privacidad, para pausar la precarga de Chrome durante la vista previa. Otros sitios solo si tú los autorizas.
 
-PERMISOS
-• github.com y sus servidores de archivos: añadir el botón y cargar los archivos que previsualizas
-• Almacenamiento: guardar tus ajustes en tu equipo
-• Ajustes de privacidad: desactivar la precarga de páginas de Chrome mientras la vista previa está abierta, porque podría revelar nombres de sitios. Tu ajuste vuelve al cerrarla
-• Otros sitios: solo si tú los autorizas
+¿QUÉ GUARDAS EN HTML?
+¿Informes, documentación, algo más raro?
+• Cuéntamelo y vota lo que viene después: https://github.com/sherman-yang/github-html-preview/discussions
+• Valórala y deja una reseña sincera aquí, en la tienda
+• Preguntas, problemas o ideas: escríbelos en la sección «Ayuda» de esta página
+• Cuéntaselo a un amigo con el botón «Compartir»
+• Dale una estrella en GitHub: https://github.com/sherman-yang/github-html-preview
+Leo todos los mensajes. ¡Gracias!
 
 Sin cuenta, sin analíticas y sin servidores nuestros. Repo HTML es un proyecto independiente. No está creado, patrocinado ni avalado por GitHub. GitHub es una marca de GitHub, Inc.

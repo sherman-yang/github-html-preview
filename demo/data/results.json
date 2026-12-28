@@ -1,0 +1,175 @@
+{
+ "project": "Corner Shop",
+ "tests": [
+  {
+   "suite": "Cart",
+   "name": "adds a product",
+   "result": "passed",
+   "ms": 41
+  },
+  {
+   "suite": "Cart",
+   "name": "changes the quantity",
+   "result": "passed",
+   "ms": 38
+  },
+  {
+   "suite": "Cart",
+   "name": "removes the last product",
+   "result": "passed",
+   "ms": 29
+  },
+  {
+   "suite": "Cart",
+   "name": "keeps its content after a reload",
+   "result": "passed",
+   "ms": 112
+  },
+  {
+   "suite": "Cart",
+   "name": "shows a message when it is empty",
+   "result": "passed",
+   "ms": 18
+  },
+  {
+   "suite": "Prices",
+   "name": "adds the tax for each country",
+   "result": "passed",
+   "ms": 64
+  },
+  {
+   "suite": "Prices",
+   "name": "applies a discount code",
+   "result": "failed",
+   "ms": 87,
+   "failure": {
+    "message": "The total does not include the discount.",
+    "expected": "total: 45.00",
+    "received": "total: 50.00",
+    "at": "src/prices.js, line 7"
+   }
+  },
+  {
+   "suite": "Prices",
+   "name": "rejects an expired code",
+   "result": "passed",
+   "ms": 52
+  },
+  {
+   "suite": "Prices",
+   "name": "rounds to two decimals",
+   "result": "passed",
+   "ms": 9
+  },
+  {
+   "suite": "Prices",
+   "name": "shows the old price during a sale",
+   "result": "passed",
+   "ms": 33
+  },
+  {
+   "suite": "Checkout",
+   "name": "accepts a card payment",
+   "result": "passed",
+   "ms": 418
+  },
+  {
+   "suite": "Checkout",
+   "name": "explains a declined card",
+   "result": "passed",
+   "ms": 236
+  },
+  {
+   "suite": "Checkout",
+   "name": "sends one order after a double click",
+   "result": "failed",
+   "ms": 1204,
+   "failure": {
+    "message": "The second click sent another order.",
+    "expected": "orders sent: 1",
+    "received": "orders sent: 2",
+    "at": "src/checkout.js, line 6"
+   }
+  },
+  {
+   "suite": "Checkout",
+   "name": "saves the delivery address",
+   "result": "passed",
+   "ms": 147
+  },
+  {
+   "suite": "Checkout",
+   "name": "pays with a gift card",
+   "result": "skipped",
+   "ms": 0
+  },
+  {
+   "suite": "Search",
+   "name": "finds a product by name",
+   "result": "passed",
+   "ms": 73
+  },
+  {
+   "suite": "Search",
+   "name": "ignores upper and lower case",
+   "result": "passed",
+   "ms": 21
+  },
+  {
+   "suite": "Search",
+   "name": "suggests similar words",
+   "result": "passed",
+   "ms": 96
+  },
+  {
+   "suite": "Search",
+   "name": "returns nothing for an unknown word",
+   "result": "passed",
+   "ms": 19
+  },
+  {
+   "suite": "Account",
+   "name": "signs in with an email link",
+   "result": "passed",
+   "ms": 305
+  },
+  {
+   "suite": "Account",
+   "name": "signs out on every device",
+   "result": "skipped",
+   "ms": 0
+  },
+  {
+   "suite": "Account",
+   "name": "shows the last ten orders",
+   "result": "passed",
+   "ms": 128
+  }
+ ],
+ "runs": [
+  8.9,
+  9.2,
+  8.4,
+  8.8,
+  8.1,
+  7.7,
+  8.3,
+  7.2,
+  7.4,
+  7.0,
+  6.6,
+  6.9,
+  6.1,
+  6.3,
+  5.8,
+  5.2,
+  5.6,
+  5.0,
+  4.7,
+  4.9,
+  4.1,
+  3.9,
+  3.6,
+  3.2
+ ]
+}

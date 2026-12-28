@@ -3,6 +3,6 @@
     "message": "Repo HTML – Anteprima per GitHub"
   },
   "extDescription": {
-    "message": "Anteprima dei file HTML nei tuoi repo GitHub, anche privati: pagine interattive impossibili in Markdown. Script senza rete."
+    "message": "Visualizzatore HTML per GitHub: anteprima di report interattivi impossibili in Markdown, anche in repo privati. Script senza rete."
   }
 }

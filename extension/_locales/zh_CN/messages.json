@@ -3,6 +3,6 @@
     "message": "Repo HTML – GitHub 网页预览"
   },
   "extDescription": {
-    "message": "一键预览你 GitHub 仓库中的 HTML 文件,支持私有仓库:显示 Markdown 做不到的交互式网页。脚本没有网络访问权限。"
+    "message": "GitHub 的 HTML 查看器:一键预览 HTML 文件和 Markdown 做不到的交互式报告,支持私有仓库。网页脚本没有网络访问权限。"
   }
 }

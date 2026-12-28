@@ -1,31 +1,35 @@
-GitHub pokazuje pliki HTML jako kod źródłowy. Repo HTML to przeglądarka plików HTML na GitHubie. Dodaje przycisk Preview, który pokazuje gotową stronę: raport, dokumentację, prototyp lub wykres, dokładnie tam, gdzie leży plik.
+Otwierasz raport HTML na GitHubie i widzisz ścianę kodu źródłowego. Repo HTML dodaje brakujący przycisk Preview: jedno kliknięcie i widzisz gotowy wynik, także w prywatnych repozytoriach. Nie potrzebuje tokena i nie ma naszego serwera, który mógłby zobaczyć Twoje pliki.
 
-Polecane do stron internetowych w Twoich własnych repozytoriach. Markdown świetnie nadaje się do tekstu, a na GitHubie potrafi nawet narysować niektóre diagramy. GitHub usuwa z niego jednak skrypty i własne style. Strona HTML potrafi znacznie więcej: własny układ i kolory, interaktywne wykresy, tabele z sortowaniem i filtrowaniem, karty i kalkulatory. Trzymaj takie strony obok kodu i otwieraj je jednym kliknięciem.
+NOWOŚCI W WERSJI 1.1
+• Menu na pasku narzędzi pokazuje, jak zacząć, i prowadzi do dema: raportu z testów z wyszukiwaniem, filtrami i sortowaniem.
 
-Wyróżnia go izolacja. Strona może uruchamiać swój JavaScript, ale bez dostępu do sieci: Chrome blokuje połączenia, które próbuje nawiązać. Dzięki temu treść prywatnych repozytoriów ma pozostać w Twojej przeglądarce. Żadna ochrona nie jest doskonała, więc wyłącz skrypty na stronach, którym nie ufasz.
+CO JE WYRÓŻNIA
+JavaScript działa, ale bez dostępu do sieci. Wykresy, filtry i karty działają, a Chrome blokuje połączenia, które kod próbuje nawiązać. Dzięki temu treść prywatnych repozytoriów ma pozostać w Twojej przeglądarce. Żadna ochrona nie jest doskonała, więc wyłącz skrypty, jeśli nie ufasz plikowi.
+
+DO CZEGO SIĘ PRZYDAJE
+Raporty z testów i pokrycia kodu, dokumentacja, pulpity, prototypy i wyniki narzędzi AI, przede wszystkim w Twoich własnych repozytoriach. Markdown świetnie nadaje się do tekstu, ale GitHub usuwa z niego skrypty i własne style. HTML zachowuje Twój układ, interaktywne wykresy i tabele z sortowaniem.
 
 CO OTRZYMUJESZ
 • Całe strony, a nie tylko pojedyncze pliki: CSS, obrazy, czcionki, skrypty i dane pochodzą z tego samego repozytorium i tej samej wersji
 • Linki między stronami działają, z przyciskami Wstecz i Dalej
-• Prywatne repozytoria z Twoją obecną sesją GitHub, bez tokena i bez dodatkowego logowania
 • Moduły JavaScript, wykresy i skrypty wczytujące inne skrypty
 • Czytelna lista tego, co zablokowano, czego brakuje i jakie biblioteki pobrano
 • Przełączniki skryptów i zewnętrznych bibliotek oraz lista dozwolonych stron
 
-JAK DZIAŁA IZOLACJA
-1. Repo HTML czyta stronę i wszystkie skrypty, nie uruchamiając ich.
-2. Pobiera wskazane biblioteki, bez plików cookie i bez ujawniania, którą stronę oglądasz.
-3. Umieszcza wszystko w stronie, zamyka sieć i dopiero wtedy uruchamia skrypty.
-
 WARTO WIEDZIEĆ
 • Strony wymagające działającego serwera, API lub wcześniejszej kompilacji nie zadziałają w pełni.
 • Jak przy każdym pobieraniu, strona biblioteki widzi Twój adres IP i żądany plik. Możesz to wyłączyć.
+• Przyciski i ustawienia rozszerzenia są w języku angielskim.
 • Znany problem: strona, której skrypty ukrywają przejście do pustego adresu about:blank, może spowodować zamknięcie samego Chrome. Wyłącz skrypty na stronach, którym nie ufasz.
+• Uprawnienia: github.com i jego serwery plików, aby wczytać podgląd; pamięć na Twoje ustawienia; ustawienia prywatności, aby wstrzymać wstępne ładowanie w Chrome podczas podglądu. Inne witryny tylko wtedy, gdy na to pozwolisz.
 
-UPRAWNIENIA
-• github.com i jego serwery plików: dodanie przycisku i wczytanie oglądanych plików
-• Pamięć: zapis ustawień na Twoim komputerze
-• Ustawienia prywatności: wyłączenie wstępnego ładowania stron w Chrome, gdy podgląd jest otwarty, bo mogłoby ujawnić nazwy stron. Po zamknięciu wraca Twoje ustawienie
-• Inne strony: tylko jeśli sam je dopuścisz
+CO TRZYMASZ W HTML?
+Raporty, dokumentację, coś bardziej nietypowego?
+• Napisz mi i zagłosuj, co ma być następne: https://github.com/sherman-yang/github-html-preview/discussions
+• Oceń je i zostaw szczerą opinię tutaj, w sklepie
+• Pytania, problemy lub pomysły: napisz w sekcji „Pomoc” na tej stronie
+• Powiedz znajomym za pomocą przycisku „Udostępnij”
+• Daj gwiazdkę na GitHubie: https://github.com/sherman-yang/github-html-preview
+Czytam każdą wiadomość. Dziękuję!
 
 Bez konta, bez analityki i bez naszych serwerów. Repo HTML to niezależny projekt. Nie jest tworzony, sponsorowany ani polecany przez GitHub. GitHub jest znakiem towarowym GitHub, Inc.

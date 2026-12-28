@@ -3,6 +3,6 @@
     "message": "Repo HTML – GitHub için Önizleme"
   },
   "extDescription": {
-    "message": "GitHub depolarınızdaki HTML dosyalarını önizleyin, özel depolar dahil: Markdown’ın yapamadığı etkileşimli sayfalar. Betikler ağsız."
+    "message": "GitHub için HTML görüntüleyici: Markdown’da olmayan etkileşimli raporları önizleyin, özel depolar dahil. Betikler ağa erişemez."
   }
 }

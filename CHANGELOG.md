@@ -2,6 +2,12 @@
 
 [中文](CHANGELOG.zh-CN.md)
 
+## 1.1.0
+
+- The toolbar menu says how to start, and has links to the demo, to the discussions and to reviews.
+- The demo is a test report with a linked coverage page.
+- New short summary and store text in all 15 languages.
+
 ## 1.0.0
 
 First version.

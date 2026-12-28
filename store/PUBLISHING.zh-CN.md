@@ -41,7 +41,7 @@
 
 ## 3. 公开网址
 
-商店要求隐私政策能被任何人打开。仓库目前是私有的,所以请在提交前不久改为公开:
+商店要求隐私政策能被任何人打开。本仓库已经公开,可以满足。如果仓库是私有的,用这条命令改为公开:
 
 ```bash
 gh repo edit sherman-yang/github-html-preview --visibility public --accept-visibility-change-consequences
@@ -52,7 +52,6 @@ gh repo edit sherman-yang/github-html-preview --visibility public --accept-visib
 | 后台字段 | 网址 |
 |---|---|
 | Homepage URL | `https://github.com/sherman-yang/github-html-preview` |
-| Support URL | `https://github.com/sherman-yang/github-html-preview/issues` |
 | Privacy policy URL | `https://github.com/sherman-yang/github-html-preview/blob/main/PRIVACY.md` |
 
 接着开启私密安全报告,因为 README 会引导用户使用它。GitHub [只对公开仓库](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)提供这个功能:打开 **Settings** > **Advanced Security**,在 **Private vulnerability reporting** 旁边点 **Enable**。
@@ -96,18 +95,19 @@ npm run test:live
 | Small promo tile(小宣传图) | `store/images/promo-small.png` |
 | Marquee promo tile(大宣传图) | `store/images/promo-marquee.png` |
 | Official URL(官方网址) | 保持原样 |
-| 主页和支持网址 | 见第 3 步 |
+| Homepage URL(主页网址) | 见第 3 步 |
+| Support URL(支持网址) | 留空,让留言留在商店里 |
 | Mature content(成人内容) | 保持关闭 |
 
 **Global screenshots(全局截图),** 按这个顺序:
 
 | 顺序 | 文件 | 图中标题 |
 |---|---|---|
-| 1 | `store/images/1-preview.png` | See HTML files on GitHub as finished pages |
-| 2 | `store/images/2-interactive.png` | Show your project in ways Markdown can’t |
-| 3 | `store/images/3-one-click.png` | One click, right next to the file |
-| 4 | `store/images/4-sealed.png` | Scripts run without network access |
-| 5 | `store/images/5-control.png` | You decide what may load |
+| 1 | `store/images/1-preview.png` | Turn HTML source on GitHub into the real page |
+| 2 | `store/images/2-sealed.png` | Scripts run without network access |
+| 3 | `store/images/3-interactive.png` | Do what Markdown can’t |
+| 4 | `store/images/4-coverage.png` | Linked pages work too |
+| 5 | `store/images/5-one-click.png` | One click, right next to the file |
 
 它们供所有语言使用。分语言截图只属于一种语言,而且商店会[把它们排在全局截图之前](https://developer.chrome.com/docs/webstore/cws-dashboard-listing),同样的图片就会出现两次。Google 总共只要求至少一张截图。
 
@@ -212,11 +212,12 @@ Google 的规则[豁免沙箱页面](https://developer.chrome.com/docs/webstore/
 
 1. 从商店安装,并重复第 1 步的检查。
 2. 在两份 README 中加上商店链接。
-3. 在 Issues 页面和商店中回答问题。
+3. 在商店的支持部分、讨论区和 Issues 页面回答问题。搜索引擎能读取讨论区,但读不到商店的支持部分。
 
 **让用户更容易找到。** Google 说明搜索会使用商店信息中的文字,排名还会参考评分,以及安装与卸载的数量对比。
 
-- 名称和摘要包含用户会输入的词:HTML、preview、GitHub、private、Markdown。
+- 名称和摘要包含用户会输入的词:HTML viewer、preview、GitHub、interactive reports、private repos、Markdown。
+- `store/release.json` 记录商店 ID、已发布的版本和要查询排名的搜索词。
 - 请真实用户评分,绝不提供任何回报。
 - 不要在说明中重复关键词,Google 会因此下架插件。
 

@@ -1,31 +1,35 @@
-GitHub shows HTML files as source code. Repo HTML is an HTML viewer for files on GitHub. It adds a Preview button that shows the finished page: a report, documentation, a prototype or a chart, right where the file is.
+You open an HTML report on GitHub and get a wall of source code. Repo HTML adds the missing Preview button: one click renders the finished result, in private repositories too. It needs no token, and there is no server of ours that could see your files.
 
-Recommended for the web pages in your own repositories. Markdown is great for text, and on GitHub it can even draw some diagrams. But GitHub removes scripts and custom styles from it. An HTML page can do much more: your own layout and colours, interactive charts, tables you can sort and filter, tabs and calculators. Keep such pages next to your code and open them with one click.
+NEW IN 1.1
+• The toolbar menu shows how to start and links to a demo: a test report you can search, filter and sort.
 
-What makes it different is the seal. A page can run its JavaScript, but without network access: Chrome blocks the connections it tries to make. This is meant to keep the contents of private repositories in your browser. No protection is perfect, so turn scripts off for pages you don’t trust.
+WHAT MAKES IT DIFFERENT
+JavaScript runs, but without network access. Charts, filters and tabs work, while Chrome blocks the connections the code tries to make. This is meant to keep the contents of private repositories in your browser. No protection is perfect, so turn scripts off for anything you don’t trust.
+
+GOOD FOR
+Test and coverage reports, documentation, dashboards, prototypes and results of AI tools, above all in your own repositories. Markdown is great for text, but GitHub removes scripts and custom styles from it. HTML keeps your layout, interactive charts and sortable tables.
 
 WHAT YOU GET
-• Real pages, not only single files: CSS, images, fonts, scripts and data files load from the same repository and the same version
-• Links between pages work, with Back and Forward
-• Private repositories work with the GitHub session you already have. No token, no extra sign-in
-• JavaScript modules, charts and scripts that load other scripts
+• Whole report folders: CSS, images, fonts, scripts and JSON data come from the same repository and the same commit
+• Links between files work, with Back and Forward
+• JavaScript modules, charts and code that loads other code
 • A clear list of what was blocked, what is missing and which libraries were downloaded
-• Switches to turn off scripts or outside libraries, and a list to limit which sites libraries may come from
-
-HOW THE SEAL WORKS
-1. Repo HTML reads the page and all its scripts without running them.
-2. It downloads the libraries they name, without cookies and without telling the site which page you are viewing.
-3. It puts everything into the page, closes the network, and only then lets scripts run.
+• Switches for scripts and outside libraries, and a list of the sites they may come from
 
 GOOD TO KNOW
-• Pages that need a live server or API, or a build step first, won’t work fully.
-• A library site sees your IP address and the file requested, as with any download. You can turn this off.
-• Known problem: a page whose scripts hide a jump to the empty address about:blank can make Chrome itself close. Turn scripts off for pages you don’t trust.
+• Anything that needs a live server, an API or a build step won’t work fully.
+• As with any download, a library’s site sees your IP address and the requested file. You can turn this off.
+• The buttons and settings of the extension are in English.
+• Known problem: scripts that hide a jump to the empty address about:blank can make Chrome itself close. Turn them off for anything you don’t trust.
+• Permissions: github.com and its file servers, to load what you preview; storage, for your settings; privacy settings, to pause Chrome’s preloading while a preview is open. Other sites only if you authorize one.
 
-PERMISSIONS
-• github.com and its file servers: add the button and load the files you preview
-• Storage: keep your settings on your computer
-• Privacy settings: turn off Chrome’s page preloading while a preview is open, because preloading could reveal site names. Your own setting comes back when you close it
-• Other sites: only if you authorize one yourself
+WHAT DO YOU KEEP AS HTML?
+Reports, docs, something stranger?
+• Tell me, and vote on what comes next: https://github.com/sherman-yang/github-html-preview/discussions
+• Rate it and leave an honest review here in the store
+• Questions, problems or ideas: write them in the Support section of this page
+• Tell a friend with the Share button
+• Give it a star on GitHub: https://github.com/sherman-yang/github-html-preview
+I read every message. Thank you!
 
 No account, no analytics, no server of ours. Repo HTML is an independent project. It is not made, sponsored or endorsed by GitHub. GitHub is a trademark of GitHub, Inc.

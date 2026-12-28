@@ -104,7 +104,7 @@ const sections = [
     upload('Marquee promo tile', '大宣传图', 'store/images/promo-marquee.png', 1400, 560, 'Optional.', '选填。', true),
     card('empty', 'Official URL', '官方网址', 'Leave it as it is.', '保持原样，不用选择。'),
     card('paste', 'Homepage URL', '主页网址', 'Paste this address.', '粘贴这个网址。', { value: addresses['Homepage URL'], limit: LIMIT.address }),
-    card('paste', 'Support URL', '支持网址', 'Paste this address.', '粘贴这个网址。', { value: addresses['Support URL'], limit: LIMIT.address }),
+    card('empty', 'Support URL', '支持网址', 'Leave empty, so that messages stay in the Support section of the store.', '留空，让留言留在商店的支持部分。'),
     card('empty', 'Mature content', '成人内容', 'Leave it off.', '保持关闭。'),
     save(),
   ]],

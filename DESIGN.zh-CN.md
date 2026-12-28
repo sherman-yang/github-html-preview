@@ -2,7 +2,7 @@
 
 [English](DESIGN.md)
 
-- 版本:1.0.0
+- 版本:1.1.0
 - 日期:2026-12-26
 - 平台:Chrome 145 或更高版本,Manifest V3
 
@@ -89,7 +89,9 @@ GitHub 页面
 
 - 选择外部字体时不看页面上有哪些字符。一种字体不超过 12 个分段时全部加载;更大的字体只加载拉丁字母部分。仓库中的字体只加载用得到的部分。
 - 仓库中的字体文件缺失时,绝不改用其他网站的字体,因为这会透露文件是否存在。
-- 仓库脚本中写的相对名称绝不会变成其他网站的地址,无论通过 `<base>` 还是 import map。
+- 仓库脚本中写的相对名称(`./`、`../` 或 `/` 开头)绝不会变成其他网站的地址,无论通过 `<base>` 还是 import map。
+
+**已知缺口:** import map 可以把其他名称变成其他网站的地址,例如 `@/internal/plan.js`、`internal/plan.js` 或完整的 GitHub 地址。对方会看到名称,但看不到文件内容。这类名称与 `three/addons/orbit.js` 这样的库名看起来一样。关闭 **Libraries** 就没有这个缺口。
 
 ## 6. 脚本中的脚本
 
@@ -190,7 +192,7 @@ require-trusted-types-for 'script'; trusted-types default
 ```
 
 - 点击数量会打开地址列表,每个地址旁边显示可用的操作。
-- **Scripts** 和 **Libraries** 的设置会保存。工具栏菜单中也有,方便在预览前关闭。
+- **Scripts** 和 **Libraries** 的设置会保存。工具栏菜单中也有,方便在预览前关闭。菜单还写明第一步怎么做,并链接到示例、讨论区和评价页。
 - 设置页写明当前模式,"All sites are allowed"(允许所有网站)或"Only these sites are allowed"(只允许这些网站),删除最后一个网站前会提醒。
 - 所有操作都能用键盘完成,按 Escape 关闭预览。颜色跟随 GitHub 的浅色或深色主题。
 - 找不到 GitHub 的 Raw 按钮时,显示悬浮的 Preview 按钮。

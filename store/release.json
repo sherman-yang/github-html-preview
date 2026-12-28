@@ -1,0 +1,96 @@
+{
+  "store_id": "hgmmapgghedapbjolooafgdklkmjdabd",
+  "published": {
+    "version": "1.0.0",
+    "commit": "69c3708",
+    "date": "2026-12-27",
+    "texts": "e20be07"
+  },
+  "search": {
+    "en": [
+      "github html preview",
+      "preview html github",
+      "render html github",
+      "view html file github",
+      "github html viewer",
+      "html viewer",
+      "interactive html github",
+      "github private repo html",
+      "github html report",
+      "html report viewer",
+      "repo html"
+    ],
+    "zh_CN": [
+      "github html 预览",
+      "预览 github 网页",
+      "github 预览 html",
+      "github 私有仓库 预览",
+      "html 查看器"
+    ],
+    "zh_TW": [
+      "github html 預覽",
+      "github 網頁 預覽",
+      "html 檢視器"
+    ],
+    "ja": [
+      "github html プレビュー",
+      "github html 表示",
+      "html ビューア"
+    ],
+    "ko": [
+      "github html 미리보기",
+      "github html 보기",
+      "html 뷰어"
+    ],
+    "es": [
+      "vista previa html github",
+      "ver html en github",
+      "visor html github"
+    ],
+    "pt_BR": [
+      "visualizar html github",
+      "ver html no github",
+      "visualizador html"
+    ],
+    "de": [
+      "github html vorschau",
+      "html viewer github",
+      "html datei github anzeigen"
+    ],
+    "fr": [
+      "aperçu html github",
+      "afficher html github",
+      "visionneuse html"
+    ],
+    "ru": [
+      "просмотр html github",
+      "предпросмотр html github",
+      "просмотрщик html"
+    ],
+    "it": [
+      "anteprima html github",
+      "visualizzatore html",
+      "anteprima html"
+    ],
+    "pl": [
+      "podgląd html github",
+      "podgląd html",
+      "przeglądarka html"
+    ],
+    "tr": [
+      "github html önizleme",
+      "html önizleme",
+      "html görüntüleyici"
+    ],
+    "vi": [
+      "xem trước html github",
+      "xem trước html",
+      "trình xem html"
+    ],
+    "id": [
+      "pratinjau html github",
+      "pratinjau html",
+      "penampil html"
+    ]
+  }
+}

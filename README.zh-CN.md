@@ -1,16 +1,20 @@
 # Repo HTML – GitHub 网页预览
 
+[![Add to Chrome](https://img.shields.io/badge/Chrome-Add_to_Chrome-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)
 [![Chrome 应用商店](https://img.shields.io/chrome-web-store/v/hgmmapgghedapbjolooafgdklkmjdabd)](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)
+[![MIT 许可证](https://img.shields.io/github/license/sherman-yang/github-html-preview)](LICENSE)
 
 [English](README.md)
 
-一个 Chrome 插件,把 GitHub 上的 HTML 文件显示成渲染后的网页。页面脚本可以运行,但没有网络访问权限,目的是让你的数据留在浏览器里。没有任何保护是完美的,预览不信任的页面时请关闭脚本。
+在 GitHub 上打开一份 HTML 报告,看到的却是满屏源码。Repo HTML 是一个 Chrome 插件,它补上了缺少的 Preview 按钮:点一下,就能看到渲染后的网页,私有仓库也可以。无需令牌,我们也没有能看到你文件的服务器。
+
+**与众不同之处:** JavaScript 可以运行,但没有网络访问权限。图表、筛选和标签页都能用,而脚本尝试建立的连接会被 Chrome 拦截,目的是让你的数据留在浏览器里。没有任何保护是完美的,预览不信任的页面时请关闭脚本。
 
 **推荐用来查看你自己仓库中的网页。** Markdown 很适合写文字,在 GitHub 上还能画一些图表,但 GitHub 会去掉其中的脚本和自定义样式。HTML 网页能做的多得多:自己的版式和配色、交互式图表、可排序和筛选的表格、标签页和计算器。把这样的网页和代码放在一起,一键就能打开。
 
-![在 GitHub 上预览一个带实时模拟的项目网页](store/images/1-preview.png)
+![GitHub 上一个 HTML 文件的源码,以及点击 Preview 后渲染出的网页](store/images/1-preview.png)
 
-图中是 [demo/](demo/README.md),一个虚构的项目,它的网页直接运行所介绍的代码库:有带滑块的试验区、速度测试、3D 视图和可搜索的 API,还有一个开关,显示换成 Markdown 后还剩什么。想试用,请在 GitHub 上打开 [demo/index.html](demo/index.html),点击 **Preview**。
+图中是 [demo/](demo/README.md),一个虚构项目的测试报告。你可以搜索、筛选和排序测试,展开失败详情,再转到覆盖率页面。想试用,请在 GitHub 上打开 [demo/index.html](demo/index.html),点击 **Preview**。
 
 ## 功能
 
@@ -47,6 +51,40 @@ Chrome 会自动更新这个版本。
 2. 点击**加载未打包的扩展程序**,选择 `extension` 文件夹。
 3. 在 GitHub 上打开一个 `.html` 文件,点击 **Preview**。
 
+## 常见问题
+
+### 为什么 GitHub 显示 HTML 文件的源码,而不是网页?
+
+GitHub 的文件页面显示代码,**Raw** 地址把文件作为纯文本发送,所以里面的内容都不会运行。对陌生文件来说这很合理,但你自己写的报告和演示也因此看不到效果。
+
+### 怎样预览 GitHub 私有仓库里的 HTML 文件?
+
+安装 Repo HTML,在 GitHub 上打开 `.html` 文件,点击 **Raw** 旁边的 **Preview**。它使用 Chrome 中现有的 GitHub 登录状态,无需令牌,也无需另外登录。你能打开的文件,就能预览。
+
+### 我的代码会被发到别处吗?
+
+不会发给我们:没有服务器,也没有统计分析。文件来自 GitHub,在你的浏览器里显示。页面写明的库(例如图表库)从库自己的网站下载,这些网站能看到你的 IP 地址和所请求的文件。关闭 **Libraries** 后,Repo HTML 只连接 GitHub。
+
+### 图表和 JavaScript 库能用吗?
+
+能用,只要页面里写明了它们。Repo HTML 先读取脚本,下载这些库并放进页面,然后才让页面运行。来自 API 的实时数据不能用,因为页面没有网络权限。
+
+### 能用来看测试报告和覆盖率报告吗?
+
+可以。报告页面之间的链接能跳转,样式表、脚本和 JSON 文件也能用,前提是它们都在仓库里。只作为构建产物、没有提交的报告无法打开。
+
+### 为什么不用 GitHub Pages?
+
+如果是给别人访问的网站,GitHub Pages 是合适的选择。Repo HTML 不需要设置,也不发布任何内容:只要能在 GitHub 上打开这个文件,并装有插件,就能看到网页。
+
+### 预览不信任的页面安全吗?
+
+请先关闭 **Scripts** 和 **Libraries**。脚本开启时,页面不能使用网络,但没有任何保护是完美的,而且隐藏了某种跳转的页面能让 Chrome 崩溃。两者都写在[不支持的情况](#不支持的情况)里。
+
+### 能预览 PR 或 Gist 吗?
+
+还不能。你可以[投票决定下一步做什么](https://github.com/sherman-yang/github-html-preview/discussions)。
+
 ## 不支持的情况
 
 - 需要实时服务器或 API,或需要先构建的页面,例如 React 或 Vue 源码。
@@ -58,6 +96,8 @@ Chrome 会自动更新这个版本。
 - 其他网站的大型中文、日文和韩文网页字体。这类页面会使用你电脑上的字体。
 - PR 页面和 Gist。
 - 其他地址上的 GitHub 服务器,例如公司自建的。Repo HTML 只在 `github.com` 上工作。
+
+**已知缺口:** 页面的 import map 可以把仓库脚本所导入的名称(例如 `@/internal/plan.js`)作为库地址的一部分发给其他网站。对方能看到名称,看不到文件内容。关闭 **Libraries** 即可避免。
 
 **已知问题:** 预览的页面跳转到空白地址 `about:blank` 时,Chrome 本身会崩溃,所有标签页都会关闭。Repo HTML 会拦住页面中直接写明的跳转,但看不到脚本隐藏的跳转,例如用 `eval` 运行的代码。预览不信任的页面时请关闭脚本。
 
@@ -94,10 +134,17 @@ npm test
 
 ## 报告问题
 
-- **某个功能不正常:** 提交 [issue](https://github.com/sherman-yang/github-html-preview/issues),附上能重现问题的公开页面地址,或一个小的示例文件。
+- **某个功能不正常:** 在商店的[支持部分](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support)留言,或提交 [issue](https://github.com/sherman-yang/github-html-preview/issues),附上能重现问题的公开页面地址,或一个小的示例文件。
 - **安全问题,** 例如某个页面能把数据发出去:请不要提交 issue,而是[私密报告](https://github.com/sherman-yang/github-html-preview/security/advisories/new),这样可以在其他人知道之前修复。
 
 请不要包含任何私密内容,例如私有仓库中的代码。
+
+## 支持本项目
+
+- **你在仓库里把什么存成 HTML?** 到[讨论区](https://github.com/sherman-yang/github-html-preview/discussions)告诉我,并投票决定下一步做什么。
+- 在 Chrome 应用商店[评分](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews),写下真实的评价。
+- 告诉把 HTML 文件放在 GitHub 上的朋友。
+- 给这个仓库点一颗星。
 
 ## 许可证
 

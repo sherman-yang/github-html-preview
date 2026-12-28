@@ -3,6 +3,6 @@
     "message": "Repo HTML – GitHub 用プレビュー"
   },
   "extDescription": {
-    "message": "自分の GitHub リポジトリの HTML ファイルをワンクリックでプレビュー。プライベートにも対応。Markdown ではできない対話型ページを表示します。スクリプトはネットワークにアクセスできません。"
+    "message": "GitHub 用の HTML ビューア。Markdown では表示できない対話型レポートをワンクリックでプレビュー。プライベートリポジトリにも対応。スクリプトはネットワークに接続できません。"
   }
 }
