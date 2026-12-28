@@ -1,5 +1,7 @@
 # Repo HTML – Preview for GitHub
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hgmmapgghedapbjolooafgdklkmjdabd)](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)
+
 [中文](README.zh-CN.md)
 
 A Chrome extension that shows HTML files on GitHub as finished pages. Page scripts run without network access, which is meant to keep your data in the browser. No protection is perfect, so turn scripts off for pages you don't trust.
@@ -27,13 +29,23 @@ The picture shows [demo/](demo/README.md), a made-up project whose page runs the
 
 [DESIGN.md](DESIGN.md) has the details, and [PRIVACY.md](PRIVACY.md) says what other sites can still see.
 
-## Install from this folder
+## Install
+
+Requires Chrome 145 or later. Use only one of the two versions at a time.
+
+### From the Chrome Web Store (recommended)
+
+1. Open [Repo HTML](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd) in the Chrome Web Store.
+2. Click **Add to Chrome** and confirm.
+3. Open an `.html` file on GitHub and click **Preview**.
+
+Chrome keeps this version up to date.
+
+### From this folder
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose the `extension` folder.
 3. Open an `.html` file on GitHub and click **Preview**.
-
-Requires Chrome 145 or later.
 
 ## What does not work
 

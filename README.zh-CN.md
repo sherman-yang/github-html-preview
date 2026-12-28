@@ -1,5 +1,7 @@
 # Repo HTML – GitHub 网页预览
 
+[![Chrome 应用商店](https://img.shields.io/chrome-web-store/v/hgmmapgghedapbjolooafgdklkmjdabd)](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)
+
 [English](README.md)
 
 一个 Chrome 插件,把 GitHub 上的 HTML 文件显示成渲染后的网页。页面脚本可以运行,但没有网络访问权限,目的是让你的数据留在浏览器里。没有任何保护是完美的,预览不信任的页面时请关闭脚本。
@@ -27,13 +29,23 @@
 
 细节见 [DESIGN.zh-CN.md](DESIGN.zh-CN.md);其他网站仍能看到什么,见 [PRIVACY.zh-CN.md](PRIVACY.zh-CN.md)。
 
-## 从本文件夹安装
+## 安装
+
+需要 Chrome 145 或更高版本。两个版本同一时间只用一个。
+
+### 从 Chrome 应用商店安装(推荐)
+
+1. 在 Chrome 应用商店打开 [Repo HTML](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd)。
+2. 点击**添加至 Chrome** 并确认。
+3. 在 GitHub 上打开一个 `.html` 文件,点击 **Preview**。
+
+Chrome 会自动更新这个版本。
+
+### 从本文件夹安装
 
 1. 打开 `chrome://extensions`,开启**开发者模式**。
 2. 点击**加载未打包的扩展程序**,选择 `extension` 文件夹。
 3. 在 GitHub 上打开一个 `.html` 文件,点击 **Preview**。
-
-需要 Chrome 145 或更高版本。
 
 ## 不支持的情况
 
