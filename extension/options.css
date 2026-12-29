@@ -21,3 +21,7 @@ li.empty { color: var(--muted); }
 .request { margin: 20px 0; padding: 12px 16px; border: 1px solid var(--warning-border); border-radius: 6px; background: var(--warning-surface); }
 .primary { background: var(--accent); border-color: var(--accent); color: var(--background); }
 .primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.1); }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 40px; padding: 12px 16px; border-radius: 10px; background: var(--tint); }
+footer h2 { margin: 0; padding: 0; border: 0; font-size: 14px; }
+/* Someone who has to decide about a site should not be asked for anything else. */
+.request:not([hidden]) ~ footer { display: none; }

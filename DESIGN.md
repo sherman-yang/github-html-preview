@@ -2,7 +2,7 @@
 
 [中文](DESIGN.zh-CN.md)
 
-- Version: 1.1.2
+- Version: 1.1.3
 - Date: 2026-12-26
 - Platform: Chrome 145 or later, Manifest V3
 
@@ -193,7 +193,7 @@ The interface is in English. The preview covers the GitHub page:
 
 - The counts open a list of addresses, with the possible action next to each.
 - **Scripts** and **Libraries** are saved. The toolbar menu has them too, so they can be turned off before a preview. It also says how to start and links to the demo.
-- **Links to the project** are in the top bar and in the toolbar menu: ideas, the reviews in the store, and the repository. For ideas, the top bar opens the discussions, and the menu opens the store's Support section, which needs no GitHub account. They have a colored background, and the first one is a filled button. They open in a new tab, and nothing is loaded from them before a click. The top bar shows only their icons below 1100 pixels and hides them below 800, so that the file name keeps its room.
+- **Links to the project** are in the top bar, in the toolbar menu and on the settings page: ideas, the reviews in the store, and the repository. For ideas, the top bar opens the discussions. The menu and the settings page open the store's Support section, which needs no GitHub account. The settings page hides the links while it asks whether to authorize a site. They have a colored background, and the first one is a filled button. They open in a new tab, and nothing is loaded from them before a click. The top bar shows only their icons below 1100 pixels and hides them below 800, so that the file name keeps its room.
 - The settings page states the current mode, "All sites are allowed" or "Only these sites are allowed", and warns before the last site is removed.
 - Everything works with the keyboard; Escape closes the preview. Colors follow GitHub's light or dark theme.
 - If GitHub's Raw button cannot be found, a floating Preview button appears.

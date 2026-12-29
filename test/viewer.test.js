@@ -197,6 +197,22 @@ test('toolbar menu', async () => {
   await tab.close();
 });
 
+test('links on the settings page, but not while it asks about a site', async () => {
+  const tab = await t.context.newPage();
+  await tab.goto(`chrome-extension://${t.id}/options.html`);
+  const bar = tab.locator('footer');
+  assert.deepEqual(await bar.locator('a').evaluateAll((all) => all.map((link) => [link.href, link.target])), [
+    [`${STORE}/support`, '_blank'], [`${STORE}/reviews`, '_blank'], [REPOSITORY, '_blank'],
+  ]);
+  assert.equal(await bar.isVisible(), true);
+  await tab.close();
+  const asking = await t.context.newPage();
+  await asking.goto(`chrome-extension://${t.id}/options.html#authorize=cdn.example`);
+  await asking.locator('#request').waitFor();
+  assert.equal(await asking.locator('footer').isVisible(), false);
+  await asking.close();
+});
+
 test('links in the top bar', async () => {
   await t.preview('o/r', 'index.html');
   const viewer = t.page.frameLocator('.html-preview-overlay');

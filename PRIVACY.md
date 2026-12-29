@@ -39,7 +39,7 @@ To stop all requests to other sites, turn off **Libraries**. To limit them, fill
 
 ## Links to the project
 
-The top bar and the toolbar menu have links to this project: its page in the Chrome Web Store (Support and reviews) and its repository on GitHub (demo and discussions). They are plain links. Nothing is sent until you click one, and Repo HTML adds nothing to the address. The page that opens then follows the rules of the Chrome Web Store or of GitHub.
+The top bar, the toolbar menu and the settings page have links to this project: its page in the Chrome Web Store (Support and reviews) and its repository on GitHub (demo and discussions). They are plain links. Nothing is sent until you click one, and Repo HTML adds nothing to the address. The page that opens then follows the rules of the Chrome Web Store or of GitHub.
 
 ## What a previewed page can do
 

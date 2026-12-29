@@ -2,6 +2,10 @@
 
 [中文](CHANGELOG.zh-CN.md)
 
+## 1.1.3
+
+- The settings page has the same links as the toolbar menu.
+
 ## 1.1.2
 
 - The links to the project are easier to see, in the top bar and in the toolbar menu.
