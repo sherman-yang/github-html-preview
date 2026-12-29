@@ -1,0 +1,35 @@
+name: Problem
+description: A page doesn't look or work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling me. Any language is fine. **Please post nothing from a private repository.** If a page can send data out, use the [private report](https://github.com/sherman-yang/github-html-preview/security/advisories/new) instead.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you do, and what happened?
+      placeholder: |
+        1. I clicked Preview on report.html.
+        2. The chart stayed empty.
+    validations:
+      required: true
+  - type: textarea
+    id: page
+    attributes:
+      label: A public page that shows it, or a small example file
+      placeholder: https://github.com/…/blob/main/report.html
+  - type: input
+    id: version
+    attributes:
+      label: Version of Repo HTML and of Chrome
+      description: You find them in chrome://extensions and chrome://version.
+      placeholder: 1.1.2, Chrome 151
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data
+      options:
+        - label: My text, files and pictures show nothing from a private repository.
+          required: true

@@ -2,7 +2,7 @@
 
 [中文](PRIVACY.zh-CN.md)
 
-Last updated: December 26, 2026
+Last updated: December 28, 2026
 
 Repo HTML previews HTML files on GitHub. It has no server, no account and no analytics. The developer receives no data from it.
 
@@ -36,6 +36,10 @@ When a script or a link opens another page, libraries that this preview has not 
 A site can redirect a download to another site. If your site list does not include that other site, Repo HTML discards the file, but the other site has already received the request.
 
 To stop all requests to other sites, turn off **Libraries**. To limit them, fill in the site list.
+
+## Links to the project
+
+The top bar and the toolbar menu have links to this project: its page in the Chrome Web Store (Support and reviews) and its repository on GitHub (demo and discussions). They are plain links. Nothing is sent until you click one, and Repo HTML adds nothing to the address. The page that opens then follows the rules of the Chrome Web Store or of GitHub.
 
 ## What a previewed page can do
 

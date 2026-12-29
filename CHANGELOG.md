@@ -2,6 +2,11 @@
 
 [中文](CHANGELOG.zh-CN.md)
 
+## 1.1.2
+
+- The links to the project are easier to see, in the top bar and in the toolbar menu.
+- **Tell me** in the menu opens the Support section of the store, so nobody needs a GitHub account to write.
+
 ## 1.1.1
 
 - Links in the top bar of the preview and in the toolbar menu: share an idea, rate, and star on GitHub.

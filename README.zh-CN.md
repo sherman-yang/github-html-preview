@@ -43,6 +43,8 @@
 2. 点击**添加至 Chrome** 并确认。
 3. 在 GitHub 上打开一个 `.html` 文件,点击 **Preview**。
 
+成功了吗?[给这个仓库点一颗星](https://github.com/sherman-yang/github-html-preview)吧。GitHub 的许多排名取决于星标,你的一颗星能帮遇到同样问题的人找到它。
+
 Chrome 会自动更新这个版本。
 
 ### 从本文件夹安装
@@ -136,9 +138,13 @@ npm test
 
 插件没有构建步骤:`extension/` 就是最终发布的内容。发布方法见 [store/PUBLISHING.zh-CN.md](store/PUBLISHING.zh-CN.md)。
 
+## 改成你自己的
+
+想用在别的网站上,例如公司的 Git 服务器?与 GitHub 有关的部分不多:`extension/content.js` 找到文件页面并放置按钮,`extension/lib/repository.js` 读取仓库和提交,`extension/lib/sources.js` 下载文件,`extension/lib/address.js` 识别指向仓库的链接。`viewer.js` 和 `bridge.js` 各有几个地址,`manifest.json` 写明了网站。解析和封闭框架可以保持不变。欢迎 fork,也请告诉我结果如何。
+
 ## 报告问题
 
-- **某个功能不正常:** 在商店的[支持部分](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support)留言,或提交 [issue](https://github.com/sherman-yang/github-html-preview/issues),附上能重现问题的公开页面地址,或一个小的示例文件。
+- **某个功能不正常:** 在商店的[支持部分](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support)留言,或[提交 issue](https://github.com/sherman-yang/github-html-preview/issues/new?template=problem.yml),附上能重现问题的公开页面地址,或一个小的示例文件。
 - **安全问题,** 例如某个页面能把数据发出去:请不要提交 issue,而是[私密报告](https://github.com/sherman-yang/github-html-preview/security/advisories/new),这样可以在其他人知道之前修复。
 
 请不要包含任何私密内容,例如私有仓库中的代码。
@@ -148,7 +154,8 @@ npm test
 - **你在仓库里把什么存成 HTML?** 到[讨论区](https://github.com/sherman-yang/github-html-preview/discussions)告诉我,并投票决定下一步做什么。
 - 在 Chrome 应用商店[评分](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews),写下真实的评价。
 - 告诉把 HTML 文件放在 GitHub 上的朋友。
-- 给这个仓库点一颗星。
+- [给这个仓库点一颗星](https://github.com/sherman-yang/github-html-preview)。
+- 选一个 [good first issue](https://github.com/sherman-yang/github-html-preview/labels/good%20first%20issue)。[贡献指南](CONTRIBUTING.zh-CN.md)用五步说明第一次修改怎么做。
 
 ## 许可证
 

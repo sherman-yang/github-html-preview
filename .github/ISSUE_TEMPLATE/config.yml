@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/sherman-yang/github-html-preview/discussions/categories/q-a
+    about: Questions about how to use it, and what others answered.
+  - name: Write in the Chrome Web Store
+    url: https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support
+    about: No GitHub account needed. Use the Support section of the store page.
+  - name: Report a security problem
+    url: https://github.com/sherman-yang/github-html-preview/security/advisories/new
+    about: For example a page that sends data out. Only the maintainer sees the report.

@@ -43,6 +43,8 @@ Requires Chrome 145 or later. Use only one of the two versions at a time.
 2. Click **Add to Chrome** and confirm.
 3. Open an `.html` file on GitHub and click **Preview**.
 
+Did it work? [Give this repository a star](https://github.com/sherman-yang/github-html-preview). Many rankings on GitHub depend on stars, so yours helps others with the same problem find it.
+
 Chrome keeps this version up to date.
 
 ### From this folder
@@ -136,9 +138,13 @@ npm test
 
 The extension has no build step: `extension/` is exactly what ships. [store/PUBLISHING.md](store/PUBLISHING.md) explains how to publish.
 
+## Make it your own
+
+Do you want this for another site, such as a Git server of your company? The parts that know GitHub are few: `extension/content.js` finds the file page and places the button, `extension/lib/repository.js` reads the repository and the commit, `extension/lib/sources.js` downloads the files, and `extension/lib/address.js` recognizes links to the repository. `viewer.js` and `bridge.js` each contain a few addresses, and `manifest.json` names the sites. The parsing and the sealed frame can stay as they are. Fork it, and tell me how it went.
+
 ## Report a problem
 
-- **Something does not work:** write in the [Support section](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support) of the store, or open an [issue](https://github.com/sherman-yang/github-html-preview/issues), with the address of a public page that shows it, or a small example file.
+- **Something does not work:** write in the [Support section](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support) of the store, or [open an issue](https://github.com/sherman-yang/github-html-preview/issues/new?template=problem.yml), with the address of a public page that shows it, or a small example file.
 - **A security problem,** for example a page that sends data out: please do not open an issue. [Report it privately](https://github.com/sherman-yang/github-html-preview/security/advisories/new), so it can be fixed before others learn about it.
 
 Leave out anything private, such as code from a private repository.
@@ -148,7 +154,8 @@ Leave out anything private, such as code from a private repository.
 - **What do you keep as HTML in your repositories?** Tell me in the [discussions](https://github.com/sherman-yang/github-html-preview/discussions), and vote on what comes next.
 - [Rate it](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews) in the Chrome Web Store and leave an honest review.
 - Tell a friend who keeps HTML files on GitHub.
-- Give this repository a star.
+- [Give this repository a star](https://github.com/sherman-yang/github-html-preview).
+- Take a [good first issue](https://github.com/sherman-yang/github-html-preview/labels/good%20first%20issue). [CONTRIBUTING.md](CONTRIBUTING.md) shows the first change in five steps.
 
 ## License
 

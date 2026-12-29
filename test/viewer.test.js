@@ -21,7 +21,8 @@ const sites = {
   'chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews': { body: '<h1>Store</h1>', type: 'text/html' },
 };
 const REPOSITORY = 'https://github.com/sherman-yang/github-html-preview';
-const PROJECT_LINKS = [`${REPOSITORY}/discussions`, 'https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews', REPOSITORY];
+const STORE = 'https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd';
+const PROJECT_LINKS = [`${REPOSITORY}/discussions`, `${STORE}/reviews`, REPOSITORY];
 let t;
 before(async () => { t = await start({ repos: { 'o/r': { files } }, sites }); });
 after(() => t?.stop());
@@ -191,7 +192,7 @@ test('toolbar menu', async () => {
   await until(async () => (await t.worker.evaluate(() => chrome.storage.local.get('libraries'))).libraries === false);
   assert.match(await tab.textContent('p'), /Open an HTML file on GitHub and click Preview/);
   assert.deepEqual(await tab.$$eval('a', (all) => all.map((link) => [link.href, link.target])), [
-    [`${REPOSITORY}/blob/main/demo/index.html`, '_blank'], ...PROJECT_LINKS.map((href) => [href, '_blank']),
+    [`${REPOSITORY}/blob/main/demo/index.html`, '_blank'], [`${STORE}/support`, '_blank'], [`${STORE}/reviews`, '_blank'], [REPOSITORY, '_blank'],
   ]);
   await tab.close();
 });
