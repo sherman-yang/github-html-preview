@@ -7,7 +7,7 @@ APA YANG MEMBUATNYA BERBEDA
 JavaScript berjalan, tetapi tanpa akses jaringan. Grafik, filter, dan tab berfungsi, sementara Chrome memblokir koneksi yang dicoba oleh kode. Tujuannya agar isi repositori privat tetap berada di browser Anda. Tidak ada perlindungan yang sempurna, jadi matikan skrip jika Anda tidak memercayai suatu file.
 
 COCOK UNTUK
-Laporan pengujian dan cakupan, dokumentasi, dasbor, prototipe, dan hasil alat AI, terutama di repositori Anda sendiri. Markdown bagus untuk teks, tetapi GitHub menghapus skrip dan gaya khusus darinya. HTML mempertahankan tata letak, grafik interaktif, dan tabel yang dapat diurutkan.
+Laporan pengujian dan cakupan, hasil analisis data, dokumentasi, dasbor, prototipe, dan hasil alat AI, terutama di repositori Anda sendiri. Markdown bagus untuk teks, tetapi GitHub menghapus skrip dan gaya khusus darinya. HTML mempertahankan tata letak, grafik interaktif, dan tabel yang dapat diurutkan.
 
 YANG ANDA DAPATKAN
 • Halaman utuh, bukan hanya satu file: CSS, gambar, font, skrip, dan data dimuat dari repositori dan versi yang sama

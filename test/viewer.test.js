@@ -18,7 +18,10 @@ const files = {
 const sites = {
   'cdn.example/lib.js': { body: 'window.lib = 1;' },
   'closed.example/lib.js': { body: 'window.closed = 1;', cors: false },
+  'chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews': { body: '<h1>Store</h1>', type: 'text/html' },
 };
+const REPOSITORY = 'https://github.com/sherman-yang/github-html-preview';
+const PROJECT_LINKS = [`${REPOSITORY}/discussions`, 'https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/reviews', REPOSITORY];
 let t;
 before(async () => { t = await start({ repos: { 'o/r': { files } }, sites }); });
 after(() => t?.stop());
@@ -187,13 +190,30 @@ test('toolbar menu', async () => {
   await tab.click('#libraries');
   await until(async () => (await t.worker.evaluate(() => chrome.storage.local.get('libraries'))).libraries === false);
   assert.match(await tab.textContent('p'), /Open an HTML file on GitHub and click Preview/);
-  const links = await tab.$$eval('a', (all) => all.map((link) => [link.href, link.target]));
-  assert.equal(links.length, 3);
-  for (const [href, target] of links) {
-    assert.match(href, /^https:\/\/(github\.com\/sherman-yang\/github-html-preview|chromewebstore\.google\.com\/detail\/hgmmapgghedapbjolooafgdklkmjdabd)\//);
-    assert.equal(target, '_blank');
-  }
+  assert.deepEqual(await tab.$$eval('a', (all) => all.map((link) => [link.href, link.target])), [
+    [`${REPOSITORY}/blob/main/demo/index.html`, '_blank'], ...PROJECT_LINKS.map((href) => [href, '_blank']),
+  ]);
   await tab.close();
+});
+
+test('links in the top bar', async () => {
+  await t.preview('o/r', 'index.html');
+  const viewer = t.page.frameLocator('.html-preview-overlay');
+  const links = viewer.locator('header .links a');
+  assert.deepEqual(await links.evaluateAll((all) => all.map((link) => link.href)), PROJECT_LINKS);
+  for (const [i, href] of PROJECT_LINKS.entries()) {
+    const [tab] = await Promise.all([t.context.waitForEvent('page'), links.nth(i).click()]);
+    await until(() => tab.url() === href);
+    await tab.close();
+  }
+  // The preview stays open. In a narrow window the file name matters more.
+  assert.equal(await t.page.locator('.html-preview-overlay').count(), 1);
+  const size = t.page.viewportSize();
+  await t.page.setViewportSize({ width: 1000, height: 600 });
+  await until(async () => !(await links.first().locator('span').isVisible()) && links.first().isVisible());
+  await t.page.setViewportSize({ width: 700, height: 600 });
+  await until(async () => !(await links.first().isVisible()));
+  await t.page.setViewportSize(size);
 });
 
 test('Escape works from inside the page as well', async () => {

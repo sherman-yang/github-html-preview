@@ -7,7 +7,7 @@ WHAT MAKES IT DIFFERENT
 JavaScript runs, but without network access. Charts, filters and tabs work, while Chrome blocks the connections the code tries to make. This is meant to keep the contents of private repositories in your browser. No protection is perfect, so turn scripts off for anything you don’t trust.
 
 GOOD FOR
-Test and coverage reports, documentation, dashboards, prototypes and results of AI tools, above all in your own repositories. Markdown is great for text, but GitHub removes scripts and custom styles from it. HTML keeps your layout, interactive charts and sortable tables.
+Test and coverage reports, data analysis results, documentation, dashboards, prototypes and the output of AI tools, above all in your own repositories. Markdown is great for text, but GitHub removes scripts and custom styles from it. HTML keeps your layout, interactive charts and sortable tables.
 
 WHAT YOU GET
 • Whole report folders: CSS, images, fonts, scripts and JSON data come from the same repository and the same commit

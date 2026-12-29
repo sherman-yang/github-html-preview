@@ -7,7 +7,7 @@ CHE COSA LO RENDE DIVERSO
 JavaScript viene eseguito, ma senza accesso alla rete. Grafici, filtri e schede funzionano, mentre Chrome blocca le connessioni che il codice tenta. Lo scopo è che il contenuto dei repository privati resti nel tuo browser. Nessuna protezione è perfetta: disattiva gli script se non ti fidi di un file.
 
 IDEALE PER
-Report di test e di copertura, documentazione, dashboard, prototipi e risultati di strumenti di IA, soprattutto nei tuoi repository. Markdown è ottimo per il testo, ma GitHub ne rimuove gli script e gli stili personalizzati. HTML conserva il tuo layout, i grafici interattivi e le tabelle ordinabili.
+Report di test e di copertura, analisi di dati, documentazione, dashboard, prototipi e risultati di strumenti di IA, soprattutto nei tuoi repository. Markdown è ottimo per il testo, ma GitHub ne rimuove gli script e gli stili personalizzati. HTML conserva il tuo layout, i grafici interattivi e le tabelle ordinabili.
 
 COSA OFFRE
 • Pagine complete, non solo singoli file: CSS, immagini, font, script e dati arrivano dallo stesso repository e dalla stessa versione

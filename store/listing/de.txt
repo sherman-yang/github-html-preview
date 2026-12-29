@@ -7,7 +7,7 @@ WAS ES BESONDERS MACHT
 JavaScript läuft, aber ohne Netzwerkzugriff. Diagramme, Filter und Tabs funktionieren, während Chrome die Verbindungen blockiert, die der Code versucht. So soll der Inhalt privater Repositorys in Ihrem Browser bleiben. Kein Schutz ist perfekt: Schalten Sie Skripte aus, wenn Sie einer Datei nicht vertrauen.
 
 GUT GEEIGNET FÜR
-Test- und Coverage-Berichte, Dokumentation, Dashboards, Prototypen und Ergebnisse von KI-Tools, vor allem in Ihren eigenen Repositorys. Markdown eignet sich gut für Text, aber GitHub entfernt daraus Skripte und eigene Stile. HTML behält Ihr Layout, interaktive Diagramme und sortierbare Tabellen.
+Test- und Coverage-Berichte, Datenauswertungen, Dokumentation, Dashboards, Prototypen und Ergebnisse von KI-Tools, vor allem in Ihren eigenen Repositorys. Markdown eignet sich gut für Text, aber GitHub entfernt daraus Skripte und eigene Stile. HTML behält Ihr Layout, interaktive Diagramme und sortierbare Tabellen.
 
 FUNKTIONEN
 • Ganze Seiten statt einzelner Dateien: CSS, Bilder, Schriften, Skripte und Daten kommen aus demselben Repository und derselben Version

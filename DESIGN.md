@@ -2,7 +2,7 @@
 
 [中文](DESIGN.zh-CN.md)
 
-- Version: 1.1.0
+- Version: 1.1.1
 - Date: 2026-12-26
 - Platform: Chrome 145 or later, Manifest V3
 
@@ -188,11 +188,12 @@ Links work with scripts off. Jumps written in scripts, such as `location.href = 
 The interface is in English. The preview covers the GitHub page:
 
 ```text
-[←] [→] [⟳]  site/README.html @ f92c701   [Load libraries]   2 blocked · 1 missing · 1 library   [✓ Scripts] [✓ Libraries] [settings] [Close]
+[←] [→] [⟳]  site/README.html @ f92c701   [Load libraries]   2 blocked · 1 missing · 1 library   [idea] [rate] [star]   [✓ Scripts] [✓ Libraries] [settings] [Close]
 ```
 
 - The counts open a list of addresses, with the possible action next to each.
-- **Scripts** and **Libraries** are saved. The toolbar menu has them too, so they can be turned off before a preview. It also says how to start and links to the demo, the discussions and the reviews.
+- **Scripts** and **Libraries** are saved. The toolbar menu has them too, so they can be turned off before a preview. It also says how to start and links to the demo.
+- **Links to the project** are in the top bar and in the toolbar menu: the discussions, the reviews in the store, and the repository. They open in a new tab, and nothing is loaded from them before a click. The top bar shows only their icons below 1100 pixels and hides them below 800, so that the file name keeps its room.
 - The settings page states the current mode, "All sites are allowed" or "Only these sites are allowed", and warns before the last site is removed.
 - Everything works with the keyboard; Escape closes the preview. Colors follow GitHub's light or dark theme.
 - If GitHub's Raw button cannot be found, a floating Preview button appears.

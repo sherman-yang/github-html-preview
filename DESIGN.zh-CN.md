@@ -2,7 +2,7 @@
 
 [English](DESIGN.md)
 
-- 版本:1.1.0
+- 版本:1.1.1
 - 日期:2026-12-26
 - 平台:Chrome 145 或更高版本,Manifest V3
 
@@ -188,11 +188,12 @@ require-trusted-types-for 'script'; trusted-types default
 界面使用英文。预览覆盖在 GitHub 页面上:
 
 ```text
-[←] [→] [⟳]  site/README.html @ f92c701   [Load libraries]   2 blocked · 1 missing · 1 library   [✓ Scripts] [✓ Libraries] [设置] [Close]
+[←] [→] [⟳]  site/README.html @ f92c701   [Load libraries]   2 blocked · 1 missing · 1 library   [idea] [rate] [star]   [✓ Scripts] [✓ Libraries] [设置] [Close]
 ```
 
 - 点击数量会打开地址列表,每个地址旁边显示可用的操作。
-- **Scripts** 和 **Libraries** 的设置会保存。工具栏菜单中也有,方便在预览前关闭。菜单还写明第一步怎么做,并链接到示例、讨论区和评价页。
+- **Scripts** 和 **Libraries** 的设置会保存。工具栏菜单中也有,方便在预览前关闭。菜单还写明第一步怎么做,并链接到示例。
+- **项目链接**在顶部栏和工具栏菜单中:讨论区、商店评价页和仓库。链接在新标签页打开,点击之前不会从那里加载任何内容。窗口窄于 1100 像素时顶部栏只显示图标,窄于 800 像素时隐藏,给文件名留出空间。
 - 设置页写明当前模式,"All sites are allowed"(允许所有网站)或"Only these sites are allowed"(只允许这些网站),删除最后一个网站前会提醒。
 - 所有操作都能用键盘完成,按 Escape 关闭预览。颜色跟随 GitHub 的浅色或深色主题。
 - 找不到 GitHub 的 Raw 按钮时,显示悬浮的 Preview 按钮。

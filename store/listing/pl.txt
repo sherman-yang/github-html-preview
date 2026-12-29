@@ -7,7 +7,7 @@ CO JE WYRÓŻNIA
 JavaScript działa, ale bez dostępu do sieci. Wykresy, filtry i karty działają, a Chrome blokuje połączenia, które kod próbuje nawiązać. Dzięki temu treść prywatnych repozytoriów ma pozostać w Twojej przeglądarce. Żadna ochrona nie jest doskonała, więc wyłącz skrypty, jeśli nie ufasz plikowi.
 
 DO CZEGO SIĘ PRZYDAJE
-Raporty z testów i pokrycia kodu, dokumentacja, pulpity, prototypy i wyniki narzędzi AI, przede wszystkim w Twoich własnych repozytoriach. Markdown świetnie nadaje się do tekstu, ale GitHub usuwa z niego skrypty i własne style. HTML zachowuje Twój układ, interaktywne wykresy i tabele z sortowaniem.
+Raporty z testów i pokrycia kodu, wyniki analizy danych, dokumentacja, pulpity, prototypy i wyniki narzędzi AI, przede wszystkim w Twoich własnych repozytoriach. Markdown świetnie nadaje się do tekstu, ale GitHub usuwa z niego skrypty i własne style. HTML zachowuje Twój układ, interaktywne wykresy i tabele z sortowaniem.
 
 CO OTRZYMUJESZ
 • Całe strony, a nie tylko pojedyncze pliki: CSS, obrazy, czcionki, skrypty i dane pochodzą z tego samego repozytorium i tej samej wersji

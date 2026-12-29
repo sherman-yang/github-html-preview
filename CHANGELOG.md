@@ -2,6 +2,10 @@
 
 [中文](CHANGELOG.zh-CN.md)
 
+## 1.1.1
+
+- Links in the top bar of the preview and in the toolbar menu: share an idea, rate, and star on GitHub.
+
 ## 1.1.0
 
 - The toolbar menu says how to start, and has links to the demo, to the discussions and to reviews.

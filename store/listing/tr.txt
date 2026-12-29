@@ -7,7 +7,7 @@ ONU FARKLI KILAN NE?
 JavaScript çalışır, ancak ağa erişemez. Grafikler, filtreler ve sekmeler çalışırken Chrome, kodun kurmaya çalıştığı bağlantıları engeller. Amaç, özel depoların içeriğinin tarayıcınızda kalmasıdır. Hiçbir koruma kusursuz değildir; güvenmediğiniz dosyalarda betikleri kapatın.
 
 NELER İÇİN UYGUN?
-Test ve kapsam raporları, belgeler, panolar, prototipler ve yapay zekâ araçlarının çıktıları; özellikle kendi depolarınızdakiler. Markdown metin için çok uygundur, ancak GitHub ondan betikleri ve özel stilleri kaldırır. HTML düzeninizi, etkileşimli grafikleri ve sıralanabilir tabloları korur.
+Test ve kapsam raporları, veri analizi sonuçları, belgeler, panolar, prototipler ve yapay zekâ araçlarının çıktıları; özellikle kendi depolarınızdakiler. Markdown metin için çok uygundur, ancak GitHub ondan betikleri ve özel stilleri kaldırır. HTML düzeninizi, etkileşimli grafikleri ve sıralanabilir tabloları korur.
 
 NELER SUNAR
 • Yalnızca tek dosya değil, tam sayfalar: CSS, görseller, yazı tipleri, betikler ve veriler aynı deponun aynı sürümünden yüklenir

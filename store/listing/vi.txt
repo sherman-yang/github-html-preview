@@ -7,7 +7,7 @@ MỚI TRONG PHIÊN BẢN 1.1
 JavaScript vẫn chạy nhưng không có quyền truy cập mạng. Biểu đồ, bộ lọc và thẻ đều hoạt động, còn Chrome chặn các kết nối mà mã cố tạo ra. Mục đích là giữ nội dung của kho riêng tư trong trình duyệt của bạn. Không có biện pháp bảo vệ nào hoàn hảo, vì vậy hãy tắt script nếu bạn không tin tưởng một tệp.
 
 PHÙ HỢP CHO
-Báo cáo kiểm thử và độ bao phủ, tài liệu, bảng điều khiển, bản mẫu và kết quả của công cụ AI, nhất là trong kho của chính bạn. Markdown rất phù hợp cho văn bản, nhưng GitHub loại bỏ script và kiểu tùy chỉnh khỏi đó. HTML giữ nguyên bố cục, biểu đồ tương tác và bảng có thể sắp xếp.
+Báo cáo kiểm thử và độ bao phủ, kết quả phân tích dữ liệu, tài liệu, bảng điều khiển, bản mẫu và kết quả của công cụ AI, nhất là trong kho của chính bạn. Markdown rất phù hợp cho văn bản, nhưng GitHub loại bỏ script và kiểu tùy chỉnh khỏi đó. HTML giữ nguyên bố cục, biểu đồ tương tác và bảng có thể sắp xếp.
 
 TÍNH NĂNG
 • Hiện cả trang, không chỉ một tệp: CSS, hình ảnh, phông chữ, script và dữ liệu được tải từ cùng kho và cùng phiên bản

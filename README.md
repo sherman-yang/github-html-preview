@@ -53,6 +53,10 @@ Chrome keeps this version up to date.
 
 ## Questions
 
+### Why keep a web page in a GitHub repository instead of Markdown?
+
+Because a web page can react. Say the result of your data analysis is a table: on a web page you can click a column header to sort it. A Markdown table stays in the order you wrote it, because GitHub removes scripts from Markdown. GitHub shows CSV files as a table you can search, and a web page can go further, with sorting, filters and charts next to your explanation. For plain text, Markdown is still the simpler choice.
+
 ### Why does GitHub show the source of an HTML file instead of the page?
 
 GitHub's file page shows the code, and the **Raw** address sends the file as plain text, so nothing in it runs. That is sensible for unknown files. It also hides the reports and demos that you wrote yourself.
