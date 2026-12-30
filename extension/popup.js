@@ -1,5 +1,6 @@
 import { loadSettings, saveSettings } from './lib/settings.js';
 
+document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`;
 const settings = await loadSettings();
 for (const name of ['scripts', 'libraries']) {
   const box = document.getElementById(name);

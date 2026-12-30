@@ -3,6 +3,7 @@ import {
 } from './lib/settings.js';
 
 const $ = (id) => document.getElementById(id);
+$('version').textContent = `v${chrome.runtime.getManifest().version}`;
 let settings = await loadSettings();
 
 function listItem(text, label, action) {

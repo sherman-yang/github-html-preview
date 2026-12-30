@@ -1,5 +1,6 @@
 body { width: 340px; padding: 14px 16px 16px; }
 h1 { margin: 0 0 4px; font-size: 14px; }
+#version { margin-left: 2px; color: var(--muted); font-size: 12px; font-weight: 400; }
 p { margin: 0 0 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 13px; }
 label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
 label input { margin-top: 4px !important; }

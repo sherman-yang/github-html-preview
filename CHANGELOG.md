@@ -2,6 +2,10 @@
 
 [中文](CHANGELOG.zh-CN.md)
 
+## 1.1.4
+
+- The toolbar menu and the settings page show the version, next to the name.
+
 ## 1.1.3
 
 - The settings page has the same links as the toolbar menu.

@@ -197,6 +197,17 @@ test('toolbar menu', async () => {
   await tab.close();
 });
 
+test('the version in the toolbar menu and on the settings page', async () => {
+  const { version } = await t.worker.evaluate(() => chrome.runtime.getManifest());
+  for (const page of ['popup', 'options']) {
+    const tab = await t.context.newPage();
+    await tab.goto(`chrome-extension://${t.id}/${page}.html`);
+    await tab.getByText(`v${version}`, { exact: true }).waitFor();
+    assert.equal(await tab.innerText('h1'), `Repo HTML v${version}`);
+    await tab.close();
+  }
+});
+
 test('links on the settings page, but not while it asks about a site', async () => {
   const tab = await t.context.newPage();
   await tab.goto(`chrome-extension://${t.id}/options.html`);
