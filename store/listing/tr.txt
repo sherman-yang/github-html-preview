@@ -1,5 +1,7 @@
 GitHub’da bir HTML raporu açıyorsunuz ve karşınıza kaynak kodundan bir duvar çıkıyor. Repo HTML eksik olan Preview düğmesini ekler: tek tıkla bitmiş sonucu görürsünüz, özel depolarda da. Belirteç gerekmez ve dosyalarınızı görebilecek bir sunucumuz yoktur.
 
+HTML dosyası açma, görüntüleme ve işleme (render) doğrudan GitHub’da: depoyu klonlamadan, dosyayı indirmeden ve GitHub Pages kurmadan. Playwright test raporları, Istanbul kapsam raporları ve sunumlar da buna dahildir.
+
 1.1 SÜRÜMÜNDEKİ YENİLİKLER
 • Araç çubuğu menüsü nasıl başlayacağınızı gösterir ve bir demoya götürür: aranabilen, filtrelenebilen ve sıralanabilen bir test raporu.
 

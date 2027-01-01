@@ -1,5 +1,7 @@
 You open an HTML report on GitHub and get a wall of source code. Repo HTML adds the missing Preview button: one click renders the finished result, in private repositories too. It needs no token, and there is no server of ours that could see your files.
 
+Open, view and render HTML files right on GitHub, without cloning the repository, downloading the file or setting up GitHub Pages. That includes Playwright test reports, Istanbul coverage reports and slides for a presentation.
+
 NEW IN 1.1
 • The toolbar menu shows how to start and links to a demo: a test report you can search, filter and sort.
 

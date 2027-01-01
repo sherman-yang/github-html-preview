@@ -1,5 +1,7 @@
 Anda membuka laporan HTML di GitHub dan yang muncul hanyalah tembok kode sumber. Repo HTML menambahkan tombol Preview yang selama ini kurang: sekali klik, hasil jadinya terlihat, juga di repositori privat. Tidak perlu token, dan tidak ada server kami yang bisa melihat file Anda.
 
+Untuk membuka, melihat, dan merender file HTML langsung di GitHub, tanpa meng-clone repositori, tanpa mengunduh file, dan tanpa menyiapkan GitHub Pages. Termasuk laporan pengujian Playwright, laporan cakupan Istanbul, dan presentasi.
+
 BARU DI VERSI 1.1
 • Menu di bilah alat menunjukkan cara memulai dan membuka demo: laporan pengujian yang dapat dicari, difilter, dan diurutkan.
 

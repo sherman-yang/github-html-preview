@@ -1,5 +1,7 @@
 Apri un report HTML su GitHub e ti trovi davanti un muro di codice sorgente. Repo HTML aggiunge il pulsante Preview che mancava: un clic e vedi il risultato finito, anche nei repository privati. Non serve alcun token e non c’è un nostro server che possa vedere i tuoi file.
 
+Per aprire, vedere e renderizzare un file HTML direttamente su GitHub, anche in un repository privato, senza clonarlo, senza scaricare il file e senza configurare GitHub Pages. Vale anche per i report di test di Playwright, i report di copertura di Istanbul e le presentazioni.
+
 NOVITÀ DELLA VERSIONE 1.1
 • Il menu nella barra degli strumenti spiega come iniziare e porta a una demo: un report di test con ricerca, filtri e ordinamento.
 

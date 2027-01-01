@@ -1,5 +1,7 @@
 Abres un informe HTML en GitHub y te encuentras un muro de código fuente. Repo HTML añade el botón Preview que faltaba: un clic y ves el resultado final, también en repositorios privados. No necesita token y no hay ningún servidor nuestro que pueda ver tus archivos.
 
+Sirve para abrir, ver y renderizar archivos HTML directamente en GitHub, sin clonar el repositorio, sin descargar el archivo y sin configurar GitHub Pages. También informes de pruebas de Playwright, informes de cobertura de Istanbul y presentaciones.
+
 NOVEDADES DE LA VERSIÓN 1.1
 • El menú de la barra de herramientas explica cómo empezar y enlaza con una demo: un informe de pruebas que puedes buscar, filtrar y ordenar.
 

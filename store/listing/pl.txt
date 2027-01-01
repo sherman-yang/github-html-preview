@@ -1,5 +1,7 @@
 Otwierasz raport HTML na GitHubie i widzisz ścianę kodu źródłowego. Repo HTML dodaje brakujący przycisk Preview: jedno kliknięcie i widzisz gotowy wynik, także w prywatnych repozytoriach. Nie potrzebuje tokena i nie ma naszego serwera, który mógłby zobaczyć Twoje pliki.
 
+Pozwala otworzyć plik HTML i zobaczyć go wyrenderowany bezpośrednio na GitHubie, bez klonowania repozytorium, bez pobierania pliku i bez konfigurowania GitHub Pages. Dotyczy to też raportów z testów Playwright, raportów pokrycia Istanbul i prezentacji.
+
 NOWOŚCI W WERSJI 1.1
 • Menu na pasku narzędzi pokazuje, jak zacząć, i prowadzi do dema: raportu z testów z wyszukiwaniem, filtrami i sortowaniem.
 

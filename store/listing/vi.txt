@@ -1,5 +1,7 @@
 Bạn mở một báo cáo HTML trên GitHub và chỉ thấy cả một bức tường mã nguồn. Repo HTML thêm nút Preview còn thiếu: một cú nhấp là thấy kết quả hoàn chỉnh, kể cả trong kho riêng tư. Không cần token, và chúng tôi không có máy chủ nào có thể thấy tệp của bạn.
 
+Mở, xem và kết xuất (render) tệp HTML ngay trên GitHub, không cần clone kho, không cần tải tệp xuống và không cần thiết lập GitHub Pages. Áp dụng cả cho báo cáo kiểm thử Playwright, báo cáo độ bao phủ Istanbul và bài trình chiếu.
+
 MỚI TRONG PHIÊN BẢN 1.1
 • Menu trên thanh công cụ hướng dẫn cách bắt đầu và dẫn đến bản demo: một báo cáo kiểm thử có thể tìm kiếm, lọc và sắp xếp.
 

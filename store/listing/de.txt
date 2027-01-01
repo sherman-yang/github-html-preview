@@ -1,5 +1,7 @@
 Sie öffnen einen HTML-Bericht auf GitHub und sehen eine Wand aus Quelltext. Repo HTML ergänzt die fehlende Preview-Schaltfläche: ein Klick, und Sie sehen das fertige Ergebnis, auch in privaten Repositorys. Es braucht kein Token, und es gibt keinen Server von uns, der Ihre Dateien sehen könnte.
 
+HTML-Dateien direkt auf GitHub öffnen, ansehen und rendern: ohne das Repository zu klonen, ohne Download und ohne GitHub Pages einzurichten. Das gilt auch für Playwright-Testberichte, Istanbul-Coverage-Berichte und Folien für eine Präsentation.
+
 NEU IN 1.1
 • Das Menü in der Symbolleiste zeigt, wie es losgeht, und führt zu einer Demo: einem Testbericht zum Durchsuchen, Filtern und Sortieren.
 
