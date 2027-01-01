@@ -3,6 +3,6 @@
     "message": "Repo HTML – Vorschau für GitHub"
   },
   "extDescription": {
-    "message": "HTML-Viewer für GitHub: interaktive Berichte als Vorschau, die Markdown nicht kann, auch in privaten Repos. Skripte ohne Netz."
+    "message": "HTML-Viewer für GitHub: HTML-Dateien, Test- und Coverage-Berichte als Vorschau anzeigen, auch in privaten Repos. Skripte ohne Netz."
   }
 }

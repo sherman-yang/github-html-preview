@@ -119,6 +119,6 @@ test('store texts: every language is complete and within the limits', () => {
     assert.equal(facts(language), facts('en'), `${language}: same facts`);
     assert.match(description, /^• .*about:blank/m, `${language}: known problem`);
     assert.match(description, /^• .*https:\/\/github\.com\/sherman-yang\/github-html-preview$/m, `${language}: link to the project`);
-    for (const words of [extDescription.message, description]) assert.match(words, /Markdown/, `${language}: what HTML adds`);
+    assert.match(description, /Markdown/, `${language}: what HTML adds`);
   }
 });

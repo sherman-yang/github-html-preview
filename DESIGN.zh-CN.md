@@ -2,7 +2,7 @@
 
 [English](DESIGN.md)
 
-- 版本:1.1.4
+- 版本:1.1.5
 - 日期:2026-12-26
 - 平台:Chrome 145 或更高版本,Manifest V3
 

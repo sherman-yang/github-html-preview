@@ -12,11 +12,25 @@
 
   const isHtmlFilePage = () => /^\/[^/]+\/[^/]+\/blob\/.+\.html?$/i.test(location.pathname);
 
+  /** An eye, drawn here because GitHub's page may not load files of the extension. */
+  function createIcon() {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const shape = document.createElementNS(icon.namespaceURI, 'path');
+    const attributes = {
+      viewBox: '0 0 16 16', width: 14, height: 14, fill: 'none', stroke: 'currentColor',
+      'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true',
+    };
+    for (const [name, value] of Object.entries(attributes)) icon.setAttribute(name, value);
+    shape.setAttribute('d', 'M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8zM10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0z');
+    icon.append(shape);
+    return icon;
+  }
+
   function createButton() {
     const element = document.createElement('button');
     element.type = 'button';
     element.className = 'html-preview-button';
-    element.textContent = 'Preview';
+    element.append(createIcon(), 'Preview');
     element.title = 'Preview this HTML file';
     element.addEventListener('click', openViewer);
     return element;

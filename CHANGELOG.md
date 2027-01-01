@@ -2,6 +2,11 @@
 
 [中文](CHANGELOG.zh-CN.md)
 
+## 1.1.5
+
+- The Preview button on GitHub is blue and has an eye, so that it is easier to see.
+- The short summary in the store names HTML files, test reports and coverage reports, in all 15 languages.
+
 ## 1.1.4
 
 - The toolbar menu and the settings page show the version, next to the name.

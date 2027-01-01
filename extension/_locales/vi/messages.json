@@ -3,6 +3,6 @@
     "message": "Repo HTML – Xem trước cho GitHub"
   },
   "extDescription": {
-    "message": "Trình xem HTML cho GitHub: xem trước báo cáo tương tác mà Markdown không làm được, cả kho riêng tư. Script không truy cập mạng."
+    "message": "Trình xem HTML cho GitHub: xem trước tệp HTML, báo cáo kiểm thử và độ phủ, cả kho riêng tư. Script không truy cập mạng."
   }
 }

@@ -25,7 +25,7 @@ body:
     attributes:
       label: Version of Repo HTML and of Chrome
       description: The version of Repo HTML is next to its name in the toolbar menu. Chrome shows its own in chrome://version.
-      placeholder: 1.1.4, Chrome 151
+      placeholder: 1.1.5, Chrome 151
   - type: checkboxes
     id: private
     attributes:

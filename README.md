@@ -6,7 +6,9 @@
 
 [中文](README.zh-CN.md)
 
-You open an HTML report on GitHub and get a wall of source code. Repo HTML is a Chrome extension that adds the missing Preview button: one click, and you see the finished page, in private repositories too. It needs no token, and there is no server of ours that could see your files.
+Repo HTML is a Chrome extension that shows HTML files on GitHub as finished pages, such as test and coverage reports, in private repositories too. GitHub itself shows a wall of source code; Repo HTML adds the missing **Preview** button. It needs no token, and there is no server of ours that could see your files.
+
+Install it from the Chrome Web Store: https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd
 
 **What makes it different:** JavaScript runs, but without network access. Charts, filters and tabs work, while Chrome blocks the connections a script tries to make. This is meant to keep your data in the browser. No protection is perfect, so turn scripts off for pages you don't trust.
 
@@ -18,7 +20,7 @@ The picture shows [demo/](demo/README.md), the test report of a made-up project.
 
 ## Features
 
-- **One click.** A Preview button next to GitHub's Raw button. Nothing is fetched before you click it.
+- **One click.** A blue Preview button next to GitHub's Raw button. Nothing is fetched before you click it.
 - **Whole pages.** CSS, images, fonts, scripts and data files load from the same repository and the same commit.
 - **Private repositories.** Uses the GitHub session you already have. No token and no extra sign-in.
 - **Sealed off.** Scripts run without network access. A list shows what was blocked, what is missing and what was downloaded.
@@ -57,7 +59,7 @@ Chrome keeps this version up to date.
 
 ### Why keep a web page in a GitHub repository instead of Markdown?
 
-Because a web page can react. Say the result of your data analysis is a table: on a web page you can click a column header to sort it. A Markdown table stays in the order you wrote it, because GitHub removes scripts from Markdown. GitHub shows CSV files as a table you can search, and a web page can go further, with sorting, filters and charts next to your explanation. For plain text, Markdown is still the simpler choice.
+An HTML page can be interactive, while GitHub removes scripts from Markdown. Say the result of your data analysis is a table: on a web page you can click a column header to sort it, but a Markdown table stays in the order you wrote it. GitHub shows CSV files as a table you can search, and a web page can go further, with sorting, filters and charts next to your explanation. For plain text, Markdown is still the simpler choice.
 
 ### Why does GitHub show the source of an HTML file instead of the page?
 
@@ -69,15 +71,15 @@ Install Repo HTML, open the `.html` file on GitHub and click **Preview** next to
 
 ### Is my code sent anywhere?
 
-Not to us: there is no server and no analytics. Files come from GitHub and are shown in your browser. Libraries a page names, such as a chart library, are downloaded from their own sites, which then see your IP address and the requested file. Turn off **Libraries**, and Repo HTML contacts only GitHub.
+Repo HTML sends your code to no server of ours: there is none, and there are no analytics. Files come from GitHub and are shown in your browser. Libraries a page names, such as a chart library, are downloaded from their own sites, which then see your IP address and the requested file. Turn off **Libraries**, and Repo HTML contacts only GitHub.
 
 ### Do charts and JavaScript libraries work?
 
-Yes, if the page names them. Repo HTML reads the scripts first, downloads the libraries, puts them into the page and only then lets it run. Live data from an API doesn't work, because the page has no network access.
+Charts and JavaScript libraries work in Repo HTML if the page names them. It reads the scripts first, downloads the libraries, puts them into the page and only then lets it run. Live data from an API doesn't work, because the page has no network access.
 
 ### Can I use it for test and coverage reports?
 
-Yes. Links between the pages of a report work, and so do its style sheets, scripts and JSON files, as long as they are in the repository. Reports that are only build artifacts, and not committed, can't be opened.
+Repo HTML opens HTML test and coverage reports that are committed to the repository, with their links, style sheets, scripts and JSON files. On 2026-12-31 a report of Playwright 1.60 and a coverage report of c8 10.1 (made by Istanbul) worked in our test browser: the details of a failed test opened, and the links between the coverage pages led on. Reports that are only build artifacts, and not committed, can't be opened.
 
 ### Why not GitHub Pages?
 
@@ -89,7 +91,7 @@ Turn off **Scripts** and **Libraries** first. With scripts on, a page can't use 
 
 ### Can it preview pull requests or gists?
 
-Not yet. You can [vote on what comes next](https://github.com/sherman-yang/github-html-preview/discussions).
+Repo HTML can't preview pull requests or gists yet. You can [vote on what comes next](https://github.com/sherman-yang/github-html-preview/discussions).
 
 ## What does not work
 
@@ -145,7 +147,7 @@ Do you want this for another site, such as a Git server of your company? The par
 ## Report a problem
 
 - **Something does not work:** write in the [Support section](https://chromewebstore.google.com/detail/hgmmapgghedapbjolooafgdklkmjdabd/support) of the store, or [open an issue](https://github.com/sherman-yang/github-html-preview/issues/new?template=problem.yml), with the address of a public page that shows it, or a small example file.
-- **A security problem,** for example a page that sends data out: please do not open an issue. [Report it privately](https://github.com/sherman-yang/github-html-preview/security/advisories/new), so it can be fixed before others learn about it.
+- **A security problem,** for example a page that sends data out: please do not open an issue. [Report it privately](https://github.com/sherman-yang/github-html-preview/security/advisories/new), so it can be fixed before others learn about it. [SECURITY.md](SECURITY.md) says what to write.
 
 Leave out anything private, such as code from a private repository.
 

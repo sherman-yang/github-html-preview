@@ -2,7 +2,7 @@
 
 [中文](DESIGN.zh-CN.md)
 
-- Version: 1.1.4
+- Version: 1.1.5
 - Date: 2026-12-26
 - Platform: Chrome 145 or later, Manifest V3
 

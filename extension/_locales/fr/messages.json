@@ -3,6 +3,6 @@
     "message": "Repo HTML – Aperçu pour GitHub"
   },
   "extDescription": {
-    "message": "Visionneuse HTML pour GitHub : aperçu des rapports interactifs impossibles en Markdown, dépôts privés compris. Scripts sans réseau."
+    "message": "Visionneuse HTML pour GitHub : aperçu de fichiers HTML, rapports de test et couverture, dépôts privés compris. Scripts sans réseau."
   }
 }

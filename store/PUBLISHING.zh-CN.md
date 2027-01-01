@@ -216,7 +216,7 @@ Google 的规则[豁免沙箱页面](https://developer.chrome.com/docs/webstore/
 
 **让用户更容易找到。** Google 说明搜索会使用商店信息中的文字,排名还会参考评分,以及安装与卸载的数量对比。
 
-- 名称和摘要包含用户会输入的词:HTML viewer、preview、GitHub、interactive reports、private repos、Markdown。
+- 名称和摘要包含用户会输入的词:HTML viewer、preview、render、GitHub、HTML files、interactive test and coverage reports、private repos。
 - `store/release.json` 记录商店 ID、已发布的版本和要查询排名的搜索词。
 - 请真实用户评分,绝不提供任何回报。
 - 不要在说明中重复关键词,Google 会因此下架插件。

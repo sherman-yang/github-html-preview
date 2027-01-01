@@ -3,6 +3,6 @@
     "message": "Repo HTML – podgląd dla GitHub"
   },
   "extDescription": {
-    "message": "Przeglądarka HTML dla GitHuba: podgląd interaktywnych raportów niemożliwych w Markdown, też w prywatnych repo. Skrypty bez sieci."
+    "message": "Przeglądarka HTML dla GitHuba: podgląd plików HTML, raportów z testów i pokrycia kodu, też w prywatnych repo. Skrypty bez sieci."
   }
 }

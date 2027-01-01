@@ -10,13 +10,16 @@
       "github html preview",
       "preview html github",
       "render html github",
+      "render html private repo",
       "view html file github",
       "github html viewer",
-      "html viewer",
       "interactive html github",
       "github private repo html",
+      "private repo html preview",
       "github html report",
-      "html report viewer",
+      "html report github",
+      "coverage report github",
+      "html test report",
       "repo html"
     ],
     "zh_CN": [
@@ -90,6 +93,13 @@
       "pratinjau html github",
       "pratinjau html",
       "penampil html"
+    ]
+  },
+  "held_back": {
+    "en": [
+      "open html report github",
+      "github private repository preview",
+      "html preview no token"
     ]
   }
 }

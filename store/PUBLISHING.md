@@ -216,7 +216,7 @@ Expect a closer look: Google names new developers, new extensions and powerful p
 
 **Being found.** Google says search uses the listing's text, and ranking also uses ratings and installs compared with uninstalls.
 
-- The name and summary contain what people type: HTML viewer, preview, GitHub, interactive reports, private repos, Markdown.
+- The name and summary contain what people type: HTML viewer, preview, render, GitHub, HTML files, interactive test and coverage reports, private repos.
 - `store/release.json` holds the store id, the published version and the search phrases to look up.
 - Ask real users for ratings. Never offer anything in return.
 - Do not repeat keywords in the description. Google suspends items for that.

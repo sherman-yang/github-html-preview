@@ -3,6 +3,6 @@
     "message": "Repo HTML – GitHub 網頁預覽"
   },
   "extDescription": {
-    "message": "GitHub 的 HTML 檢視器:一鍵預覽 HTML 檔案和 Markdown 做不到的互動式報告,支援私人儲存庫。網頁指令碼沒有網路存取權限。"
+    "message": "GitHub 的 HTML 檢視器:一鍵預覽 HTML 檔案、互動式測試報告和涵蓋率報告,支援私人儲存庫。網頁指令碼沒有網路存取權限。"
   }
 }

@@ -251,6 +251,22 @@ test('Escape works from inside the page as well', async () => {
   await until(async () => (await t.page.locator('.html-preview-overlay').count()) === 0);
 });
 
+test('the Preview button stands out from the buttons of GitHub', async () => {
+  const page = await t.context.newPage();
+  await page.goto('https://github.com/o/r/blob/main/index.html');
+  const button = page.getByRole('button', { name: 'Preview', exact: true });
+  await button.waitFor();
+  const look = () => button.evaluate((element) => {
+    const { backgroundColor, color } = getComputedStyle(element);
+    return { backgroundColor, color, icon: element.querySelector('svg').getBoundingClientRect().width };
+  });
+  assert.deepEqual(await look(), { backgroundColor: 'rgb(9, 105, 218)', color: 'rgb(255, 255, 255)', icon: 14 });
+  // GitHub's dark theme names its own blue.
+  await page.evaluate(() => document.documentElement.style.setProperty('--bgColor-accent-emphasis', '#1f6feb'));
+  assert.equal((await look()).backgroundColor, 'rgb(31, 111, 235)');
+  await page.close();
+});
+
 test('Escape closes the preview and returns to the button', async () => {
   await t.preview('o/r', 'index.html');
     await t.page.keyboard.press('Escape');

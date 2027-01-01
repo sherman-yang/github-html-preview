@@ -1,16 +1,20 @@
 .html-preview-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 28px;
   margin-right: 8px;
   padding: 0 12px;
-  border: 1px solid var(--button-default-borderColor-rest, var(--borderColor-default, #d1d9e0));
+  border: 1px solid transparent;
   border-radius: 6px;
-  background: var(--button-default-bgColor-rest, #f6f8fa);
-  color: var(--button-default-fgColor-rest, #25292e);
-  font: 500 12px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  background: var(--bgColor-accent-emphasis, #0969da);
+  color: var(--fgColor-onEmphasis, #fff);
+  font: 600 12px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
-.html-preview-button:hover { background: var(--button-default-bgColor-hover, #eff2f5); }
+.html-preview-button:hover { filter: brightness(0.9); }
+.html-preview-button svg { flex: none; }
 .html-preview-button:focus-visible { outline: 2px solid var(--focus-outlineColor, #0969da); outline-offset: 1px; }
 .html-preview-floating {
   position: fixed;
